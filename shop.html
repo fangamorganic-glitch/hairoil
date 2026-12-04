@@ -118,7 +118,7 @@
                     <span id="bar-cart-count" class="absolute -top-2 -right-2 bg-brand-accent text-brand-dark text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
                 </div>
                 <div>
-                    <div class="text-xs text-gray-500 uppercase tracking-wider">Total Amount</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-wider">Items Subtotal</div>
                     <div class="flex items-baseline space-x-2">
                         <span id="bar-total-price" class="text-xl font-bold text-brand-dark">PKR 0</span>
                         <span id="bar-free-delivery-badge" class="hidden text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">Free Delivery Unlocked!</span>
@@ -177,7 +177,7 @@
         </div>
     </div>
 
-    <!-- Step 1: Shopping Cart Review Modal (Clean Items View) -->
+    <!-- Step 1: Shopping Cart Review Modal (Shopify-Style Summary Breakdown) -->
     <div id="cart-modal" class="fixed inset-0 bg-black/60 z-50 hidden backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-gray-100 flex flex-col max-h-[90vh]">
             <div class="bg-brand-dark text-white p-4 flex items-center justify-between flex-shrink-0">
@@ -199,9 +199,10 @@
                     <span id="cart-offer-text">Shop for PKR 5,000+ to unlock FREE Delivery all over Pakistan!</span>
                 </div>
 
-                <div style="background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 8px; font-weight: bold; text-align: center; margin-bottom: 15px; border: 1px dashed #f5c6cb; font-size: 11.5px; line-height: 1.5;">
-                  <span class="blinking-dot">🔴</span> 
-                  <strong>Important Notice:</strong> For orders below PKR 5,000, delivery charges are not included and must be paid in advance via JazzCash, EasyPaisa, or Bank Transfer.
+                <!-- Dynamic Notice from Config -->
+                <div id="cart-notice-box" style="background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 8px; font-weight: 600; text-align: center; margin-bottom: 15px; border: 1px dashed #f5c6cb; font-size: 11.5px; line-height: 1.5;">
+                    <span class="blinking-dot">🔴</span>
+                    <span id="cart-notice-text"></span>
                 </div>
 
                 <div id="cart-items-container" class="space-y-3"></div>
@@ -211,71 +212,221 @@
                 </div>
             </div>
 
-            <!-- Cart Summary Footer (Triggers Separate Checkout Popup) -->
-            <div class="p-4 bg-gray-50 border-t border-gray-100 flex-shrink-0 shadow-lg space-y-3">
-                <div class="space-y-1 text-xs">
-                    <div class="flex justify-between text-gray-800 font-bold text-base">
-                        <span>Total Payable:</span>
-                        <span id="cart-subtotal" class="text-brand-dark">PKR 0</span>
+            <!-- Cart Summary Footer (Triggers Checkout & Payment Breakdown Modal) -->
+            <div id="cart-footer-summary" class="p-4 bg-gray-50 border-t border-gray-200 flex-shrink-0 shadow-lg space-y-3">
+                <div class="bg-white border border-gray-200 rounded-xl p-3 space-y-2 text-xs">
+                    <div class="flex justify-between text-gray-600">
+                        <span>Items Subtotal:</span>
+                        <span id="cart-subtotal" class="font-semibold text-gray-800">PKR 0</span>
                     </div>
-                    <div id="free-delivery-row" class="text-emerald-700 font-bold hidden">
+                    <div class="flex justify-between text-gray-600">
+                        <span id="cart-delivery-label">Delivery Charges (Up to 1 kg):</span>
+                        <span id="cart-delivery-amount" class="font-semibold text-gray-800">PKR 260</span>
+                    </div>
+                    <div class="flex justify-between text-gray-600">
+                        <span id="cart-courier-label">Courier & Dispatch Charges:</span>
+                        <span id="cart-courier-amount" class="font-semibold text-gray-800">PKR 75</span>
+                    </div>
+                    <div class="border-t border-gray-200 pt-2 flex justify-between text-gray-900 font-bold text-sm">
+                        <span>Estimated Total (COD):</span>
+                        <span id="cart-estimated-total" class="text-brand-dark">PKR 0</span>
+                    </div>
+                    <div class="text-[11px] text-emerald-700 font-medium flex items-center gap-1 pt-0.5">
+                        <i class="fas fa-tag text-emerald-600"></i>
+                        <span id="cart-bank-save-hint">Select Bank Transfer on next step to waive PKR 75 courier charges!</span>
+                    </div>
+                    <div id="free-delivery-row" class="text-emerald-700 font-bold hidden pt-1">
                         🎉 Congratulations! You unlocked FREE Delivery all over Pakistan!
                     </div>
                 </div>
 
                 <button onclick="openCheckoutModal()" id="proceed-checkout-btn" class="w-full bg-brand-primary hover:bg-brand-dark text-white py-3 rounded-xl font-bold text-sm transition shadow-lg flex items-center justify-center gap-2">
-                    <span>Place Order</span>
+                    <span>Proceed to Checkout & Payment</span>
                     <i class="fas fa-arrow-right"></i>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Step 2: Separate Delivery Details Popup Modal -->
+    <!-- Step 2: Shopify-Style Checkout, Order Summary & Payment Selection Modal -->
     <div id="checkout-modal" class="fixed inset-0 bg-black/70 z-50 hidden backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-gray-100 flex flex-col max-h-[90vh]">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-gray-100 flex flex-col max-h-[92vh]">
             <div class="bg-brand-dark text-white p-4 flex items-center justify-between flex-shrink-0">
                 <div class="flex items-center gap-2">
-                    <i class="fas fa-map-marker-alt text-brand-accent"></i>
-                    <h3 class="font-bold text-base sm:text-lg">Delivery Information</h3>
+                    <i class="fas fa-shield-alt text-brand-accent"></i>
+                    <h3 class="font-bold text-base sm:text-lg">Checkout & Order Summary</h3>
                 </div>
-                <button onclick="closeCheckoutModal()" class="text-gray-300 hover:text-white text-xl w-8 h-8 rounded-full flex items-center justify-center">
-                    <i class="fas fa-times"></i>
-                </button>
+                <div class="flex items-center gap-2">
+                    <span id="checkout-order-id" class="bg-brand-accent/20 border border-brand-accent/40 text-brand-accent text-xs font-bold px-2.5 py-1 rounded-lg">#FO-0000</span>
+                    <button onclick="closeCheckoutModal()" class="text-gray-300 hover:text-white text-xl w-8 h-8 rounded-full flex items-center justify-center">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
             </div>
 
-            <div class="p-5 overflow-y-auto custom-scrollbar space-y-3">
-                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between text-xs">
-                    <span class="font-semibold text-gray-700">Order ID: <strong id="checkout-order-id" class="text-brand-dark">#FO-0000</strong></span>
-                    <span class="font-bold text-brand-primary text-sm" id="checkout-total-display">PKR 0</span>
-                </div>
-
-                <div class="space-y-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-700 mb-1">Full Name *</label>
-                        <input type="text" id="cust-name" placeholder="Enter your full name" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-brand-primary">
+            <div class="p-4 sm:p-5 overflow-y-auto custom-scrollbar space-y-4">
+                <!-- Section 1: Shipping Address -->
+                <div class="border border-gray-200 rounded-2xl p-4 bg-white space-y-3">
+                    <div class="flex items-center gap-2 border-b border-gray-100 pb-2">
+                        <span class="w-6 h-6 rounded-full bg-brand-dark text-white text-xs font-bold flex items-center justify-center">1</span>
+                        <h4 class="font-bold text-sm text-brand-dark">Shipping Information</h4>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-700 mb-1">WhatsApp Phone # *</label>
-                        <input type="tel" id="cust-phone" placeholder="03XX-XXXXXXX" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-brand-primary">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Full Name *</label>
+                            <input type="text" id="cust-name" placeholder="Enter your full name" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-brand-primary">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">WhatsApp Phone # *</label>
+                            <input type="tel" id="cust-phone" placeholder="03XX-XXXXXXX" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-brand-primary">
+                        </div>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-gray-700 mb-1">City *</label>
-                        <input type="text" id="cust-city" placeholder="Enter your city" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-brand-primary">
+                        <input type="text" id="cust-city" placeholder="Enter your city" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-brand-primary">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-gray-700 mb-1">Complete Shipping Address *</label>
-                        <textarea id="cust-address" rows="2" placeholder="House #, Street, Area / Landmark" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-brand-primary"></textarea>
+                        <textarea id="cust-address" rows="2" placeholder="House #, Street, Area / Landmark" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-brand-primary"></textarea>
+                    </div>
+                </div>
+
+                <!-- Section 2: Shopify-Style Order Summary Box -->
+                <div class="border-2 border-gray-800/80 rounded-2xl p-4 bg-white space-y-2.5 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-brand-dark text-white text-xs font-bold flex items-center justify-center">2</span>
+                            <h4 class="font-bold text-sm text-brand-dark">Your Order Summary</h4>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Breakdown</span>
+                    </div>
+
+                    <div id="checkout-items-mini-list" class="space-y-1.5 pb-2 border-b border-gray-100 text-xs"></div>
+
+                    <div class="flex justify-between items-center text-xs sm:text-sm pt-1">
+                        <span class="font-medium text-gray-700">Subtotal</span>
+                        <span id="summary-subtotal" class="font-bold text-gray-900">PKR 0</span>
+                    </div>
+
+                    <div class="flex justify-between items-start text-xs sm:text-sm border-t border-gray-100 pt-2">
+                        <div>
+                            <div id="summary-delivery-title" class="font-medium text-gray-700">Delivery Charges (Up to 1 kg)</div>
+                            <div id="summary-delivery-note" class="text-[11px] text-gray-500">Standard rate up to 1 kg parcel weight</div>
+                        </div>
+                        <span id="summary-delivery-fee" class="font-bold text-gray-900">PKR 260</span>
+                    </div>
+
+                    <div class="flex justify-between items-start text-xs sm:text-sm border-t border-gray-100 pt-2">
+                        <div>
+                            <div id="summary-courier-title" class="font-medium text-gray-700">Courier & Dispatch Charges</div>
+                            <div id="summary-courier-note" class="text-[11px] text-gray-500">COD handling & dispatch service fee</div>
+                        </div>
+                        <span id="summary-courier-fee" class="font-bold text-gray-900">PKR 75</span>
+                    </div>
+
+                    <div class="flex justify-between items-center border-t-2 border-gray-200 pt-2.5 mt-1">
+                        <span class="font-bold text-base text-brand-dark">Total</span>
+                        <span id="summary-grand-total" class="font-extrabold text-xl text-brand-dark">PKR 0</span>
+                    </div>
+                </div>
+
+                <!-- Section 3: Payment Methods (Radio Buttons) -->
+                <div class="border border-gray-200 rounded-2xl p-4 bg-gray-50/70 space-y-3">
+                    <div class="flex items-center gap-2 border-b border-gray-200 pb-2">
+                        <span class="w-6 h-6 rounded-full bg-brand-dark text-white text-xs font-bold flex items-center justify-center">3</span>
+                        <h4 class="font-bold text-sm text-brand-dark">Payment Method</h4>
+                    </div>
+
+                    <!-- Option A: COD (Delivery Charges in Advance) -->
+                    <label id="label-pay-cod" class="block bg-white border-2 border-brand-primary rounded-xl p-3.5 cursor-pointer transition shadow-sm">
+                        <div class="flex items-start gap-2.5">
+                            <input type="radio" name="payment_method" value="cod" checked onchange="handlePaymentMethodChange()" class="mt-1 accent-brand-primary w-4 h-4 cursor-pointer">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between flex-wrap gap-1">
+                                    <span class="font-bold text-sm text-brand-dark" id="cod-radio-title">COD (Delivery Charges in Advance)</span>
+                                    <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Advance Delivery Required</span>
+                                </div>
+                                <p id="cod-radio-desc" class="text-xs text-gray-600 mt-1 leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <!-- COD Details Box -->
+                        <div id="cod-details-box" class="mt-3 pt-3 border-t border-dashed border-gray-200 space-y-2 text-xs">
+                            <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-2.5 space-y-1.5">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-700 font-medium">Advance Delivery Charges (Pay Now):</span>
+                                    <span id="cod-advance-amount" class="font-bold text-amber-900">PKR 260</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-700 font-medium">Payable on Parcel Delivery (COD):</span>
+                                    <span id="cod-parcel-amount" class="font-bold text-brand-dark">PKR 0</span>
+                                </div>
+                                <div class="flex justify-between border-t border-amber-200 pt-1">
+                                    <span class="font-bold text-gray-800">Total Order Value:</span>
+                                    <span id="cod-total-amount" class="font-extrabold text-emerald-700">PKR 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+
+                    <!-- Option B: Bank / Online Transfer (Waives Courier Charges) -->
+                    <label id="label-pay-bank" class="block bg-white border border-gray-300 rounded-xl p-3.5 cursor-pointer transition">
+                        <div class="flex items-start gap-2.5">
+                            <input type="radio" name="payment_method" value="bank" onchange="handlePaymentMethodChange()" class="mt-1 accent-brand-primary w-4 h-4 cursor-pointer">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between flex-wrap gap-1">
+                                    <span class="font-bold text-sm text-brand-dark" id="bank-radio-title">Bank / JazzCash / EasyPaisa Transfer</span>
+                                    <span id="bank-waiver-badge" class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Save PKR 75</span>
+                                </div>
+                                <p id="bank-radio-desc" class="text-xs text-gray-600 mt-1 leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <!-- Bank Transfer Details Box -->
+                        <div id="bank-details-box" class="hidden mt-3 pt-3 border-t border-dashed border-gray-200 space-y-2 text-xs">
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 space-y-1.5">
+                                <div class="flex justify-between text-emerald-800">
+                                    <span>Courier Charges Waived:</span>
+                                    <span id="bank-saved-amount" class="font-bold">- PKR 75</span>
+                                </div>
+                                <div class="flex justify-between border-t border-emerald-200 pt-1">
+                                    <span class="font-bold text-gray-800">Total Advance Payable via Bank/Wallet:</span>
+                                    <span id="bank-net-payable" class="font-extrabold text-brand-dark text-sm">PKR 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+
+                    <!-- Advance Payment Account Info Card -->
+                    <div id="advance-account-card" class="bg-white border border-emerald-200 rounded-xl p-3 text-xs space-y-1.5 shadow-sm">
+                        <div class="flex items-center justify-between border-b border-gray-100 pb-1.5">
+                            <span class="font-bold text-brand-dark flex items-center gap-1.5">
+                                <i class="fas fa-university text-brand-primary"></i> Advance Payment Account
+                            </span>
+                            <span class="text-[10px] bg-brand-accent/20 text-brand-dark font-bold px-2 py-0.5 rounded">Send Screenshot on WhatsApp</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Wallet / Bank:</span>
+                            <span id="acc-bank-name" class="font-bold text-gray-800">JazzCash / EasyPaisa</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Account Title:</span>
+                            <span id="acc-title-name" class="font-bold text-gray-800">Ghulam Ghouse</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Account / Number:</span>
+                            <span id="acc-number-val" class="font-extrabold text-brand-primary tracking-wide">03000634445</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="p-4 bg-gray-50 border-t border-gray-100 flex flex-col gap-2">
+            <div class="p-4 bg-gray-50 border-t border-gray-200 flex flex-col gap-2">
                 <button onclick="sendWhatsAppOrder()" id="place-order-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold text-sm transition shadow-lg flex items-center justify-center gap-2">
                     <i class="fab fa-whatsapp text-lg"></i>
-                    <span id="order-btn-text">Submit Order via WhatsApp</span>
+                    <span id="order-btn-text">Place Order via WhatsApp</span>
                 </button>
-                <button type="button" onclick="backToCartModal()" class="w-full text-xs text-gray-500 hover:text-brand-dark font-semibold py-1.5">
+                <button type="button" onclick="backToCartModal()" class="w-full text-xs text-gray-500 hover:text-brand-dark font-semibold py-1">
                     <i class="fas fa-arrow-left mr-1"></i> Back to Cart
                 </button>
             </div>
@@ -289,73 +440,74 @@
         const WHATSAPP_NUMBER = '923000634445';
 
         // =========================================================================
-        // 🟢 تمام پروڈکٹس اور بنڈلز کا اسٹیٹس یہاں سے بدلیں (ALL 17 ITEMS LISTED)
+        // 🔵 DELIVERY, COURIER & PAYMENT CONFIGURATION (آپ یہاں سے ریٹ اور میسج بدل سکتے ہیں)
         // =========================================================================
-        // ہر آئٹم کے آگے ان 5 آپشنز میں سے کوئی ایک لکھیں:
-        //   'in-stock'        -> نارمل (Add to Cart بٹن چالو رہے گا)
-        //   'out-of-stock'    -> Out of Stock (بٹن بند ہو جائے گا)
-        //   'restocking-soon' -> Restocking Soon (بٹن بند ہو جائے گا)
-        //   'in-preparation'  -> In Preparation (بٹن بند ہو جائے گا)
-        //   'coming-soon'     -> Coming Soon (بٹن بند ہو جائے گا)
+        const DELIVERY_AND_PAYMENT_CONFIG = {
+            // 1. ڈیلیوری چارجز (فی الحال 1 کے جی تک 260 روپے)
+            deliveryChargeUpTo1Kg: 260,
+            deliveryLabel: 'Delivery Charges (Up to 1 kg)',
+            deliverySubNote: 'Standard rate up to 1 kg weight (rate adjusts if weight exceeds 1 kg)',
+
+            // 2. کوریئر / ڈسپیچ چارجز (فی الحال 75 روپے - کل کو آسانی سے بدل سکتے ہیں)
+            courierServiceCharge: 75,
+            courierLabel: 'Courier & Dispatch Charges',
+            courierSubNote: 'COD courier handling charges (waived on advance Bank/Wallet payment)',
+
+            // 3. فری ڈلیوری کی حد
+            freeDeliveryThreshold: 5000,
+
+            // 4. اسکرین پر نظر آنے والی ورڈنگ / میسجز (جو آپ بعد میں اپنی مرضی سے بدل سکتے ہیں)
+            cartNoticeMessage: 'Important Notice: For COD orders, delivery charges (PKR 260 up to 1 kg) must be paid in advance. Select Bank Transfer at checkout to waive PKR 75 courier charges!',
+            codOptionTitle: 'COD (Cash on Delivery)',
+            codOptionMessage: 'If you choose COD, advance delivery charges must be paid first via JazzCash, EasyPaisa, or Bank Transfer. Remaining amount will be paid upon parcel delivery.',
+            bankOptionTitle: 'Bank / JazzCash / EasyPaisa Transfer',
+            bankOptionMessage: 'Pay via Bank or Mobile Wallet in advance — PKR 75 courier charges will be deducted automatically and your parcel will be dispatched without any COD fee.',
+
+            // 5. ایڈوانس پیمنٹ اکاؤنٹ کی تفصیل
+            accountBankName: 'JazzCash / EasyPaisa',
+            accountTitle: 'Ghulam Ghouse',
+            accountNumber: '03000634445'
+        };
+
+        // =========================================================================
+        // 🟢 تمام پروڈکٹس اور بنڈلز کا اسٹیٹس یہاں سے بدلیں (ALL 17 ITEMS LISTED)
         // =========================================================================
         const PRODUCT_STATUS_CONFIG = {
             // --- 1. HAIR OILS (تیل) ---
-            'oil-100':           'in-stock',   // Organic Hair Oil (100 ml - PKR 1000)
-            'oil-150':           'in-stock',   // Organic Hair Oil (150 ml - PKR 1500)
-            'oil-200':           'Restocking Soon',   // Organic Hair Oil (200 ml - PKR 2000)
+            'oil-100':           'in-stock',
+            'oil-150':           'in-stock',
+            'oil-200':           'Restocking Soon',
 
             // --- 2. SHAMPOOS (شیمپو) ---
-            'shampoo-100':       'in-stock',   // Organic Hair Shampoo (100 ml - PKR 1000)
-            'shampoo-220':       'in-stock',   // Organic Hair Shampoo (220 ml - PKR 1500)
+            'shampoo-100':       'in-stock',
+            'shampoo-220':       'in-stock',
 
-            // --- 3. ORGANIC SOAPS - SMALL & LARGE (تمام چھوٹے اور بڑے صابن الگ الگ) ---
-            'soap-whitening-sm': 'in-stock',   // Whitening Soap (Small - PKR 250)
-            'soap-whitening-lg': 'Out of Stock',   // Whitening Soap (Large - PKR 500)
-            'soap-neem-sm':      'in-stock',   // Neem Soap (Small - PKR 250)
-            'soap-neem-lg':      'in-stock',   // Neem Soap (Large - PKR 250 / 500)
-            'soap-loofah-sm':    'Out of Stock',   // Natural Loofah Soap (Small - PKR 250)
-            'soap-loofah-lg':    'in-stock',   // Natural Loofah Soap (Large - PKR 500)
+            // --- 3. ORGANIC SOAPS - SMALL & LARGE ---
+            'soap-whitening-sm': 'in-stock',
+            'soap-whitening-lg': 'Out of Stock',
+            'soap-neem-sm':      'in-stock',
+            'soap-neem-lg':      'in-stock',
+            'soap-loofah-sm':    'Out of Stock',
+            'soap-loofah-lg':    'in-stock',
 
-            // --- 4. UBTAN & HAIR MASK (ابٹن اور ہیئر ماسک) ---
-            'ubtan-powder':      'in-stock',   // Special Ubtan Powder (PKR 550)
-            'hair-mask':         'in-stock',   // Nourishing Hair Mask (PKR 850)
+            // --- 4. UBTAN & HAIR MASK ---
+            'ubtan-powder':      'in-stock',
+            'hair-mask':         'in-stock',
 
-            // --- 5. SPECIAL COMBO BUNDLES (بنڈلز) ---
-            'bundle-small':      'in-stock',   // Small Bundle (5% OFF)
-            'bundle-large':      'in-stock'    // Large Bundle (5% OFF)
+            // --- 5. SPECIAL COMBO BUNDLES ---
+            'bundle-small':      'in-stock',
+            'bundle-large':      'in-stock'
         };
 
         // =========================================================================
         // 🟡 پروڈکٹ کے اوپر کونے میں بلنکنگ بیج / میسج کنٹرول (CORNER BADGES)
         // =========================================================================
-        // ڈیفالٹ پر سب '' (خالی) ہیں تاکہ پروڈکٹ سادی نظر آئے۔
-        // کسی بھی پروڈکٹ کے آگے آپ یہ لکھ سکتے ہیں:
-        //   'sale'          -> SALE
-        //   'save-pkr'      -> SAVE PKR (یا 'save-250' لکھیں تو SAVE PKR 250)
-        //   'flash-deal'    -> FLASH DEAL
-        //   'hot-seller'    -> HOT SELLER
-        //   'best-selling'  -> BEST SELLING
-        //   'trending'      -> TRENDING
-        //   'top-rated'     -> TOP RATED
-        //   'no-1-pick'     -> #1 PICK
-        //   'new'           -> NEW
-        //   'new-arrival'   -> NEW ARRIVAL
-        //   'just-launched' -> JUST LAUNCHED
-        //   'back-in-stock' -> BACK IN STOCK
-        //   یا اپنا کوئی بھی میسج، مثلاً 'BEST SELLER' یا 'SAVE 5%'
-        // نوٹ: اگر کسی بیج کو بلنک نہیں کرنا تو ساتھ 'no-blink' لگا دیں، مثلاً 'hot-seller no-blink'
-        // =========================================================================
         const PRODUCT_BADGE_CONFIG = {
-            // --- 1. HAIR OILS ---
             'oil-100':           'HOT SELLER',
             'oil-150':           '',
             'oil-200':           '',
-
-            // --- 2. SHAMPOOS ---
             'shampoo-100':       'TRENDING',
             'shampoo-220':       '',
-
-            // --- 3. ORGANIC SOAPS - SMALL & LARGE ---
             'soap-whitening-sm': 'HOT SELLER',
             'soap-whitening-lg': '',
             'soap-rose-sm':      '',
@@ -364,12 +516,8 @@
             'soap-neem-lg':      '',
             'soap-loofah-sm':    '',
             'soap-loofah-lg':    '',
-
-            // --- 4. UBTAN & HAIR MASK ---
             'ubtan-powder':      '',
             'hair-mask':         '',
-
-            // --- 5. SPECIAL COMBO BUNDLES ---
             'bundle-small':      'SAVE 5%',
             'bundle-large':      'SAVE 5%'
         };
@@ -525,7 +673,6 @@
                 desc: 'Regular size organic formula shampoo. Leaves hair super soft, silky, naturally voluminous, and easy to manage.',
                 desc_ur: 'اورگینک فارمولا شیمپو کا باقاعدہ سائز۔ بالوں کو انتہائی نرم، ریشمی اور چمکدار بناتا ہے۔'
             },
-            // SOAPS - SMALL & LARGE SIZES
             {
                 id: 'soap-whitening-sm',
                 category: 'soaps',
@@ -586,7 +733,6 @@
                 desc: 'Exfoliating soap embedded with natural loofah fiber (Large size). Gently removes dead skin cells.',
                 desc_ur: 'قدرتی لوفہ فائبر پر مشتمل صابن (بڑا سائز)۔ مردہ جلد کے خلیوں کو آہستہ سے صاف کرتا ہے۔'
             },
-            // BUNDLES & POWDERS
             {
                 id: 'ubtan-powder',
                 category: 'bundles',
@@ -610,7 +756,7 @@
         ];
 
         // ==========================================
-        // 2. SPECIAL COMBO BUNDLES (SMALL & LARGE WITH SOAP + UBTAN)
+        // 2. SPECIAL COMBO BUNDLES
         // ==========================================
         const bundlesList = [
             {
@@ -649,6 +795,7 @@
         let currentTab = 'oils';
         let modalQtyVal = 1;
         let currentOrderId = '';
+        let selectedPaymentMethod = 'cod'; // 'cod' or 'bank'
 
         function generateOrderId() {
             return '#FO-' + Math.floor(1000 + Math.random() * 9000);
@@ -665,10 +812,34 @@
             if (changed) saveCartToStorage();
         }
 
+        function applyStaticConfigText() {
+            const cfg = DELIVERY_AND_PAYMENT_CONFIG;
+            document.getElementById('cart-notice-text').innerText = cfg.cartNoticeMessage;
+            document.getElementById('cart-delivery-label').innerText = `${cfg.deliveryLabel}:`;
+            document.getElementById('cart-courier-label').innerText = `${cfg.courierLabel}:`;
+            document.getElementById('cart-bank-save-hint').innerText = `Select Bank Transfer on next step to deduct PKR ${cfg.courierServiceCharge} courier charges!`;
+
+            document.getElementById('summary-delivery-title').innerText = cfg.deliveryLabel;
+            document.getElementById('summary-delivery-note').innerText = cfg.deliverySubNote;
+            document.getElementById('summary-courier-title').innerText = cfg.courierLabel;
+            document.getElementById('summary-courier-note').innerText = cfg.courierSubNote;
+
+            document.getElementById('cod-radio-title').innerText = cfg.codOptionTitle;
+            document.getElementById('cod-radio-desc').innerText = cfg.codOptionMessage;
+            document.getElementById('bank-radio-title').innerText = cfg.bankOptionTitle;
+            document.getElementById('bank-radio-desc').innerText = cfg.bankOptionMessage;
+            document.getElementById('bank-waiver-badge').innerText = `Save PKR ${cfg.courierServiceCharge}`;
+
+            document.getElementById('acc-bank-name').innerText = cfg.accountBankName;
+            document.getElementById('acc-title-name').innerText = cfg.accountTitle;
+            document.getElementById('acc-number-val').innerText = cfg.accountNumber;
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             currentOrderId = generateOrderId();
             document.getElementById('active-order-id-label').innerText = currentOrderId;
 
+            applyStaticConfigText();
             loadCartFromStorage();
             sanitizeCartAgainstStatus();
             handleUrlHash();
@@ -941,14 +1112,58 @@
             updateCartUI();
         }
 
-        function calculateTotals() {
+        // ==========================================
+        // CALCULATE TOTALS (SUBTOTAL, DELIVERY, COURIER, COD vs BANK)
+        // ==========================================
+        function calculateTotals(paymentMethod = selectedPaymentMethod) {
+            const cfg = DELIVERY_AND_PAYMENT_CONFIG;
             let subtotal = 0, totalCount = 0;
+
             Object.values(cart).forEach(item => {
                 subtotal += item.price * item.qty;
                 totalCount += item.qty;
             });
-            const isFreeDelivery = subtotal >= 5000;
-            return { subtotal, totalCount, isFreeDelivery };
+
+            if (subtotal === 0) {
+                return {
+                    subtotal: 0,
+                    totalCount: 0,
+                    isFreeDelivery: false,
+                    deliveryCharges: 0,
+                    courierCharges: 0,
+                    grandTotal: 0,
+                    advancePayableNow: 0,
+                    codBalanceOnDelivery: 0
+                };
+            }
+
+            const isFreeDelivery = subtotal >= cfg.freeDeliveryThreshold;
+            const deliveryCharges = isFreeDelivery ? 0 : cfg.deliveryChargeUpTo1Kg;
+            // Bank transfer deducts the PKR 75 courier charges
+            const courierCharges = (paymentMethod === 'bank') ? 0 : cfg.courierServiceCharge;
+            const grandTotal = subtotal + deliveryCharges + courierCharges;
+
+            let advancePayableNow = 0;
+            let codBalanceOnDelivery = 0;
+
+            if (paymentMethod === 'bank') {
+                advancePayableNow = grandTotal; // Subtotal + Delivery (Courier 75 deducted)
+                codBalanceOnDelivery = 0;
+            } else {
+                advancePayableNow = deliveryCharges; // Delivery charges in advance for COD
+                codBalanceOnDelivery = subtotal + courierCharges; // Remaining collected on delivery
+            }
+
+            return {
+                subtotal,
+                totalCount,
+                isFreeDelivery,
+                deliveryCharges,
+                courierCharges,
+                grandTotal,
+                advancePayableNow,
+                codBalanceOnDelivery
+            };
         }
 
         function getSmartProductType() {
@@ -966,7 +1181,7 @@
         }
 
         function updateCartUI() {
-            const { subtotal, totalCount, isFreeDelivery } = calculateTotals();
+            const { subtotal, totalCount, isFreeDelivery } = calculateTotals('cod');
             document.getElementById('cart-count').innerText = totalCount;
             document.getElementById('bar-cart-count').innerText = totalCount;
             document.getElementById('bar-total-price').innerText = `PKR ${subtotal.toLocaleString()}`;
@@ -986,16 +1201,16 @@
         function renderCartModalItems() {
             const container = document.getElementById('cart-items-container');
             const emptyMsg = document.getElementById('empty-cart-msg');
-            const proceedBtn = document.getElementById('proceed-checkout-btn');
+            const footerSummary = document.getElementById('cart-footer-summary');
             const keys = Object.keys(cart);
 
             if (keys.length === 0) {
                 container.innerHTML = '';
                 emptyMsg.classList.remove('hidden');
-                proceedBtn.classList.add('hidden');
+                footerSummary.classList.add('hidden');
             } else {
                 emptyMsg.classList.add('hidden');
-                proceedBtn.classList.remove('hidden');
+                footerSummary.classList.remove('hidden');
 
                 container.innerHTML = keys.map(id => {
                     const item = cart[id];
@@ -1029,8 +1244,12 @@
                 }).join('');
             }
 
-            const { subtotal, isFreeDelivery } = calculateTotals();
+            const cfg = DELIVERY_AND_PAYMENT_CONFIG;
+            const { subtotal, isFreeDelivery, deliveryCharges, courierCharges, grandTotal } = calculateTotals('cod');
             document.getElementById('cart-subtotal').innerText = `PKR ${subtotal.toLocaleString()}`;
+            document.getElementById('cart-delivery-amount').innerText = isFreeDelivery ? 'FREE (PKR 0)' : `PKR ${deliveryCharges.toLocaleString()}`;
+            document.getElementById('cart-courier-amount').innerText = `PKR ${courierCharges.toLocaleString()}`;
+            document.getElementById('cart-estimated-total').innerText = `PKR ${grandTotal.toLocaleString()}`;
 
             const freeRow = document.getElementById('free-delivery-row');
             const offerBanner = document.getElementById('cart-offer-banner');
@@ -1042,16 +1261,78 @@
                 offerText.innerText = "🎉 Congratulations! You unlocked FREE Delivery all over Pakistan!";
             } else {
                 freeRow.classList.add('hidden');
-                const remaining = 5000 - subtotal;
+                const remaining = cfg.freeDeliveryThreshold - subtotal;
                 offerBanner.className = "bg-amber-50 border border-amber-200 text-amber-900 p-3 rounded-xl text-xs mb-3 flex items-center gap-2 font-medium";
                 offerText.innerHTML = subtotal > 0 
                     ? `Add <strong>PKR ${remaining.toLocaleString()}</strong> more to unlock <strong>FREE Delivery all over Pakistan</strong>!`
-                    : `Shop for PKR 5,000+ to unlock FREE Delivery all over Pakistan!`;
+                    : `Shop for PKR ${cfg.freeDeliveryThreshold.toLocaleString()}+ to unlock FREE Delivery all over Pakistan!`;
             }
         }
 
         function toggleCartModal() {
             document.getElementById('cart-modal').classList.toggle('hidden');
+        }
+
+        function handlePaymentMethodChange() {
+            const selectedRadio = document.querySelector('input[name="payment_method"]:checked');
+            selectedPaymentMethod = selectedRadio ? selectedRadio.value : 'cod';
+            refreshCheckoutSummaryUI();
+        }
+
+        function refreshCheckoutSummaryUI() {
+            const cfg = DELIVERY_AND_PAYMENT_CONFIG;
+            const totals = calculateTotals(selectedPaymentMethod);
+
+            // Mini items list inside Order Summary box
+            const miniList = document.getElementById('checkout-items-mini-list');
+            miniList.innerHTML = Object.values(cart).map(item => `
+                <div class="flex justify-between items-center text-gray-700">
+                    <span class="truncate pr-2">${item.name} <strong class="text-brand-dark">× ${item.qty}</strong></span>
+                    <span class="font-semibold flex-shrink-0">PKR ${(item.price * item.qty).toLocaleString()}</span>
+                </div>
+            `).join('');
+
+            // Summary numbers
+            document.getElementById('summary-subtotal').innerText = `PKR ${totals.subtotal.toLocaleString()}`;
+            document.getElementById('summary-delivery-fee').innerText = totals.isFreeDelivery
+                ? 'FREE (PKR 0)'
+                : `PKR ${totals.deliveryCharges.toLocaleString()}`;
+
+            const courierFeeEl = document.getElementById('summary-courier-fee');
+            if (selectedPaymentMethod === 'bank') {
+                courierFeeEl.innerHTML = `<span class="line-through text-gray-400 mr-1">PKR ${cfg.courierServiceCharge}</span> <span class="text-emerald-700">PKR 0 (Waived)</span>`;
+            } else {
+                courierFeeEl.innerText = `PKR ${totals.courierCharges.toLocaleString()}`;
+            }
+
+            document.getElementById('summary-grand-total').innerText = `PKR ${totals.grandTotal.toLocaleString()}`;
+
+            // COD vs Bank UI cards
+            const labelCod = document.getElementById('label-pay-cod');
+            const labelBank = document.getElementById('label-pay-bank');
+            const codDetails = document.getElementById('cod-details-box');
+            const bankDetails = document.getElementById('bank-details-box');
+
+            if (selectedPaymentMethod === 'cod') {
+                labelCod.className = "block bg-white border-2 border-brand-primary rounded-xl p-3.5 cursor-pointer transition shadow-sm";
+                labelBank.className = "block bg-white border border-gray-300 rounded-xl p-3.5 cursor-pointer transition opacity-90 hover:opacity-100";
+                codDetails.classList.remove('hidden');
+                bankDetails.classList.add('hidden');
+
+                document.getElementById('cod-advance-amount').innerText = totals.isFreeDelivery
+                    ? 'PKR 0 (Free Delivery)'
+                    : `PKR ${totals.advancePayableNow.toLocaleString()}`;
+                document.getElementById('cod-parcel-amount').innerText = `PKR ${totals.codBalanceOnDelivery.toLocaleString()}`;
+                document.getElementById('cod-total-amount').innerText = `PKR ${totals.grandTotal.toLocaleString()}`;
+            } else {
+                labelBank.className = "block bg-white border-2 border-brand-primary rounded-xl p-3.5 cursor-pointer transition shadow-sm";
+                labelCod.className = "block bg-white border border-gray-300 rounded-xl p-3.5 cursor-pointer transition opacity-90 hover:opacity-100";
+                bankDetails.classList.remove('hidden');
+                codDetails.classList.add('hidden');
+
+                document.getElementById('bank-saved-amount').innerText = `- PKR ${cfg.courierServiceCharge.toLocaleString()}`;
+                document.getElementById('bank-net-payable').innerText = `PKR ${totals.advancePayableNow.toLocaleString()}`;
+            }
         }
 
         function openCheckoutModal() {
@@ -1062,9 +1343,9 @@
                 alert('Your cart is empty!');
                 return;
             }
-            const { subtotal } = calculateTotals();
+
             document.getElementById('checkout-order-id').innerText = currentOrderId;
-            document.getElementById('checkout-total-display').innerText = `PKR ${subtotal.toLocaleString()}`;
+            handlePaymentMethodChange();
 
             document.getElementById('cart-modal').classList.add('hidden');
             document.getElementById('checkout-modal').classList.remove('hidden');
@@ -1100,7 +1381,8 @@
             btn.disabled = true;
             btnText.innerText = 'Saving Order...';
 
-            const { subtotal, isFreeDelivery } = calculateTotals();
+            const cfg = DELIVERY_AND_PAYMENT_CONFIG;
+            const totals = calculateTotals(selectedPaymentMethod);
             const itemsText = items.map(i => `${i.name} (x${i.qty})`).join(', ');
             const smartProductType = getSmartProductType();
 
@@ -1112,8 +1394,12 @@
                 city: city,
                 address: address,
                 orderItems: itemsText,
-                subtotal: subtotal,
-                discount: 0
+                subtotal: totals.subtotal,
+                deliveryCharges: totals.deliveryCharges,
+                courierCharges: totals.courierCharges,
+                paymentMethod: selectedPaymentMethod === 'bank' ? 'Bank Transfer (Advance)' : 'COD (Advance Delivery)',
+                totalPayable: totals.grandTotal,
+                discount: selectedPaymentMethod === 'bank' ? cfg.courierServiceCharge : 0
             };
 
             try {
@@ -1138,10 +1424,22 @@
             msg += `*ORDER ITEMS:*\n`;
             items.forEach((i, idx) => { msg += `${idx + 1}. ${i.name} x ${i.qty} = PKR ${(i.price * i.qty).toLocaleString()}\n`; });
             msg += `---------------------------------\n`;
-            msg += `*Total Payable:* PKR ${subtotal.toLocaleString()}\n`;
-            msg += isFreeDelivery 
-                ? `*Delivery:* FREE Delivery All Over Pakistan (Order > PKR 5,000)\n` 
-                : `*Delivery:* Standard Charges Apply (Advance Payment Required)\n`;
+            msg += `*Items Subtotal:* PKR ${totals.subtotal.toLocaleString()}\n`;
+            msg += `*Delivery Charges (Up to 1 kg):* ${totals.isFreeDelivery ? 'FREE (PKR 0)' : 'PKR ' + totals.deliveryCharges.toLocaleString()}\n`;
+            msg += selectedPaymentMethod === 'bank'
+                ? `*Courier Charges:* PKR 0 (PKR ${cfg.courierServiceCharge} Waived on Bank Transfer)\n`
+                : `*Courier & Dispatch Charges:* PKR ${totals.courierCharges.toLocaleString()}\n`;
+            msg += `*Grand Total:* PKR ${totals.grandTotal.toLocaleString()}\n`;
+            msg += `---------------------------------\n`;
+            if (selectedPaymentMethod === 'bank') {
+                msg += `*Payment Method:* Bank / JazzCash / EasyPaisa Transfer\n`;
+                msg += `*Advance Payable Now:* PKR ${totals.advancePayableNow.toLocaleString()}\n`;
+                msg += `*COD on Delivery:* PKR 0 (Paid in Advance)\n`;
+            } else {
+                msg += `*Payment Method:* COD (Advance Delivery Charges)\n`;
+                msg += `*Advance Delivery Payable Now:* PKR ${totals.advancePayableNow.toLocaleString()}\n`;
+                msg += `*Balance Payable on Delivery (COD):* PKR ${totals.codBalanceOnDelivery.toLocaleString()}\n`;
+            }
             msg += `---------------------------------\n`;
             msg += `Thank you for shopping with Fangam Organic!`;
 
@@ -1155,7 +1453,7 @@
             document.getElementById('active-order-id-label').innerText = currentOrderId;
 
             btn.disabled = false;
-            btnText.innerText = 'Submit Order via WhatsApp';
+            btnText.innerText = 'Place Order via WhatsApp';
             closeCheckoutModal();
 
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
