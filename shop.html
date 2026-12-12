@@ -5,6 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fangam Organic - Unified Store</title>
+    <!-- Preconnect for Faster External Assets -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://lh3.googleusercontent.com">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -31,9 +38,9 @@
 
     <style>
         body { font-family: 'Poppins', sans-serif; background-color: #f8fdf9; }
-        .urdu-text { font-family: 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif; line-height: 1.8; direction: rtl; }
-        .product-card { transition: all 0.3s ease; }
-        .product-card:hover { transform: translateY(-5px); }
+        .urdu-text { font-family: 'Jameel+Noori+Nastaleeq', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif; line-height: 1.8; direction: rtl; }
+        .product-card { transition: transform 0.2s ease, box-shadow 0.2s ease; will-change: transform; }
+        .product-card:hover { transform: translateY(-4px); }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #2d5a42; border-radius: 4px; }
@@ -99,8 +106,8 @@
             <p id="current-category-desc" class="text-xs text-gray-500">Pure cold-pressed herbal hair oils for complete root nourishment.</p>
         </div>
 
-        <!-- Soaps Made-to-Order Banner -->
-        <div id="soaps-moq-banner" class="hidden mb-6 bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs sm:text-sm text-amber-950 shadow-sm">
+        <!-- Soaps Made-to-Order Banner & Smart Order Status Bar -->
+        <div id="soaps-moq-banner" class="hidden mb-6 bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs sm:text-sm text-amber-950 shadow-sm space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div class="space-y-1">
                     <div class="font-bold text-brand-dark flex items-center gap-2">
@@ -108,13 +115,26 @@
                         <span>Made-to-Order Fresh Herbal Soaps</span>
                     </div>
                     <p class="text-xs text-gray-700 leading-relaxed">
-                        Our herbal soaps are freshly prepared upon demand. Minimum order:
-                        <strong class="text-brand-dark">10 pcs for Small Soaps (PKR 250)</strong> and
-                        <strong class="text-brand-dark">5 pcs for Large / Loofah Soaps (PKR 500)</strong>.
+                        <strong>Small Soaps (PKR 250):</strong> Min. <strong class="text-brand-dark">5 pcs</strong> (mix small soaps freely) &nbsp;|&nbsp;
+                        <strong>Large / Loofah Soaps (PKR 500):</strong> Min. <strong class="text-brand-dark">3 pcs</strong> (mix large soaps freely) &nbsp;|&nbsp;
+                        <strong>Mixed Small + Large:</strong> Reach <strong class="text-brand-dark">PKR 1,500</strong> total to unlock.
+                    </p>
+                    <p class="text-[11px] text-amber-900 font-medium">
+                        Fresh Batch prep takes <strong>3–4 days</strong>. For <strong>out-of-city / distant delivery</strong>, please allow an additional <strong>3–7 days</strong> in transit after preparation.
                     </p>
                 </div>
-                <span class="self-start sm:self-center bg-brand-dark text-brand-accent text-[11px] font-bold px-3 py-1 rounded-full whitespace-nowrap">
-                    Fresh Batch: 3–4 Days
+                <span class="self-start sm:self-center bg-brand-dark text-brand-accent text-[11px] font-bold px-3 py-1 rounded-full whitespace-nowrap corner-badge-blink">
+                    Fresh Batch: 3–4 Days (+3–7d Out-City)
+                </span>
+            </div>
+
+            <!-- Live Soaps Rule Checker Box -->
+            <div id="soaps-smart-rule-box" class="bg-white/90 border border-amber-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div id="soaps-smart-rule-text" class="text-gray-700 font-medium">
+                    Select Small Soaps (min 5), Large Soaps (min 3), or mix Small &amp; Large to reach PKR 1,500+.
+                </div>
+                <span id="soaps-smart-rule-badge" class="self-start sm:self-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 whitespace-nowrap">
+                    Rule Pending
                 </span>
             </div>
         </div>
@@ -129,10 +149,10 @@
                     </div>
                     <p class="text-xs text-gray-700 leading-relaxed">
                         Ubtan Powder, Hair Mask &amp; Winter Moisturizer are freshly crafted on demand.
-                        <strong class="text-emerald-800">Order even 1 piece</strong> — freshly prepared and dispatched in 2–4 working days.
+                        <strong class="text-emerald-800">Order even 1 piece</strong> — freshly prepared in 2–4 working days (+3–7 days for out-of-city delivery).
                     </p>
                 </div>
-                <span class="self-start sm:self-center bg-brand-primary text-white text-[11px] font-bold px-3 py-1 rounded-full whitespace-nowrap">
+                <span class="self-start sm:self-center bg-brand-primary text-white text-[11px] font-bold px-3 py-1 rounded-full whitespace-nowrap corner-badge-blink">
                     Made to Order • 1+ Pc
                 </span>
             </div>
@@ -287,13 +307,28 @@
                     <div id="modal-desc-ur" class="urdu-text text-gray-800 text-base mt-2 pt-2 border-t border-emerald-200/60 hidden"></div>
                 </div>
 
-                <!-- Making Video Section -->
-                <div id="modal-video-section" class="hidden">
+                <!-- Making Video Section (Shows Video if available, or "Coming Soon" YouTube Screen if empty) -->
+                <div id="modal-video-section">
                     <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                         <i class="fab fa-youtube text-red-600 text-base"></i> Watch Making Video
                     </h4>
-                    <div class="w-full aspect-video bg-black rounded-xl overflow-hidden shadow-inner">
+                    <div id="modal-video-player-box" class="w-full aspect-video bg-black rounded-xl overflow-hidden shadow-inner relative">
                         <iframe id="modal-video-iframe" class="w-full h-full" src="" title="Product Making Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <!-- Coming Soon YouTube-Style Placeholder (Shown when videoEmbed is empty) -->
+                    <div id="modal-video-placeholder" class="hidden w-full aspect-video bg-gradient-to-br from-zinc-900 via-neutral-900 to-brand-dark rounded-xl overflow-hidden shadow-inner border border-gray-800 flex flex-col items-center justify-center text-center p-5 relative">
+                        <div class="w-14 h-10 rounded-xl bg-red-600/90 text-white flex items-center justify-center text-xl shadow-lg mb-3">
+                            <i class="fas fa-play ml-0.5"></i>
+                        </div>
+                        <div class="text-white font-bold text-sm sm:text-base tracking-wide">
+                            Making Video Will Be Uploaded Soon
+                        </div>
+                        <div class="urdu-text text-brand-accent text-base sm:text-lg mt-1">
+                            میکنگ ویڈیو جلد اپ لوڈ کر دی جائے گی
+                        </div>
+                        <div class="text-[11px] text-gray-400 mt-1">
+                            Fresh batch preparation video is currently being recorded
+                        </div>
                     </div>
                 </div>
             </div>
@@ -571,22 +606,48 @@
         const WHATSAPP_NUMBER = '923000634445';
 
         // =========================================================================
-        // 🟣 SOAPS TAB MASTER VISIBILITY SWITCH (صابن ٹیب کو Hide / Show کرنے کا سوئچ)
-        // true  = Organic Soaps ٹیب اور بنڈل میں صابن آپشن نظر آئیں گے
-        // false = Organic Soaps ٹیب چھپ جائے گا (صرف باقی ٹیبز رہیں گے)
+        // 🟣 MASTER 5-TAB ON/OFF CONTROL PANEL (پانچوں ٹیبز کو آن/آف کرنے کا پینل)
+        // اردو: جس ٹیب کو بند (Hide) کرنا ہو وہاں false لکھ دیں، چالو رکھنے کے لیے true۔
+        //      جو ٹیب false ہوگا اس کی تصاویر اور ڈیٹا براؤزر پر لوڈ نہیں ہوں گے۔
+        // English: Set true to show & enable a tab, or false to hide & skip loading it.
         // =========================================================================
-        const SHOW_SOAPS_TAB = true;
+        const TAB_VISIBILITY_CONFIG = {
+            oils:       true,  // 1. Hair Oils (ہیئر آئلز)
+            shampoos:   true,  // 2. Shampoos (شیمپو)
+            soaps:      true,  // 3. Organic Soaps (آرگینک سوپس)
+            essentials: false,  // 4. Individual Care Essentials (انڈیویجول کیئر ایسینشلز)
+            bundles:    false   // 5. Special Offers & Bundles (اسپیشل آفرز اینڈ بنڈلز)
+        };
+
+        const SHOW_SOAPS_TAB = Boolean(TAB_VISIBILITY_CONFIG.soaps);
+
+        function isTabEnabled(tabKey) {
+            return Boolean(TAB_VISIBILITY_CONFIG[tabKey]);
+        }
+
+        function getEnabledTabs() {
+            const order = ['oils', 'shampoos', 'soaps', 'essentials', 'bundles'];
+            return order.filter(isTabEnabled);
+        }
 
         // =========================================================================
-        // 🟠 SOAPS MINIMUM ORDER QUANTITY (MOQ) — انفرادی صابن ٹیب کے لیے
-        // چھوٹے صابن (PKR 250): منیمم 10 | بڑے صابن / لوفہ (PKR 500): منیمم 5
+        // 🟠 SOAPS TAB ORDER RULES (آرگینک سوپس ٹیب کی منیمم اور مکس آرڈر لاجک)
+        // - صرف چھوٹے صابن (PKR 250): منیمم 5 عدد (مکس کر کے بھی 5 پورے ہوں)
+        // - صرف بڑے صابن / لوفہ (PKR 500): منیمم 3 عدد (مکس کر کے بھی 3 پورے ہوں)
+        // - چھوٹے + بڑے صابن مکس: اگر صابنوں کا ٹوٹل PKR 1,500 یا اس سے زیادہ ہے تو آرڈر کھل جائے گا
         // =========================================================================
+        const SOAP_TAB_RULES = {
+            smallMinQty: 5,
+            largeMinQty: 3,
+            mixedMinAmount: 1500
+        };
+
         const SOAP_MOQ_CONFIG = {
-            'soap-whitening-sm': { minQty: 10, sizeLabel: 'Small (PKR 250)' },
-            'soap-neem-sm':      { minQty: 10, sizeLabel: 'Small (PKR 250)' },
-            'soap-whitening-lg': { minQty: 5,  sizeLabel: 'Large (PKR 500)' },
-            'soap-neem-lg':      { minQty: 5,  sizeLabel: 'Large (PKR 500)' },
-            'soap-loofah-lg':    { minQty: 5,  sizeLabel: 'Large (PKR 500)' }
+            'soap-whitening-sm': { minQty: 5, sizeLabel: 'Small (PKR 250)', sizeType: 'small' },
+            'soap-neem-sm':      { minQty: 5, sizeLabel: 'Small (PKR 250)', sizeType: 'small' },
+            'soap-whitening-lg': { minQty: 3, sizeLabel: 'Large (PKR 500)', sizeType: 'large' },
+            'soap-neem-lg':      { minQty: 3, sizeLabel: 'Large (PKR 500)', sizeType: 'large' },
+            'soap-loofah-lg':    { minQty: 3, sizeLabel: 'Large (PKR 500)', sizeType: 'large' }
         };
 
         // =========================================================================
@@ -602,21 +663,123 @@
         };
 
         function getMinOrderQty(id) {
-            if (!SHOW_SOAPS_TAB && SOAP_MOQ_CONFIG[id]) return 1;
-            const cfg = SOAP_MOQ_CONFIG[id];
-            return cfg && cfg.minQty > 1 ? cfg.minQty : 1;
+            if (SOAP_MOQ_CONFIG[id]) return 1;
+            return 1;
+        }
+
+        function evaluateSoapsTabOrderStatus() {
+            let smallQty = 0;
+            let largeQty = 0;
+            let smallSubtotal = 0;
+            let largeSubtotal = 0;
+
+            Object.values(cart).forEach(item => {
+                if (!item || item.category !== 'soaps') return;
+                const cfg = SOAP_MOQ_CONFIG[item.id];
+                const isSmall = cfg ? cfg.sizeType === 'small' : item.id.endsWith('-sm');
+                if (isSmall) {
+                    smallQty += item.qty;
+                    smallSubtotal += item.price * item.qty;
+                } else {
+                    largeQty += item.qty;
+                    largeSubtotal += item.price * item.qty;
+                }
+            });
+
+            const totalQty = smallQty + largeQty;
+            const totalAmount = smallSubtotal + largeSubtotal;
+
+            if (totalQty === 0) {
+                return {
+                    hasSoaps: false,
+                    valid: true,
+                    smallQty,
+                    largeQty,
+                    totalQty,
+                    totalAmount,
+                    message: 'Small Soaps: min 5 pcs (mixed allowed) • Large Soaps: min 3 pcs (mixed allowed) • Mixed Small + Large: min PKR 1,500 total.',
+                    badge: 'Ready'
+                };
+            }
+
+            if (smallQty > 0 && largeQty === 0) {
+                const ok = smallQty >= SOAP_TAB_RULES.smallMinQty;
+                return {
+                    hasSoaps: true,
+                    valid: ok,
+                    smallQty,
+                    largeQty,
+                    totalQty,
+                    totalAmount,
+                    message: ok
+                        ? `Small Soaps ready: ${smallQty}/${SOAP_TAB_RULES.smallMinQty} pcs selected (PKR ${totalAmount.toLocaleString()}).`
+                        : `Small Soaps locked below ${SOAP_TAB_RULES.smallMinQty}: currently ${smallQty}/${SOAP_TAB_RULES.smallMinQty} pcs selected (mix any small soaps to reach ${SOAP_TAB_RULES.smallMinQty}).`,
+                    badge: ok ? 'Unlocked (Small 5+)' : `Need ${SOAP_TAB_RULES.smallMinQty - smallQty} More Small`
+                };
+            }
+
+            if (largeQty > 0 && smallQty === 0) {
+                const ok = largeQty >= SOAP_TAB_RULES.largeMinQty;
+                return {
+                    hasSoaps: true,
+                    valid: ok,
+                    smallQty,
+                    largeQty,
+                    totalQty,
+                    totalAmount,
+                    message: ok
+                        ? `Large Soaps ready: ${largeQty}/${SOAP_TAB_RULES.largeMinQty} pcs selected (PKR ${totalAmount.toLocaleString()}).`
+                        : `Large Soaps locked below ${SOAP_TAB_RULES.largeMinQty}: currently ${largeQty}/${SOAP_TAB_RULES.largeMinQty} pcs selected (mix any large soaps to reach ${SOAP_TAB_RULES.largeMinQty}).`,
+                    badge: ok ? 'Unlocked (Large 3+)' : `Need ${SOAP_TAB_RULES.largeMinQty - largeQty} More Large`
+                };
+            }
+
+            const mixedOk = totalAmount >= SOAP_TAB_RULES.mixedMinAmount;
+            const remainingAmt = Math.max(0, SOAP_TAB_RULES.mixedMinAmount - totalAmount);
+            return {
+                hasSoaps: true,
+                valid: mixedOk,
+                smallQty,
+                largeQty,
+                totalQty,
+                totalAmount,
+                message: mixedOk
+                    ? `Mixed Soaps unlocked: ${smallQty} small + ${largeQty} large = PKR ${totalAmount.toLocaleString()} (PKR 1,500+ target met).`
+                    : `Mixed Small + Large Soaps total is PKR ${totalAmount.toLocaleString()} / PKR ${SOAP_TAB_RULES.mixedMinAmount.toLocaleString()}. Add PKR ${remainingAmt.toLocaleString()} more in soaps to unlock (or meet 5 small / 3 large).`,
+                badge: mixedOk ? 'Unlocked (PKR 1,500+)' : `Add PKR ${remainingAmt.toLocaleString()}`
+            };
+        }
+
+        function updateSoapsSmartRuleUI() {
+            const msgEl = document.getElementById('soaps-smart-rule-text');
+            const badgeEl = document.getElementById('soaps-smart-rule-badge');
+            if (!msgEl || !badgeEl) return;
+
+            const status = evaluateSoapsTabOrderStatus();
+            msgEl.innerHTML = status.message;
+
+            if (!status.hasSoaps) {
+                badgeEl.innerText = 'Rule Pending';
+                badgeEl.className = 'self-start sm:self-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 whitespace-nowrap';
+            } else if (status.valid) {
+                badgeEl.innerText = `✓ ${status.badge}`;
+                badgeEl.className = 'self-start sm:self-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 whitespace-nowrap';
+            } else {
+                badgeEl.innerText = `🔒 ${status.badge}`;
+                badgeEl.className = 'self-start sm:self-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 whitespace-nowrap';
+            }
         }
 
         function getMadeToOrderNote(product) {
             if (!product) return '';
             if (product.category === 'soaps') {
-                if (!SHOW_SOAPS_TAB) return '';
+                if (!isTabEnabled('soaps')) return '';
                 const cfg = SOAP_MOQ_CONFIG[product.id];
                 if (!cfg) return '';
-                return `Made to Order (${cfg.sizeLabel}): Min. ${cfg.minQty} pcs required • Freshly prepared in 3–4 days.`;
+                return `Made to Order (${cfg.sizeLabel}): Min ${cfg.sizeType === 'small' ? '5 small' : '3 large'} or PKR 1,500 mixed • Prep 3–4d (+3–7d out-city).`;
             }
             if (product.category === 'essentials') {
-                return 'Made to Order: Freshly crafted upon your order (No minimum quantity) • Dispatched in 2–4 days.';
+                return 'Made to Order: Freshly crafted upon order (No min qty) • Prep 2–4d (+3–7d out-city delivery).';
             }
             return '';
         }
@@ -627,7 +790,7 @@
         const DELIVERY_AND_PAYMENT_CONFIG = {
             deliveryChargeUpTo1Kg: 260,
             deliveryLabel: 'Delivery Charges (Up to 1 kg)',
-            deliverySubNote: 'Standard rate up to 1 kg parcel weight (rate adjusts if weight exceeds 1 kg)',
+            deliverySubNote: 'Standard rate up to 1 kg parcel weight (3–4d prep + 3–7d for out-of-city delivery)',
 
             courierServiceCharge: 75,
             courierLabel: 'Courier & Dispatch Charges',
@@ -635,11 +798,11 @@
 
             freeDeliveryThreshold: 5000,
 
-            cartNoticeMessage: 'Important Notice: For COD orders, delivery charges (PKR 260 up to 1 kg) must be paid in advance. Select Bank Transfer at checkout to waive PKR 75 courier charges!',
+            cartNoticeMessage: 'Important Notice: Fresh batch prep takes 3–4 days (+3–7 days for out-of-city/long-distance delivery). For COD, advance delivery charges (PKR 260 up to 1 kg) apply; Bank Transfer waives PKR 75 courier charges.',
             codOptionTitle: 'COD (Cash on Delivery)',
-            codOptionMessage: 'If you choose COD, advance delivery charges must be paid first via JazzCash, EasyPaisa, or Bank Transfer. Remaining amount will be paid upon parcel delivery.',
+            codOptionMessage: 'Advance delivery charges must be paid first via JazzCash, EasyPaisa, or Bank Transfer. Remaining amount is paid on delivery. Fresh prep: 3–4 days (+3–7 days for out-of-city delivery).',
             bankOptionTitle: 'Bank / JazzCash / EasyPaisa Transfer',
-            bankOptionMessage: 'Pay via Bank or Mobile Wallet in advance — PKR 75 courier charges will be deducted automatically and your parcel will be dispatched without any COD fee.',
+            bankOptionMessage: 'Pay via Bank or Mobile Wallet in advance — PKR 75 courier charges are waived automatically. Fresh prep: 3–4 days (+3–7 days for out-of-city delivery).',
 
             accountBankName: 'JazzCash / EasyPaisa',
             accountTitle: 'Ghulam Ghouse',
@@ -681,14 +844,14 @@
             'oil-200':           '',
             'shampoo-100':       'TRENDING',
             'shampoo-220':       '',
-            'soap-whitening-sm': 'MADE TO ORDER • MIN 10',
-            'soap-whitening-lg': 'MADE TO ORDER • MIN 5',
-            'soap-neem-sm':      'MADE TO ORDER • MIN 10',
-            'soap-neem-lg':      'MADE TO ORDER • MIN 5',
-            'soap-loofah-lg':    'MADE TO ORDER • MIN 5',
-            'ubtan-powder':      'MADE TO ORDER',
-            'hair-mask':         'MADE TO ORDER',
-            'winter-moisturizer':'NEW • MADE TO ORDER'
+            'soap-whitening-sm': 'FRESH BATCH 3–4D • MIN 5',
+            'soap-whitening-lg': 'FRESH BATCH 3–4D • MIN 3',
+            'soap-neem-sm':      'FRESH BATCH 3–4D • MIN 5',
+            'soap-neem-lg':      'FRESH BATCH 3–4D • MIN 3',
+            'soap-loofah-lg':    'FRESH BATCH 3–4D • MIN 3',
+            'ubtan-powder':      'FRESH BATCH 3–4D',
+            'hair-mask':         'FRESH BATCH 3–4D',
+            'winter-moisturizer':'NEW • FRESH BATCH 3–4D'
         };
 
         const BADGE_PRESETS = {
@@ -710,8 +873,8 @@
             const raw = (PRODUCT_BADGE_CONFIG[id] || '').trim();
             if (!raw) return '';
 
-            const shouldBlink = !/no-blink/i.test(raw);
-            const cleanKey = raw.replace(/no-blink/i, '').trim();
+            const shouldBlink = !/ no-blink /i.test(raw);
+            const cleanKey = raw.replace(/ no-blink /i, '').trim();
             if (!cleanKey) return '';
 
             const lowerKey = cleanKey.toLowerCase();
@@ -733,7 +896,7 @@
                 label = `SAVE ${match[1].trim().toUpperCase()}`;
                 icon = BADGE_PRESETS['save-pkr'].icon;
                 classes = BADGE_PRESETS['save-pkr'].classes;
-            } else if (/made to order/i.test(cleanKey)) {
+            } else if (/made to order|fresh batch/i.test(cleanKey)) {
                 icon = 'fas fa-clock';
                 classes = 'bg-amber-500 text-gray-950 border-amber-600';
             }
@@ -779,9 +942,11 @@
         }
 
         function isProductAvailable(id) {
-            if (id.startsWith('custom-bundle-')) return true;
+            if (id.startsWith('custom-bundle-')) {
+                return isTabEnabled('bundles');
+            }
             const prod = allProducts.find(item => item.id === id);
-            if (!SHOW_SOAPS_TAB && prod && prod.category === 'soaps') {
+            if (prod && !isTabEnabled(prod.category)) {
                 return false;
             }
             return getProductStatus(id) === 'in-stock';
@@ -801,6 +966,8 @@
 
         // ==========================================
         // 1. INDIVIDUAL PRODUCTS DATABASE (5 CATEGORIES)
+        // نوٹ: جب صابن کی ویڈیو بن جائے تو videoEmbed: '' کے اندر
+        // یوٹیوب ایمبیڈ لنک (مثلاً 'https://www.youtube.com/embed/VIDEO_ID') ڈال دیں۔
         // ==========================================
         const allProducts = [
             // --- HAIR OILS ---
@@ -842,7 +1009,7 @@
                 name: 'Organic Hair Shampoo (100 ml)',
                 price: 1000,
                 image: 'https://lh3.googleusercontent.com/d/1dk7FOdiiDCP51uzwF0wyN-3jB2C_dXo3',
-                videoEmbed: 'https://www.youtube.com/embed/BiN0LQDNQcE', 
+                videoEmbed: 'https://www.youtube.com/embed/BiN0LQDNQcE',
                 desc: 'Sulfate and paraben-free natural shampoo. Cleans scalp gently without stripping away natural moisture.',
                 desc_ur: 'سلفیٹ اور پیرابین سے پاک قدرتی شیمپو۔ قدرتی نمی کو متاثر کیے بغیر سر کی جلد کی بہترین صفائی کرتا ہے۔'
             },
@@ -857,14 +1024,14 @@
                 desc_ur: 'اورگینک فارمولا شیمپو کا باقاعدہ سائز۔ بالوں کو انتہائی نرم، ریشمی اور چمکدار بناتا ہے۔'
             },
 
-            // --- ORGANIC SOAPS ---
+            // --- ORGANIC SOAPS (ویڈیو لنک یہاں خالی چھوڑا ہے، ویڈیو بننے پر لنک پیسٹ کر دیں) ---
             {
                 id: 'soap-whitening-sm',
                 category: 'soaps',
                 name: 'Whitening Soap (Small)',
                 price: 250,
                 image: 'https://lh3.googleusercontent.com/d/1y140y10PuEnQzSEaxaGPmYLqUCSJnC__',
-                videoEmbed: 'https://www.youtube.com/embed/SPNBt55J1XY',
+                videoEmbed: '', // <-- صابن کی ویڈیو بننے پر یہاں یوٹیوب Embed لنک لگائیں
                 desc: 'Pure blend botanical whitening soap (Small size). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.',
                 desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (چھوٹا سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔'
             },
@@ -874,7 +1041,7 @@
                 name: 'Whitening Soap (Large)',
                 price: 500,
                 image: 'https://lh3.googleusercontent.com/d/1Jdf9MdFDEmubx-Bg3-Kep_dgG2bJg_Ei',
-                videoEmbed: 'https://www.youtube.com/embed/SPNBt55J1XY',
+                videoEmbed: '', // <-- صابن کی ویڈیو بننے پر یہاں یوٹیوب Embed لنک لگائیں
                 desc: 'Pure blend botanical whitening soap (Large size). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.',
                 desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (بڑا سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔'
             },
@@ -884,7 +1051,7 @@
                 name: 'Neem Soap (Small)',
                 price: 250,
                 image: 'https://lh3.googleusercontent.com/d/1g1lths4t5oA_SAObJ2dDleUkrlVR4RL5',
-                videoEmbed: 'https://www.youtube.com/embed/SPNBt55J1XY',
+                videoEmbed: '', // <-- صابن کی ویڈیو بننے پر یہاں یوٹیوب Embed لنک لگائیں
                 desc: 'Anti-bacterial organic neem soap (Small size). Highly effective against acne, pimples, and skin itchiness.',
                 desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (چھوٹا سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔'
             },
@@ -894,7 +1061,7 @@
                 name: 'Neem Soap (Large)',
                 price: 500,
                 image: 'https://lh3.googleusercontent.com/d/1j7inbVPTmy1O2x1n7BCXmj8pDqVvht-D',
-                videoEmbed: 'https://www.youtube.com/embed/SPNBt55J1XY',
+                videoEmbed: '', // <-- صابن کی ویڈیو بننے پر یہاں یوٹیوب Embed لنک لگائیں
                 desc: 'Anti-bacterial organic neem soap (Large size). Highly effective against acne, pimples, and skin itchiness.',
                 desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (بڑا سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔'
             },
@@ -904,12 +1071,12 @@
                 name: 'Natural Loofah Soap',
                 price: 500,
                 image: 'https://lh3.googleusercontent.com/d/11l2lxpngQV6nvlLVlC7oSq8LO7RNwY4P',
-                videoEmbed: 'https://www.youtube.com/embed/SPNBt55J1XY',
+                videoEmbed: '', // <-- صابن کی ویڈیو بننے پر یہاں یوٹیوب Embed لنک لگائیں
                 desc: 'Exfoliating soap embedded with natural loofah fiber (Large size). Gently removes dead skin cells.',
                 desc_ur: 'قدرتی لوفہ فائبر پر مشتمل صابن (بڑا سائز)۔ مردہ جلد کے خلیوں کو آہستہ سے صاف کرتا ہے۔'
             },
 
-            // --- INDIVIDUAL CARE ESSENTIALS (5th Tab — Made to Order, No Min Qty) ---
+            // --- INDIVIDUAL CARE ESSENTIALS (Made to Order, No Min Qty) ---
             {
                 id: 'ubtan-powder',
                 category: 'essentials',
@@ -934,8 +1101,7 @@
                 id: 'winter-moisturizer',
                 category: 'essentials',
                 name: 'Herbal Winter Moisturizer',
-                price: 650, // <-- یہاں سے قیمت (Price) آسانی سے بدل سکتے ہیں
-                // <-- کل کو اصل تصویر کا لنک یہاں پیسٹ کر دیں (ابھی فرضی/Placeholder تصویر لگی ہے)
+                price: 650,
                 image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'><rect width='320' height='320' rx='24' fill='%23eef7f1'/><circle cx='160' cy='125' r='54' fill='%232d5a42' opacity='0.14'/><rect x='110' y='105' width='100' height='78' rx='18' fill='%232d5a42'/><rect x='122' y='88' width='76' height='22' rx='8' fill='%23d4af37'/><text x='160' y='150' font-family='Arial, sans-serif' font-size='13' font-weight='bold' fill='%23ffffff' text-anchor='middle'>FANGAM</text><text x='160' y='215' font-family='Arial, sans-serif' font-size='15' font-weight='bold' fill='%231b382b' text-anchor='middle'>Winter Moisturizer</text><text x='160' y='238' font-family='Arial, sans-serif' font-size='11' fill='%234a8b66' text-anchor='middle'>Image Coming Soon</text></svg>",
                 videoEmbed: '',
                 desc: 'Rich botanical winter moisturizing cream for deep hydration, soft glowing skin, and protection against winter dryness. Freshly crafted upon order.',
@@ -943,12 +1109,7 @@
             }
         ];
 
-        // ==========================================
-        // CUSTOM BUNDLE STATE — multiple products per category
-        // Each category stores { productId: quantity }.
-        // ==========================================
         let customBundleState = { oil: {}, shampoo: {}, soap: {} };
-
         let cart = {};
         let currentTab = 'oils';
         let modalQtyVal = 1;
@@ -960,11 +1121,13 @@
             return '#FO-' + Math.floor(1000 + Math.random() * 9000);
         }
 
-        function applySoapsTabVisibility() {
-            const soapsBtn = document.getElementById('tab-btn-soaps');
-            if (soapsBtn) {
-                soapsBtn.classList.toggle('hidden', !SHOW_SOAPS_TAB);
-            }
+        function applyTabsVisibility() {
+            ['oils', 'shampoos', 'soaps', 'essentials', 'bundles'].forEach(tabKey => {
+                const btn = document.getElementById(`tab-btn-${tabKey}`);
+                if (btn) {
+                    btn.classList.toggle('hidden', !isTabEnabled(tabKey));
+                }
+            });
         }
 
         function sanitizeCartAgainstStatus() {
@@ -1016,7 +1179,7 @@
             currentOrderId = generateOrderId();
             document.getElementById('active-order-id-label').innerText = currentOrderId;
 
-            applySoapsTabVisibility();
+            applyTabsVisibility();
             applyStaticConfigText();
             loadCartFromStorage();
             sanitizeCartAgainstStatus();
@@ -1027,19 +1190,20 @@
 
         function handleUrlHash() {
             const hash = window.location.hash.replace('#', '');
-            const allowedTabs = ['oils', 'shampoos', 'essentials', 'bundles'];
-            if (SHOW_SOAPS_TAB) allowedTabs.splice(2, 0, 'soaps');
+            const enabledTabs = getEnabledTabs();
+            const fallbackTab = enabledTabs[0] || 'oils';
 
-            if (allowedTabs.includes(hash)) {
+            if (enabledTabs.includes(hash)) {
                 switchTab(hash, false);
             } else {
-                switchTab('oils', false);
+                switchTab(fallbackTab, false);
             }
         }
 
         function switchTab(tabKey, updateHash = true) {
-            if (tabKey === 'soaps' && !SHOW_SOAPS_TAB) {
-                tabKey = 'oils';
+            const enabledTabs = getEnabledTabs();
+            if (!isTabEnabled(tabKey)) {
+                tabKey = enabledTabs[0] || 'oils';
             }
 
             currentTab = tabKey;
@@ -1048,10 +1212,11 @@
             ['oils', 'shampoos', 'soaps', 'essentials', 'bundles'].forEach(t => {
                 const btn = document.getElementById(`tab-btn-${t}`);
                 if (!btn) return;
-                if (t === 'soaps' && !SHOW_SOAPS_TAB) {
+                if (!isTabEnabled(t)) {
                     btn.classList.add('hidden');
                     return;
                 }
+                btn.classList.remove('hidden');
                 if (t === tabKey) {
                     btn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-brand-accent text-brand-dark shadow-md";
                 } else {
@@ -1070,7 +1235,7 @@
                 },
                 soaps: {
                     title: 'Pure Organic Herbal Soaps (Made to Order)',
-                    desc: 'Small Soaps (PKR 250) — Min. 10 pcs | Large & Loofah Soaps (PKR 500) — Min. 5 pcs.'
+                    desc: 'Small Soaps (PKR 250): Min 5 pcs • Large Soaps (PKR 500): Min 3 pcs • Mixed Small + Large: Min PKR 1,500 total.'
                 },
                 essentials: {
                     title: 'Individual Care Essentials (Made to Order)',
@@ -1086,21 +1251,24 @@
             document.getElementById('current-category-desc').innerText = titles[tabKey].desc;
 
             // Banners visibility
-            document.getElementById('soaps-moq-banner').classList.toggle('hidden', !(tabKey === 'soaps' && SHOW_SOAPS_TAB));
+            const showSoapsBanner = tabKey === 'soaps' && isTabEnabled('soaps');
+            document.getElementById('soaps-moq-banner').classList.toggle('hidden', !showSoapsBanner);
             document.getElementById('essentials-mto-banner').classList.toggle('hidden', tabKey !== 'essentials');
 
-            // Bundles vs Standard Grid visibility
+            // Bundles vs Standard Grid visibility (do not render inactive tab DOM/images)
             const customBundleSec = document.getElementById('custom-bundle-section');
             const productsGrid = document.getElementById('products-grid');
 
             if (tabKey === 'bundles') {
-                customBundleSec.classList.remove('hidden');
+                productsGrid.innerHTML = '';
                 productsGrid.classList.add('hidden');
+                customBundleSec.classList.remove('hidden');
                 renderCustomBundleBuilder();
             } else {
                 customBundleSec.classList.add('hidden');
                 productsGrid.classList.remove('hidden');
                 renderProducts();
+                if (showSoapsBanner) updateSoapsSmartRuleUI();
             }
         }
 
@@ -1225,7 +1393,7 @@
                             </div>
                             <div class="flex items-center gap-3">
                                 <div class="w-14 h-14 rounded-lg bg-gray-50 border border-gray-100 flex items-center justify-center p-1 flex-shrink-0">
-                                    <img src="${item.image}" alt="${item.name}" class="max-h-full max-w-full object-contain">
+                                    <img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
                                 </div>
                                 <div class="min-w-0 flex-1">
                                     <div class="text-xs sm:text-sm font-bold text-gray-800 leading-snug">${item.name}</div>
@@ -1240,11 +1408,10 @@
         }
 
         function renderCustomBundleBuilder() {
-            const oils = allProducts.filter(p => p.category === 'oils');
-            const shampoos = allProducts.filter(p => p.category === 'shampoos');
-            const soaps = allProducts.filter(p => p.category === 'soaps');
+            const oils = isTabEnabled('oils') ? allProducts.filter(p => p.category === 'oils') : [];
+            const shampoos = isTabEnabled('shampoos') ? allProducts.filter(p => p.category === 'shampoos') : [];
+            const soaps = isTabEnabled('soaps') ? allProducts.filter(p => p.category === 'soaps') : [];
 
-            // Remove selections that have been switched off / become unavailable.
             ['oil', 'shampoo', 'soap'].forEach(type => {
                 Object.keys(customBundleState[type]).forEach(id => {
                     if (!isProductAvailable(id)) delete customBundleState[type][id];
@@ -1260,7 +1427,7 @@
             const soapItems = getBundleSelectedItems('soap');
             const soapTotals = getBundleSoapTotals();
 
-            const setStepStatus = (id, entries, label) => {
+            const setStepStatus = (id, entries) => {
                 const el = document.getElementById(id);
                 const count = entries.reduce((sum, entry) => sum + entry.qty, 0);
                 el.innerText = entries.length ? `${entries.length} option(s) • ${count} item(s)` : 'Not Selected';
@@ -1268,9 +1435,9 @@
                     ? 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800'
                     : 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-gray-200 text-gray-700';
             };
-            setStepStatus('bundle-step1-status', oilItems, 'Oil');
-            setStepStatus('bundle-step2-status', shampooItems, 'Shampoo');
-            setStepStatus('bundle-step3-status', soapItems, 'Soap');
+            setStepStatus('bundle-step1-status', oilItems);
+            setStepStatus('bundle-step2-status', shampooItems);
+            setStepStatus('bundle-step3-status', soapItems);
 
             let origTotal = 0;
             const selectedSummaryParts = [];
@@ -1357,6 +1524,10 @@
         // ==========================================
         function renderProducts() {
             const container = document.getElementById('products-grid');
+            if (!isTabEnabled(currentTab)) {
+                container.innerHTML = '';
+                return;
+            }
             const filtered = allProducts.filter(p => p.category === currentTab);
 
             container.innerHTML = filtered.map(p => {
@@ -1370,15 +1541,15 @@
                 if (!available) {
                     cartActionHtml = renderStatusBadgeButton(p.id, 'py-2.5 text-sm');
                 } else if (qty === 0) {
-                    const addLabel = minQty > 1 ? `Add (${minQty} Min.)` : 'Add to Cart';
+                    const addLabel = 'Add to Cart';
                     cartActionHtml = `
                         <button onclick="updateCartQty('${p.id}', ${minQty})" class="w-full bg-brand-primary hover:bg-brand-dark text-white text-sm font-semibold py-2.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2">
                             <i class="fas fa-plus text-xs"></i> ${addLabel}
                         </button>
                     `;
                 } else {
-                    const nextMinus = qty <= minQty ? 0 : qty - 1;
-                    const minusTitle = qty <= minQty ? `Remove` : 'Decrease quantity';
+                    const nextMinus = Math.max(0, qty - 1);
+                    const minusTitle = nextMinus === 0 ? 'Remove' : 'Decrease quantity';
                     cartActionHtml = `
                         <div class="space-y-1">
                             <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl p-1">
@@ -1386,7 +1557,7 @@
                                 <span class="font-bold text-brand-dark text-sm">${qty}</span>
                                 <button onclick="updateCartQty('${p.id}', ${qty + 1})" class="w-8 h-8 rounded-lg bg-white text-brand-dark font-bold hover:bg-gray-100 flex items-center justify-center shadow-sm">+</button>
                             </div>
-                            ${minQty > 1 ? `<div class="text-[10px] text-amber-800 font-semibold text-center">Min. order: ${minQty} pcs (Made to Order)</div>` : ''}
+                            ${p.category === 'soaps' ? `<div class="text-[10px] text-amber-800 font-semibold text-center">Min: 5 Small / 3 Large / PKR 1,500 Mixed</div>` : ''}
                         </div>
                     `;
                 }
@@ -1400,7 +1571,7 @@
                         <div>
                             <div class="w-full h-52 rounded-xl overflow-hidden mb-3 bg-gray-50/70 border border-gray-100 flex items-center justify-center p-3 relative">
                                 ${cornerBadgeHtml ? `<div class="absolute top-2.5 left-2.5 z-10">${cornerBadgeHtml}</div>` : ''}
-                                <img src="${p.image}" alt="${p.name}" class="max-h-full max-w-full object-contain hover:scale-105 transition duration-300" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';">
+                                <img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain hover:scale-105 transition duration-300" onerror="this.onerror=null; this.src='https://via.placeholder.com/300';">
                             </div>
                             <h3 class="text-base font-bold text-gray-800 mb-1 line-clamp-1">${p.name}</h3>
                             <div class="text-lg font-extrabold text-brand-dark mb-1">PKR ${p.price.toLocaleString()}</div>
@@ -1419,7 +1590,7 @@
 
         function openProductModal(id) {
             const p = allProducts.find(item => item.id === id);
-            if (!p) return;
+            if (!p || !isTabEnabled(p.category)) return;
             currentModalProductId = id;
             const minQty = getMinOrderQty(id);
             modalQtyVal = cart[id] ? Math.max(minQty, cart[id].qty) : minQty;
@@ -1457,14 +1628,17 @@
                 urBox.classList.add('hidden');
             }
 
-            const videoSec = document.getElementById('modal-video-section');
+            const videoPlayerBox = document.getElementById('modal-video-player-box');
             const videoFrame = document.getElementById('modal-video-iframe');
+            const videoPlaceholder = document.getElementById('modal-video-placeholder');
             if (p.videoEmbed && p.videoEmbed.trim() !== '') {
                 videoFrame.src = p.videoEmbed;
-                videoSec.classList.remove('hidden');
+                videoPlayerBox.classList.remove('hidden');
+                videoPlaceholder.classList.add('hidden');
             } else {
                 videoFrame.src = '';
-                videoSec.classList.add('hidden');
+                videoPlayerBox.classList.add('hidden');
+                videoPlaceholder.classList.remove('hidden');
             }
 
             const qtyBox = document.getElementById('modal-qty-box');
@@ -1621,6 +1795,7 @@
             if (isFreeDelivery) freeBadge.classList.remove('hidden');
             else freeBadge.classList.add('hidden');
 
+            updateSoapsSmartRuleUI();
             renderCartModalItems();
         }
 
@@ -1638,23 +1813,24 @@
                 emptyMsg.classList.add('hidden');
                 footerSummary.classList.remove('hidden');
 
+                const soapsRule = evaluateSoapsTabOrderStatus();
+
                 container.innerHTML = keys.map(id => {
                     const item = cart[id];
                     const isCustomBundle = item.id.startsWith('custom-bundle-');
-                    const minQty = isCustomBundle ? 1 : getMinOrderQty(item.id);
-                    const nextMinus = item.qty <= minQty ? 0 : item.qty - 1;
+                    const nextMinus = Math.max(0, item.qty - 1);
                     return `
                         <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 flex flex-col gap-2">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center space-x-3 flex-1 min-w-0">
                                     <div class="w-12 h-12 rounded-lg bg-white border border-gray-200 flex items-center justify-center p-1 flex-shrink-0">
-                                        <img src="${item.image}" class="max-h-full max-w-full object-contain">
+                                        <img src="${item.image}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain">
                                     </div>
                                     <div class="min-w-0 flex-1">
                                         <h4 class="font-bold text-gray-800 text-xs sm:text-sm ${isCustomBundle ? 'leading-snug' : 'truncate'}">${item.name}</h4>
                                         <div class="text-xs text-brand-primary font-semibold">PKR ${item.price.toLocaleString()} each</div>
-                                        ${minQty > 1 ? `<div class="text-[10px] text-amber-800 font-semibold">Min. Order: ${minQty} pcs (Made to Order)</div>` : ''}
-                                        ${item.category === 'essentials' ? `<div class="text-[10px] text-emerald-700 font-semibold">Made to Order • Freshly Prepared</div>` : ''}
+                                        ${item.category === 'soaps' ? `<div class="text-[10px] ${soapsRule.valid ? 'text-emerald-700' : 'text-rose-700'} font-semibold">Soaps Rule: Min 5 Small / 3 Large / PKR 1,500 Mixed</div>` : ''}
+                                        ${item.category === 'essentials' ? `<div class="text-[10px] text-emerald-700 font-semibold">Made to Order • Freshly Prepared (3–4d + 3–7d out-city)</div>` : ''}
                                     </div>
                                 </div>
                                 <button type="button" onclick="removeFromCart('${item.id}')" class="text-red-600 hover:text-white bg-red-50 hover:bg-red-600 px-2.5 py-1.5 rounded-lg transition text-xs font-bold flex items-center gap-1 flex-shrink-0" title="Remove Item">
@@ -1694,7 +1870,7 @@
                 freeRow.classList.add('hidden');
                 const remaining = cfg.freeDeliveryThreshold - subtotal;
                 offerBanner.className = "bg-amber-50 border border-amber-200 text-amber-900 p-3 rounded-xl text-xs mb-3 flex items-center gap-2 font-medium";
-                offerText.innerHTML = subtotal > 0 
+                offerText.innerHTML = subtotal > 0
                     ? `Add <strong>PKR ${remaining.toLocaleString()}</strong> more to unlock <strong>FREE Delivery all over Pakistan</strong>!`
                     : `Shop for PKR ${cfg.freeDeliveryThreshold.toLocaleString()}+ to unlock FREE Delivery all over Pakistan!`;
             }
@@ -1772,6 +1948,12 @@
                 return;
             }
 
+            const soapsRule = evaluateSoapsTabOrderStatus();
+            if (soapsRule.hasSoaps && !soapsRule.valid) {
+                alert(soapsRule.message);
+                return;
+            }
+
             document.getElementById('checkout-order-id').innerText = currentOrderId;
             handlePaymentMethodChange();
 
@@ -1793,6 +1975,12 @@
             updateCartUI();
             const items = Object.values(cart);
             if (items.length === 0) { alert('Your cart is empty!'); return; }
+
+            const soapsRule = evaluateSoapsTabOrderStatus();
+            if (soapsRule.hasSoaps && !soapsRule.valid) {
+                alert(soapsRule.message);
+                return;
+            }
 
             const name = document.getElementById('cust-name').value.trim();
             const phone = document.getElementById('cust-phone').value.trim();
@@ -1869,6 +2057,7 @@
                 msg += `*Balance Payable on Delivery (COD):* PKR ${totals.codBalanceOnDelivery.toLocaleString()}\n`;
             }
             msg += `---------------------------------\n`;
+            msg += `*Dispatch & Delivery Note:* Fresh batch preparation takes 3–4 days. For out-of-city / long-distance delivery, please allow an additional 3–7 days in transit.\n`;
             msg += `Thank you for shopping with Fangam Organic!`;
 
             cart = {};
