@@ -1753,7 +1753,7 @@
         <div class="modal-content">
             <span class="modal-close" onclick="closeSocialModal()">&times;</span>
             <h3 style="color: var(--primary-green); margin-bottom: 10px;">Live Customer Social Feedback</h3>
-            <img id="modalImg" src="https://lh3.googleusercontent.com/d/1QK_5DV8XYf3TrT0rPH0O-NuGR7RKlha3" alt="Feedback" loading="lazy" decoding="async">
+            <img id="modalImg" src="https://lh3.googleusercontent.com/d/1QK_5DV8XYf3TrT0rPH0O-NuGR7RKlha3" alt="Customer social feedback screenshot" loading="eager" decoding="async">
             <div style="margin-top: 15px;">
                 <button class="tab-btn" onclick="prevModalImg()">❮ Prev</button>
                 <button class="tab-btn" onclick="nextModalImg()">Next ❯</button>
@@ -2244,12 +2244,9 @@
             const pauseScroll = () => { isPaused = true; stopScroll(); };
             const resumeScroll = () => { isPaused = false; startScroll(); };
 
-            track.addEventListener('mouseenter', pauseScroll);
-            track.addEventListener('mouseleave', resumeScroll);
-            track.addEventListener('touchstart', pauseScroll, { passive: true });
-            track.addEventListener('touchend', () => { window.setTimeout(resumeScroll, 1800); }, { passive: true });
-            track.addEventListener('pointerdown', pauseScroll, { passive: true });
-            track.addEventListener('pointerup', () => { window.setTimeout(resumeScroll, 1800); }, { passive: true });
+            // Keep all three customer-review tickers moving continuously.
+            // User interaction with a card must not leave the ticker paused.
+            // Only stop while the browser tab is hidden or the track is off-screen.
 
             if ('IntersectionObserver' in window) {
                 const reviewObserver = new IntersectionObserver(entries => {
@@ -2284,7 +2281,11 @@
             document.body.style.overflow = '';
         }
         document.addEventListener('keydown', event => {
-            if (event.key === 'Escape') closeFangamImageLightbox();
+            if (event.key === 'Escape') {
+                closeFangamImageLightbox();
+                const socialModal = document.getElementById('socialModal');
+                if (socialModal && socialModal.classList.contains('active')) closeSocialModal();
+            }
         });
 
         function openReviewPopup(cardElement) {
@@ -2311,21 +2312,61 @@
             "https://lh3.googleusercontent.com/d/1r2vho6lZRTEFQWPfyNScSTUbY4o5Xt0z"
         ];
         let screenshotIndex = 0;
+        const screenshotCache = new Map();
+        let screenshotLoadToken = 0;
+
+        // Warm the next few screenshots in the background so Next/Prev feels instant.
+        function preloadSocialScreenshot(index) {
+            const normalized = (index + socialScreenshots.length) % socialScreenshots.length;
+            const url = socialScreenshots[normalized];
+            if (screenshotCache.has(url)) return screenshotCache.get(url);
+            const image = new Image();
+            image.decoding = 'async';
+            image.src = url;
+            const promise = image.decode ? image.decode().catch(() => {}) : new Promise(resolve => {
+                image.onload = resolve;
+                image.onerror = resolve;
+            });
+            screenshotCache.set(url, promise);
+            return promise;
+        }
+
+        function showSocialScreenshot(index) {
+            screenshotIndex = (index + socialScreenshots.length) % socialScreenshots.length;
+            const modalImage = document.getElementById('modalImg');
+            const token = ++screenshotLoadToken;
+            const url = socialScreenshots[screenshotIndex];
+            // Assign immediately; cached/preloaded images render without waiting for another turn.
+            modalImage.src = url;
+            modalImage.loading = 'eager';
+            modalImage.decoding = 'async';
+            // Prepare the next two and previous one while the current screenshot is visible.
+            [1, 2, -1].forEach(offset => preloadSocialScreenshot(screenshotIndex + offset));
+            const current = preloadSocialScreenshot(screenshotIndex);
+            current.then(() => {
+                if (token === screenshotLoadToken && modalImage.isConnected) {
+                    modalImage.src = url;
+                }
+            });
+        }
 
         function openSocialModal() {
-            document.getElementById('socialModal').classList.add('active');
+            const modal = document.getElementById('socialModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            showSocialScreenshot(screenshotIndex);
+            // The modal is opened only on request: now warm every remaining screenshot
+            // so repeated Next/Prev taps can advance without waiting for network fetches.
+            socialScreenshots.forEach((_, index) => {
+                if (index !== screenshotIndex) preloadSocialScreenshot(index);
+            });
         }
         function closeSocialModal() {
             document.getElementById('socialModal').classList.remove('active');
+            document.body.style.overflow = '';
         }
-        function nextModalImg() {
-            screenshotIndex = (screenshotIndex + 1) % socialScreenshots.length;
-            document.getElementById('modalImg').src = socialScreenshots[screenshotIndex];
-        }
-        function prevModalImg() {
-            screenshotIndex = (screenshotIndex - 1 + socialScreenshots.length) % socialScreenshots.length;
-            document.getElementById('modalImg').src = socialScreenshots[screenshotIndex];
-        }
+        function nextModalImg() { showSocialScreenshot(screenshotIndex + 1); }
+        function prevModalImg() { showSocialScreenshot(screenshotIndex - 1); }
 
         function openHerbPopup(imgSrc, herbName) {
             document.getElementById('herbModalImg').src = imgSrc;
