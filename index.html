@@ -11,7 +11,7 @@
       "@id": "https://fangamorganic.com/#organization",
       "name": "Fangam Organic",
       "url": "https://fangamorganic.com/",
-      "logo": "https://fangamorganic.com/logo.png",
+      "logo": "https://lh3.googleusercontent.com/d/1D8ZyCUA2QTIPatHd2oV8gxTMr_dPrrH3",
       "sameAs": [
         "https://www.facebook.com/fangamorganic",
         "https://www.instagram.com/fangamorganic",
@@ -26,11 +26,6 @@
       "name": "Fangam Organic",
       "publisher": {
         "@id": "https://fangamorganic.com/#organization"
-      },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://fangamorganic.com/?s={search_term_string}",
-        "query-input": "required name=search_term_string"
       }
     },
     {
@@ -50,7 +45,25 @@
 }
 </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover Fangam Organic herbal hair oils, shampoos and handmade soaps, crafted with botanical ingredients for natural hair and skin care.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://fangamorganic.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fangam Organic">
+    <meta property="og:title" content="Fangam Organic | Pure & Natural Herbal Products">
+    <meta property="og:description" content="Explore Fangam Organic herbal hair oils, shampoos and handmade soaps.">
+    <meta property="og:url" content="https://fangamorganic.com/">
+    <meta property="og:image" content="https://lh3.googleusercontent.com/d/1jOjuL7H3si4KkmlYKUJGf6ynfvuy2bB3">
+    <meta property="og:image:alt" content="Fangam Organic herbal hair care products">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fangam Organic | Pure & Natural Herbal Products">
+    <meta name="twitter:description" content="Explore Fangam Organic herbal hair oils, shampoos and handmade soaps.">
+    <meta name="twitter:image" content="https://lh3.googleusercontent.com/d/1jOjuL7H3si4KkmlYKUJGf6ynfvuy2bB3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://lh3.googleusercontent.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <title>Fangam Organic - Pure & Natural Herbal Products</title>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -135,6 +148,17 @@
             color: var(--primary-green);
         }
 
+        /* --- Lightweight Hero Slider Controls --- */
+        .hero-settings { max-width: 1300px; margin: 12px auto 0; padding: 0 20px; }
+        .hero-settings[hidden] { display: none !important; }
+        .hero-settings-trigger { border: 1px solid #c8e6c9; background: #fff; color: var(--primary-green); border-radius: 20px; padding: 7px 13px; font-size: 11px; font-weight: 600; cursor: pointer; }
+        .hero-settings-panel { margin-top: 8px; padding: 12px 14px; border: 1px solid #dcebdc; border-radius: 10px; background: #fff; box-shadow: 0 3px 12px rgba(0,0,0,.05); }
+        .hero-settings-heading { color: var(--primary-green); font-size: 13px; font-weight: 700; margin-bottom: 9px; }
+        .hero-settings-options { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+        .hero-settings-options label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; }
+        .hero-settings-options input { accent-color: var(--primary-green); width: 15px; height: 15px; }
+        .hero-settings-note { margin-top: 9px; color: #68756a; font-size: 10px; line-height: 1.6; }
+
         /* --- Hero Banner Slider --- */
         .hero-slider-container {
             position: relative;
@@ -156,6 +180,7 @@
             background-position: center;
         }
         .hero-slide.active { opacity: 1; }
+        .hero-slide[hidden] { display: none !important; }
         .hero-slide::before {
             content: '';
             position: absolute;
@@ -261,6 +286,46 @@
         }
         @media (min-width: 900px) {
             .product-slide img { max-height: 300px; }
+        }
+
+        /* Pure Oils: one consistent, responsive showcase frame for mixed image ratios */
+        .oil-slider-frame {
+            height: clamp(330px, 34vw, 410px);
+            min-height: 0;
+            padding: 12px;
+            background: linear-gradient(145deg, #f5faf5, #edf5ee);
+            border: 1px solid #dceadd;
+            border-radius: 14px;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.85), 0 5px 18px rgba(35, 83, 43, 0.08);
+        }
+        .oil-slider-frame .product-slide {
+            padding: 14px;
+        }
+        .oil-slider-frame .product-slide img {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: none;
+            min-height: 0;
+            flex: 1 1 auto;
+            object-fit: contain;
+            object-position: center;
+            padding: 8px;
+            box-sizing: border-box;
+            background: #ffffff;
+            border: 1px solid #e8eee8;
+            border-radius: 11px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.055);
+        }
+        @media (max-width: 900px) {
+            .oil-slider-frame {
+                height: clamp(290px, 82vw, 370px);
+                min-height: 0;
+                margin: 0;
+                padding: 10px;
+            }
+            .oil-slider-frame .product-slide { padding: 10px; }
+            .oil-slider-frame .product-slide img { padding: 6px; }
         }
         .slide-caption {
             margin-top: 10px;
@@ -716,6 +781,10 @@
             .btn-google-action { margin-left: 0; width: 100%; justify-content: center; }
             .story-video-grid { grid-template-columns: 1fr; }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
     </style>
 </head>
 <body>
@@ -723,16 +792,14 @@
     <!-- Header & Navigation -->
     <header>
         <div class="nav-container">
-            <a href="#" class="logo">
-                <img src="https://lh3.googleusercontent.com/d/1D8ZyCUA2QTIPatHd2oV8gxTMr_dPrrH3" alt="Logo">
+            <a href="https://fangamorganic.com/" class="logo" aria-label="Fangam Organic home">
+                <img src="https://lh3.googleusercontent.com/d/1D8ZyCUA2QTIPatHd2oV8gxTMr_dPrrH3" alt="Fangam Organic logo" decoding="async" fetchpriority="high">
                 Fangam Organic
             </a>
             <ul class="nav-links" id="navLinks">
                 <li id="nav-pure-oils"><a href="#pure-oils">Pure Oils</a></li>
                 <li id="nav-pure-shampoos"><a href="#pure-shampoos">Shampoos</a></li>
                 <li id="nav-pure-soaps"><a href="#pure-soaps">Soaps</a></li>
-                <li id="nav-combo-offers"><a href="#combo-offers">Offers</a></li>
-                <li id="nav-on-demand"><a href="#on-demand">Custom Solution</a></li>
                 <li><a href="#making-stories">Making Stories</a></li>
                 <li><a href="https://fangamorganic.com/product-details"><i class="fa-solid fa-bag-shopping"></i> Quick Products</a></li>
                 <li><a href="https://fangamorganic.com/comments" target="_blank"><i class="fa-solid fa-comments"></i> Live Comments</a></li>
@@ -745,44 +812,63 @@
         </div>
     </header>
 
-    <!-- 6 Hero Slides Section -->
+    <!-- Hero Slider Section -->
+    <!-- Hero slider controls: per-browser preview/settings (see note in panel). -->
+    <section class="hero-settings" aria-label="Hero slider settings">
+        <button type="button" class="hero-settings-trigger" id="heroSettingsTrigger" aria-expanded="false" aria-controls="heroSettingsPanel">
+            <i class="fa-solid fa-sliders"></i> Slider Settings / سلائیڈر سیٹنگز
+        </button>
+        <div class="hero-settings-panel" id="heroSettingsPanel" hidden>
+            <div class="hero-settings-heading">Manage Top Sliders / اوپر والے سلائیڈرز آن یا آف کریں</div>
+            <div class="hero-settings-options">
+                <label><input type="checkbox" data-hero-toggle="oils" checked> <span>Pure Oils / خالص آئل</span></label>
+                <label><input type="checkbox" data-hero-toggle="shampoos" checked> <span>Shampoos / شیمپو</span></label>
+                <label><input type="checkbox" data-hero-toggle="soaps" checked> <span>Organic Soaps / آرگینک صابن</span></label>
+                <label><input type="checkbox" data-hero-toggle="onDemand"> <span>On-Demand / حسبِ ضرورت</span></label>
+                <label><input type="checkbox" data-hero-toggle="ubtan"> <span>Ubtan & Masks / اُبٹن اور ماسک</span></label>
+                <label><input type="checkbox" data-hero-toggle="bundles"> <span>Bundle Offers / بنڈل آفرز</span></label>
+            </div>
+            <p class="hero-settings-note" dir="rtl">یہ سیٹنگ اسی براؤزر میں محفوظ ہوگی۔ تمام وزیٹرز کے لیے مستقل تبدیلی کے لیے کوڈ میں SITE_SETTINGS.heroSlides کی ڈیفالٹ ویلیوز تبدیل کرکے GitHub پر اپ ڈیٹ کریں۔</p>
+        </div>
+    </section>
+
     <div class="hero-slider-container" id="heroSliderSection">
-        <div class="hero-slide active" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://lh3.googleusercontent.com/d/1jOjuL7H3si4KkmlYKUJGf6ynfvuy2bB3');">
+        <div class="hero-slide active" data-hero-key="oils" data-bg-gradient="linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4))" data-bg-url="https://lh3.googleusercontent.com/d/1jOjuL7H3si4KkmlYKUJGf6ynfvuy2bB3">
             <div class="hero-content">
                 <h1>Pure Organic Herbal Oils</h1>
                 <p>100% natural ingredients crafted to stop hair fall and stimulate deep root growth.</p>
                 <a href="#pure-oils" class="btn-shop">Explore Pure Oils</a>
             </div>
         </div>
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://lh3.googleusercontent.com/d/1Pxk1ml4ScOrVbCe4soYHmxZ9Zk-gRC37');">
+        <div class="hero-slide" data-hero-key="shampoos" data-bg-gradient="linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5))" data-bg-url="https://lh3.googleusercontent.com/d/1Pxk1ml4ScOrVbCe4soYHmxZ9Zk-gRC37">
             <div class="hero-content">
                 <h1>Pure Organic Shampoos</h1>
                 <p>SLS and paraben-free natural herbal care for silky, smooth, and nourished hair.</p>
                 <a href="#pure-shampoos" class="btn-shop">Explore Shampoos</a>
             </div>
         </div>
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://ik.imagekit.io/wxkxagmuc/Bright%20Green%20Herbal%20Soap%20Bar.png');">
+        <div class="hero-slide" data-hero-key="soaps" data-bg-gradient="linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4))" data-bg-url="https://ik.imagekit.io/wxkxagmuc/Bright%20Green%20Herbal%20Soap%20Bar.png">
             <div class="hero-content">
                 <h1>Pure Organic Soaps</h1>
                 <p>Handmade herbal soaps infused with natural oils and extracts for glowing skin.</p>
                 <a href="#pure-soaps" class="btn-shop">Explore Soaps</a>
             </div>
         </div>
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://lh3.googleusercontent.com/d/1qn72HuLR9Eiu4ZJCs5FRNN6h9_2UelHJ');">
+        <div class="hero-slide" data-hero-key="onDemand" data-bg-gradient="linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4))" data-bg-url="https://lh3.googleusercontent.com/d/1qn72HuLR9Eiu4ZJCs5FRNN6h9_2UelHJ">
             <div class="hero-content">
                 <h1>On-Demand Custom Solutions</h1>
                 <p>Tailored organic formulations prepared specially according to your individual needs.</p>
                 <a href="#on-demand" class="btn-shop">Custom Order</a>
             </div>
         </div>
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://lh3.googleusercontent.com/d/140r3pkyeVpWTh0hv6C5PilKwEWGoVv_t');">
+        <div class="hero-slide" data-hero-key="ubtan" data-bg-gradient="linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4))" data-bg-url="https://lh3.googleusercontent.com/d/140r3pkyeVpWTh0hv6C5PilKwEWGoVv_t">
             <div class="hero-content">
                 <h1>Organic Ubtan & Masks</h1>
                 <p>Traditional herbal powders crafted for radiant skin glow & smooth texture.</p>
                 <a href="#on-demand" class="btn-shop">Discover Ubtan</a>
             </div>
         </div>
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://lh3.googleusercontent.com/d/1k4ycMVahcgnjERrT6YgypMnKQD1socZO');">
+        <div class="hero-slide" data-hero-key="bundles" data-bg-gradient="linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5))" data-bg-url="https://lh3.googleusercontent.com/d/1k4ycMVahcgnjERrT6YgypMnKQD1socZO">
             <div class="hero-content">
                 <h1>Bundle Offers</h1>
                 <p>Special discounts on organic skincare & herbal hair care bundles. Order now!</p>
@@ -798,51 +884,51 @@
         <section id="pure-oils" class="product-section-wrapper" data-section="pureOils">
             <h2 class="section-title"><i class="fa-solid fa-bottle-droplet"></i> Pure Organic Hair Oils</h2>
             <div class="category-showcase-card">
-                <div class="product-slider-box auto-prod-slider">
+                <div class="product-slider-box auto-prod-slider oil-slider-frame">
                     <div class="product-slide active" data-title="Fangam Signature Oil Bottle">
-                        <img src="https://lh3.googleusercontent.com/d/1dk7FOdiiDCP51uzwF0wyN-3jB2C_dXo3" alt="Oil 1">
+                        <img src="https://lh3.googleusercontent.com/d/1dk7FOdiiDCP51uzwF0wyN-3jB2C_dXo3" alt="Oil 1" loading="lazy" decoding="async">
                     </div>
                     <div class="product-slide" data-title="Before After Result">
-                        <img src="https://lh3.googleusercontent.com/d/1g0e8zmS5nlV4i2df8l5ya4fNRkZQ08iU" alt="Oil 2">
+                        <img data-src="https://lh3.googleusercontent.com/d/1g0e8zmS5nlV4i2df8l5ya4fNRkZQ08iU" alt="Oil 2" loading="lazy" decoding="async">
                     </div>
                     <div class="product-slide" data-title="Deep Root Nourishment">
-                        <img src="https://lh3.googleusercontent.com/d/14D2hMn_vQMNeuYSg9cajttrLX5wEUBGG" alt="Oil 3">
+                        <img data-src="https://lh3.googleusercontent.com/d/14D2hMn_vQMNeuYSg9cajttrLX5wEUBGG" alt="Oil 3" loading="lazy" decoding="async">
                     </div>
                     <div class="product-slide" data-title="Fast Hair Growth">
-                        <img src="https://lh3.googleusercontent.com/d/10w03sHRCarqoh-fhYassynGejwFJBtYA" alt="Oil 4">
+                        <img data-src="https://lh3.googleusercontent.com/d/10w03sHRCarqoh-fhYassynGejwFJBtYA" alt="Oil 4" loading="lazy" decoding="async">
                     </div>
                     <div class="product-slide" data-title="Repeat Customr">
-                        <img src="https://lh3.googleusercontent.com/d/1tnn2idni5RP8babWWAVyl5DZMHoQc-lv" alt="Oil 5">
+                        <img data-src="https://lh3.googleusercontent.com/d/1tnn2idni5RP8babWWAVyl5DZMHoQc-lv" alt="Oil 5" loading="lazy" decoding="async">
                     </div>
                     <div class="product-slide" data-title="Social Media Comments">
-                        <img src="https://lh3.googleusercontent.com/d/1KeJsuHq-oxd29k0E_SlvQxY8KT4mhXTe" alt="Oil 6">
+                        <img data-src="https://lh3.googleusercontent.com/d/1KeJsuHq-oxd29k0E_SlvQxY8KT4mhXTe" alt="Oil 6" loading="lazy" decoding="async">
                     </div>
 		    <div class="product-slide" data-title="Social Media Comments">
-                        <img src="https://lh3.googleusercontent.com/d/1oBltcmYy6IxGQirYNg6t-SYaLnl90-C5" alt="Oil 7">
+                        <img data-src="https://lh3.googleusercontent.com/d/1oBltcmYy6IxGQirYNg6t-SYaLnl90-C5" alt="Oil 7" loading="lazy" decoding="async">
                     </div>
 		    <div class="product-slide" data-title="Social Media Comments">
-                        <img src="https://lh3.googleusercontent.com/d/1BHPZt5twxJi6IOwJiqfoeRRsw4d3o5Zp" alt="Oil 8">
+                        <img data-src="https://lh3.googleusercontent.com/d/1BHPZt5twxJi6IOwJiqfoeRRsw4d3o5Zp" alt="Oil 8" loading="lazy" decoding="async">
                     </div>
 		    <div class="product-slide" data-title="Social Media Comments">
-                        <img src="https://lh3.googleusercontent.com/d/1j1LexDHSEHybSvGr78c3kzoadLFD3H_9" alt="Oil 9">
+                        <img data-src="https://lh3.googleusercontent.com/d/1j1LexDHSEHybSvGr78c3kzoadLFD3H_9" alt="Oil 9" loading="lazy" decoding="async">
                     </div>
 		    <div class="product-slide" data-title="Social Media Comments">
-                        <img src="https://lh3.googleusercontent.com/d/1zmhFbdbl0LhUfRvnFh4esKJUybt23byr" alt="Oil 10">
+                        <img data-src="https://lh3.googleusercontent.com/d/1zmhFbdbl0LhUfRvnFh4esKJUybt23byr" alt="Oil 10" loading="lazy" decoding="async">
                     </div>
 		    <div class="product-slide" data-title="Social Media Comments">
-                        <img src="https://lh3.googleusercontent.com/d/1r2vho6lZRTEFQWPfyNScSTUbY4o5Xt0z" alt="Oil 11">
+                        <img data-src="https://lh3.googleusercontent.com/d/1r2vho6lZRTEFQWPfyNScSTUbY4o5Xt0z" alt="Oil 11" loading="lazy" decoding="async">
                     </div>
 		    <div class="product-slide" data-title="Social Media Comments">
-                        <img src="https://lh3.googleusercontent.com/d/1JHkS1v-9jBfR1KB28QcencfpZFU9vMOI" alt="Oil 12">
+                        <img data-src="https://lh3.googleusercontent.com/d/1JHkS1v-9jBfR1KB28QcencfpZFU9vMOI" alt="Oil 12" loading="lazy" decoding="async">
                     </div>
 		    <div class="product-slide" data-title="Combined Comments  on Meta  Business Suit">
-                        <img src="https://lh3.googleusercontent.com/d/14RDbwt3_lsJzHUQyf5NePeT9fCV6GFEr" alt="Oil 13">
+                        <img data-src="https://lh3.googleusercontent.com/d/14RDbwt3_lsJzHUQyf5NePeT9fCV6GFEr" alt="Oil 13" loading="lazy" decoding="async">
                     </div>
 		    <div class="product-slide" data-title="Combined Comments  on Meta  Business Suit">
-                        <img src="https://lh3.googleusercontent.com/d/1qoTb8F3BWaHikdcddoIMB2tKVNqtR1Ko" alt="Oil 14">
+                        <img data-src="https://lh3.googleusercontent.com/d/1qoTb8F3BWaHikdcddoIMB2tKVNqtR1Ko" alt="Oil 14" loading="lazy" decoding="async">
                     </div>
 		    <div class="product-slide" data-title="Combined Comments  on Meta  Business Suit">
-                        <img src="https://lh3.googleusercontent.com/d/10Ghggr6COS9PAOzmIze7Ltei0xCOto-F" alt="Oil 15">
+                        <img data-src="https://lh3.googleusercontent.com/d/10Ghggr6COS9PAOzmIze7Ltei0xCOto-F" alt="Oil 15" loading="lazy" decoding="async">
                     </div>
                 </div>
 
@@ -856,99 +942,99 @@
                     </button>
                     <div class="herb-grid">
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1jjFrU79qQm78v5Y8--UeiWtkisaqg-EE', 'Jatamansi (بالچھڑ)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1jjFrU79qQm78v5Y8--UeiWtkisaqg-EE" alt="Jatamansi">
+                            <img data-src="https://lh3.googleusercontent.com/d/1jjFrU79qQm78v5Y8--UeiWtkisaqg-EE" alt="Jatamansi" loading="lazy" decoding="async">
                             <span>Jatamansi</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1sEQQSsGEZpu0IENbHt0kFoYf7_--tu1z', 'Bhringraj (بھنگراج)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1sEQQSsGEZpu0IENbHt0kFoYf7_--tu1z" alt="Bhringraj">
+                            <img data-src="https://lh3.googleusercontent.com/d/1sEQQSsGEZpu0IENbHt0kFoYf7_--tu1z" alt="Bhringraj" loading="lazy" decoding="async">
                             <span>Bhringraj</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1NMXR1-Pa9OX7zoi6Rc-iiGuJDdnaJjw4', 'Amla (آملہ)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1NMXR1-Pa9OX7zoi6Rc-iiGuJDdnaJjw4" alt="Amla">
+                            <img data-src="https://lh3.googleusercontent.com/d/1NMXR1-Pa9OX7zoi6Rc-iiGuJDdnaJjw4" alt="Amla" loading="lazy" decoding="async">
                             <span>Amla</span>
                         </div>
                           <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1kK-Y-7FcDWTajLeegNfgApqfn1IImrrU', 'Reetha (ریٹھا)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1kK-Y-7FcDWTajLeegNfgApqfn1IImrrU" alt="Reetha">
+                            <img data-src="https://lh3.googleusercontent.com/d/1kK-Y-7FcDWTajLeegNfgApqfn1IImrrU" alt="Reetha" loading="lazy" decoding="async">
                             <span>Reetha</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1YEjYG39hwY4yw-7UcDKrBPIlg7_O76GD', 'Shikakai (شیکاکائی)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1YEjYG39hwY4yw-7UcDKrBPIlg7_O76GD" alt="Shikakai">
+                            <img data-src="https://lh3.googleusercontent.com/d/1YEjYG39hwY4yw-7UcDKrBPIlg7_O76GD" alt="Shikakai" loading="lazy" decoding="async">
                             <span>Shikakai</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1GnK_UQZqLGGAuxOdP-fIfVSGoBQfmC4d', 'Brahmi (براہمی)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1GnK_UQZqLGGAuxOdP-fIfVSGoBQfmC4d" alt="Brahmi">
+                            <img data-src="https://lh3.googleusercontent.com/d/1GnK_UQZqLGGAuxOdP-fIfVSGoBQfmC4d" alt="Brahmi" loading="lazy" decoding="async">
                             <span>Brahmi</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1TcUEFBikVRRYkGccG4O2CtbBp-63OLXK', 'Rosemary (روزمیری)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1TcUEFBikVRRYkGccG4O2CtbBp-63OLXK" alt="Rosemary">
+                            <img data-src="https://lh3.googleusercontent.com/d/1TcUEFBikVRRYkGccG4O2CtbBp-63OLXK" alt="Rosemary" loading="lazy" decoding="async">
                             <span>Rosemary</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1j3r_Rw4kRYWmg5MSXrM9EEsS54U0SsT7', 'Neem (نیم)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1j3r_Rw4kRYWmg5MSXrM9EEsS54U0SsT7" alt="Neem">
+                            <img data-src="https://lh3.googleusercontent.com/d/1j3r_Rw4kRYWmg5MSXrM9EEsS54U0SsT7" alt="Neem" loading="lazy" decoding="async">
                             <span>Neem</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1wKQfB6-4qUuKokUUWBhsEd94pMBN-XsD', 'Licorice (ملٹھی)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1wKQfB6-4qUuKokUUWBhsEd94pMBN-XsD" alt="Licorice">
+                            <img data-src="https://lh3.googleusercontent.com/d/1wKQfB6-4qUuKokUUWBhsEd94pMBN-XsD" alt="Licorice" loading="lazy" decoding="async">
                             <span>Licorice</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1TUejeahhBck0F-kDSllVB47Wn1kByLB0', 'Aloe Vera (ایلو ویرا)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1TUejeahhBck0F-kDSllVB47Wn1kByLB0" alt="Aloe Vera">
+                            <img data-src="https://lh3.googleusercontent.com/d/1TUejeahhBck0F-kDSllVB47Wn1kByLB0" alt="Aloe Vera" loading="lazy" decoding="async">
                             <span>Aloe Vera</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1yt4nBiDX32eglsw6QWHQS6uGWbD208Eb', 'Kalonji (کلونجی)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1yt4nBiDX32eglsw6QWHQS6uGWbD208Eb" alt="Kalonji">
+                            <img data-src="https://lh3.googleusercontent.com/d/1yt4nBiDX32eglsw6QWHQS6uGWbD208Eb" alt="Kalonji" loading="lazy" decoding="async">
                             <span>Kalonji</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/14IeBTjurPKfNl1sPJ3ct9d4X-rs53uuT', 'Rose Petals (گلاب کی پتییاں)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/14IeBTjurPKfNl1sPJ3ct9d4X-rs53uuT" alt="Rose Petals">
+                            <img data-src="https://lh3.googleusercontent.com/d/14IeBTjurPKfNl1sPJ3ct9d4X-rs53uuT" alt="Rose Petals" loading="lazy" decoding="async">
                             <span>Rose Petals</span>
                         </div>
                            <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1bEmida7R_XM8eviTCOs6dTVB7ECuHTD-', 'Alkanet Root ( رتن جوت )')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1bEmida7R_XM8eviTCOs6dTVB7ECuHTD-" alt="Alkanet Root">
+                            <img data-src="https://lh3.googleusercontent.com/d/1bEmida7R_XM8eviTCOs6dTVB7ECuHTD-" alt="Alkanet Root" loading="lazy" decoding="async">
                             <span>Alkanet Root</span>
                         </div>
                           <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1KbSErErJsHNvbnaMTGLQ5_rtQdp2NjHs', 'Pomegranate Peel ( انار کے چھلکے )')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1KbSErErJsHNvbnaMTGLQ5_rtQdp2NjHs" alt="Pomegranate Peel">
+                            <img data-src="https://lh3.googleusercontent.com/d/1KbSErErJsHNvbnaMTGLQ5_rtQdp2NjHs" alt="Pomegranate Peel" loading="lazy" decoding="async">
                             <span>Pomegranate Peel</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1KybBxSIgLPQW-pD8JKIUDEPLpLTvrL0C', 'Nut Grass ( نَگَر مَوتْھ )')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1KybBxSIgLPQW-pD8JKIUDEPLpLTvrL0C" alt="Nut Grass">
+                            <img data-src="https://lh3.googleusercontent.com/d/1KybBxSIgLPQW-pD8JKIUDEPLpLTvrL0C" alt="Nut Grass" loading="lazy" decoding="async">
                             <span>Nut Grass</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1jnoDVafyEUaE9cqzYXbRG2b4yUJxaXcu', 'Fenugreek Seeds ( میتھی دانہ )')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1jnoDVafyEUaE9cqzYXbRG2b4yUJxaXcu" alt="Fenugreek Seeds">
+                            <img data-src="https://lh3.googleusercontent.com/d/1jnoDVafyEUaE9cqzYXbRG2b4yUJxaXcu" alt="Fenugreek Seeds" loading="lazy" decoding="async">
                             <span>Fenugreek Seeds</span>
                         </div>
                           <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1rZnYIvmpuVIkD5EXQEAzQa-JlvaxM13G', 'flaxseed ( السی )')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1rZnYIvmpuVIkD5EXQEAzQa-JlvaxM13G" alt="flaxseed">
+                            <img data-src="https://lh3.googleusercontent.com/d/1rZnYIvmpuVIkD5EXQEAzQa-JlvaxM13G" alt="flaxseed" loading="lazy" decoding="async">
                             <span>flaxseed</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1aNvYW7-W4tbUUNrEHickFv6vYF-_kRaX', 'Manjistha ( مجیٹھ )')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1aNvYW7-W4tbUUNrEHickFv6vYF-_kRaX" alt="Manjistha">
+                            <img data-src="https://lh3.googleusercontent.com/d/1aNvYW7-W4tbUUNrEHickFv6vYF-_kRaX" alt="Manjistha" loading="lazy" decoding="async">
                             <span>Manjistha</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1zrIHBNM0d-OeQdmRADc0278pXAosNUGT', 'Coriander (دھنیا)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1zrIHBNM0d-OeQdmRADc0278pXAosNUGT" alt="Coriander">
+                            <img data-src="https://lh3.googleusercontent.com/d/1zrIHBNM0d-OeQdmRADc0278pXAosNUGT" alt="Coriander" loading="lazy" decoding="async">
                             <span>Coriander</span>
                         </div>
                            <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1LQgVDZS9jesO2sFs67vvIpnApzDt0Jc-', 'Mustard Base Oil (سرسوں کا بیس تیل)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1LQgVDZS9jesO2sFs67vvIpnApzDt0Jc-" alt="Mustard Base Oil">
+                            <img data-src="https://lh3.googleusercontent.com/d/1LQgVDZS9jesO2sFs67vvIpnApzDt0Jc-" alt="Mustard Base Oil" loading="lazy" decoding="async">
                             <span>Mustard Base Oil</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1gt5IqyXOmX4ubqWCeXVcqY9aysmJoUs3', 'Coconut Base Oil (ناریل کا بیس آئل)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1gt5IqyXOmX4ubqWCeXVcqY9aysmJoUs3" alt="Coconut Base Oil">
+                            <img data-src="https://lh3.googleusercontent.com/d/1gt5IqyXOmX4ubqWCeXVcqY9aysmJoUs3" alt="Coconut Base Oil" loading="lazy" decoding="async">
                             <span>Coconut Base Oil</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1M6RntitFA7BCVQ5CQAy_wnl_nrL-VNEV', 'Castor Base Oil (ارنڈی کا بیس آئل)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1M6RntitFA7BCVQ5CQAy_wnl_nrL-VNEV" alt="Castor Base Oil">
+                            <img data-src="https://lh3.googleusercontent.com/d/1M6RntitFA7BCVQ5CQAy_wnl_nrL-VNEV" alt="Castor Base Oil" loading="lazy" decoding="async">
                             <span>Castor Base Oil</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1c991KhHwjGreo2ASrYn8ddTem117SsF8', 'Sesame Base Oil (تلوں کا بیس آئل)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1c991KhHwjGreo2ASrYn8ddTem117SsF8" alt="Sesame Base Oil">
+                            <img data-src="https://lh3.googleusercontent.com/d/1c991KhHwjGreo2ASrYn8ddTem117SsF8" alt="Sesame Base Oil" loading="lazy" decoding="async">
                             <span>Sesame Base Oil</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1MeHyk9hxL2K1e4U1ex-2I_MJtJ47EOpA', 'Coriander Seed Base Oil (دھنیے کا بیس آئل)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1MeHyk9hxL2K1e4U1ex-2I_MJtJ47EOpA" alt="Coriander Seed Base Oil">
+                            <img data-src="https://lh3.googleusercontent.com/d/1MeHyk9hxL2K1e4U1ex-2I_MJtJ47EOpA" alt="Coriander Seed Base Oil" loading="lazy" decoding="async">
                             <span>Coriander Seed Base Oil</span>
                         </div>
                     </div>
@@ -981,7 +1067,7 @@
                 <div class="reviews-slider-track auto-scroll-track">
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1nVxbBlcotxEjbQM1WwKj5DfKowYxjFcy" class="review-user-img" alt="Malik Azad">
+                            <img src="https://lh3.googleusercontent.com/d/1nVxbBlcotxEjbQM1WwKj5DfKowYxjFcy" class="review-user-img" alt="Malik Azad" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Malik Azad</h5>
                                 <div class="stars">★★★★★</div>
@@ -991,7 +1077,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1IQvcpmCbvLBnPqHsLZxVmOdSLXKEMJnb" class="review-user-img" alt="Abdul Rehman">
+                            <img src="https://lh3.googleusercontent.com/d/1IQvcpmCbvLBnPqHsLZxVmOdSLXKEMJnb" class="review-user-img" alt="Abdul Rehman" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Abdul Rehman</h5>
                                 <div class="stars">★★★★★</div>
@@ -1001,7 +1087,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/17mu77Q5KlGWl4O7cdQponvabMU2Ng4vP" class="review-user-img" alt="M Asif">
+                            <img src="https://lh3.googleusercontent.com/d/17mu77Q5KlGWl4O7cdQponvabMU2Ng4vP" class="review-user-img" alt="M Asif" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>M Asif Gujrat (Our Repeat Customer)</h5>
                                 <div class="stars">★★★★★</div>
@@ -1011,7 +1097,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1CfpYSLShKgSYScIq8SGQn5PIPhaD_O2X" class="review-user-img" alt="User">
+                            <img src="https://lh3.googleusercontent.com/d/1CfpYSLShKgSYScIq8SGQn5PIPhaD_O2X" class="review-user-img" alt="User" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Miss Riffat Gujranwala</h5>
                                 <div class="stars">★★★★★</div>
@@ -1021,7 +1107,7 @@
                     </div>
                      <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/15TKGJXkVCjcDsVxH_qceSYorSgWIKKyz" class="review-user-img" alt="Qamar Iqbal Khan">
+                            <img src="https://lh3.googleusercontent.com/d/15TKGJXkVCjcDsVxH_qceSYorSgWIKKyz" class="review-user-img" alt="Qamar Iqbal Khan" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Qamar Iqbal Khan</h5>
                                 <div class="stars">★★★★★</div>
@@ -1031,7 +1117,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid">
+                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Mr. Ikram</h5>
                                 <div class="stars">★★★★★</div>
@@ -1041,7 +1127,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid">
+                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Mr. Kateel's Family  Gujranwala (Our Repeat Customer)</h5>
                                 <div class="stars">★★★★★</div>
@@ -1051,7 +1137,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid">
+                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Mr. Zahid</h5>
                                 <div class="stars">★★★★★</div>
@@ -1068,13 +1154,13 @@
             <div class="category-showcase-card">
                 <div class="product-slider-box auto-prod-slider">
                     <div class="product-slide active" data-title="Herbal Shampoo Bottle">
-                        <img src="https://lh3.googleusercontent.com/d/1JyHlxgtYZ1sEGT-WMtPWmubzg3jKr1n8" alt="Shampoo 1">
+                        <img src="https://lh3.googleusercontent.com/d/1JyHlxgtYZ1sEGT-WMtPWmubzg3jKr1n8" alt="Shampoo 1" loading="lazy" decoding="async">
                     </div>
                     <div class="product-slide" data-title="Botanical Blend Colour">
-                        <img src="https://lh3.googleusercontent.com/d/1G41jgdYKIUfDmC5PrnjjDJDIwKkH_dVQ" alt="Shampoo 2">
+                        <img data-src="https://lh3.googleusercontent.com/d/1G41jgdYKIUfDmC5PrnjjDJDIwKkH_dVQ" alt="Shampoo 2" loading="lazy" decoding="async">
                     </div>
                      <div class="product-slide" data-title="Special Pack">
-                        <img src="https://lh3.googleusercontent.com/d/12n7J_WWxvUbJRGchZ6Fsrw0Km36aP_qt" alt="Shampoo 3">
+                        <img data-src="https://lh3.googleusercontent.com/d/12n7J_WWxvUbJRGchZ6Fsrw0Km36aP_qt" alt="Shampoo 3" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="category-info-box">
@@ -1087,47 +1173,47 @@
                     </button>
                     <div class="herb-grid">
                           <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1NMXR1-Pa9OX7zoi6Rc-iiGuJDdnaJjw4', 'Amla (آملہ)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1NMXR1-Pa9OX7zoi6Rc-iiGuJDdnaJjw4" alt="Amla">
+                            <img data-src="https://lh3.googleusercontent.com/d/1NMXR1-Pa9OX7zoi6Rc-iiGuJDdnaJjw4" alt="Amla" loading="lazy" decoding="async">
                             <span>Amla</span>
                         </div>
                           <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1kK-Y-7FcDWTajLeegNfgApqfn1IImrrU', 'Reetha (ریٹھا)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1kK-Y-7FcDWTajLeegNfgApqfn1IImrrU" alt="Reetha">
+                            <img data-src="https://lh3.googleusercontent.com/d/1kK-Y-7FcDWTajLeegNfgApqfn1IImrrU" alt="Reetha" loading="lazy" decoding="async">
                             <span>Reetha</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1YEjYG39hwY4yw-7UcDKrBPIlg7_O76GD', 'Shikakai (شیکاکائی)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1YEjYG39hwY4yw-7UcDKrBPIlg7_O76GD" alt="Shikakai">
+                            <img data-src="https://lh3.googleusercontent.com/d/1YEjYG39hwY4yw-7UcDKrBPIlg7_O76GD" alt="Shikakai" loading="lazy" decoding="async">
                             <span>Shikakai</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1TUejeahhBck0F-kDSllVB47Wn1kByLB0', 'Aloe Vera (ایلو ویرا)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1TUejeahhBck0F-kDSllVB47Wn1kByLB0" alt="Aloe Vera">
+                            <img data-src="https://lh3.googleusercontent.com/d/1TUejeahhBck0F-kDSllVB47Wn1kByLB0" alt="Aloe Vera" loading="lazy" decoding="async">
                             <span>Aloe Vera</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1geyeTLzdKkWcD95W-lZSvqD0nFAZvfPk', 'Kalonji (کلونجی)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1geyeTLzdKkWcD95W-lZSvqD0nFAZvfPk" alt="Kalonji">
+                            <img data-src="https://lh3.googleusercontent.com/d/1geyeTLzdKkWcD95W-lZSvqD0nFAZvfPk" alt="Kalonji" loading="lazy" decoding="async">
                             <span>Kalonji</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1j3r_Rw4kRYWmg5MSXrM9EEsS54U0SsT7', 'Neem (نیم)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1j3r_Rw4kRYWmg5MSXrM9EEsS54U0SsT7" alt="Neem">
+                            <img data-src="https://lh3.googleusercontent.com/d/1j3r_Rw4kRYWmg5MSXrM9EEsS54U0SsT7" alt="Neem" loading="lazy" decoding="async">
                             <span>Neem</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/14IeBTjurPKfNl1sPJ3ct9d4X-rs53uuT', 'Rose Petals (گلاب کی پتییاں)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/14IeBTjurPKfNl1sPJ3ct9d4X-rs53uuT" alt="Rose Petals">
+                            <img data-src="https://lh3.googleusercontent.com/d/14IeBTjurPKfNl1sPJ3ct9d4X-rs53uuT" alt="Rose Petals" loading="lazy" decoding="async">
                             <span>Rose Petals</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1jnoDVafyEUaE9cqzYXbRG2b4yUJxaXcu', 'Fenugreek Seeds ( میتھی دانہ )')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1jnoDVafyEUaE9cqzYXbRG2b4yUJxaXcu" alt="Fenugreek Seeds">
+                            <img data-src="https://lh3.googleusercontent.com/d/1jnoDVafyEUaE9cqzYXbRG2b4yUJxaXcu" alt="Fenugreek Seeds" loading="lazy" decoding="async">
                             <span>Fenugreek Seeds</span>
                         </div>
                        <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1TcUEFBikVRRYkGccG4O2CtbBp-63OLXK', 'Rosemary (روزمیری)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1TcUEFBikVRRYkGccG4O2CtbBp-63OLXK" alt="Rosemary">
+                            <img data-src="https://lh3.googleusercontent.com/d/1TcUEFBikVRRYkGccG4O2CtbBp-63OLXK" alt="Rosemary" loading="lazy" decoding="async">
                             <span>Rosemary</span>
                         </div>
                           <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1rZnYIvmpuVIkD5EXQEAzQa-JlvaxM13G', 'flaxseed ( السی )')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1rZnYIvmpuVIkD5EXQEAzQa-JlvaxM13G" alt="flaxseed">
+                            <img data-src="https://lh3.googleusercontent.com/d/1rZnYIvmpuVIkD5EXQEAzQa-JlvaxM13G" alt="flaxseed" loading="lazy" decoding="async">
                             <span>flaxseed</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1wKQfB6-4qUuKokUUWBhsEd94pMBN-XsD', 'Licorice (ملٹھی)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1wKQfB6-4qUuKokUUWBhsEd94pMBN-XsD" alt="Licorice">
+                            <img data-src="https://lh3.googleusercontent.com/d/1wKQfB6-4qUuKokUUWBhsEd94pMBN-XsD" alt="Licorice" loading="lazy" decoding="async">
                             <span>Licorice</span>
                         </div>
                     </div>
@@ -1156,7 +1242,7 @@
                 <div class="reviews-slider-track auto-scroll-track">
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1QK_5DV8XYf3TrT0rPH0O-NuGR7RKlha3" class="review-user-img" alt="Qari Abid">
+                            <img src="https://lh3.googleusercontent.com/d/1QK_5DV8XYf3TrT0rPH0O-NuGR7RKlha3" class="review-user-img" alt="Qari Abid" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Qari Abid Hussain</h5>
                                 <div class="stars">★★★★★</div>
@@ -1166,7 +1252,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid">
+                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Mr. Ikram</h5>
                                 <div class="stars">★★★★★</div>
@@ -1176,7 +1262,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid">
+                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Mr. Kateel's Family  Gujranwala (Our Repeat Customer)</h5>
                                 <div class="stars">★★★★★</div>
@@ -1186,7 +1272,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1CfpYSLShKgSYScIq8SGQn5PIPhaD_O2X" class="review-user-img" alt="Qari Abid">
+                            <img src="https://lh3.googleusercontent.com/d/1CfpYSLShKgSYScIq8SGQn5PIPhaD_O2X" class="review-user-img" alt="Qari Abid" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Miss Gulafshan Fatima</h5>
                                 <div class="stars">★★★★★</div>
@@ -1196,7 +1282,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid">
+                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Mr. Abdullah</h5>
                                 <div class="stars">★★★★★</div>
@@ -1212,26 +1298,26 @@
             <h2 class="section-title"><i class="fa-solid fa-soap"></i> Pure Organic Soaps</h2>
             <div class="category-showcase-card">
                 <div class="product-slider-box auto-prod-slider">
-                    <div class="product-slide" data-title="Whitening">
-                        <img src="https://lh3.googleusercontent.com/d/1Jdf9MdFDEmubx-Bg3-Kep_dgG2bJg_Ei" alt="Soap 3">
+                    <div class="product-slide active" data-title="Whitening">
+                        <img src="https://lh3.googleusercontent.com/d/1Jdf9MdFDEmubx-Bg3-Kep_dgG2bJg_Ei" alt="Soap 3" loading="lazy" decoding="async">
                     </div>
                     <div class="product-slide" data-title="Whitening Soap (Small)">
-                        <img src="https://lh3.googleusercontent.com/d/1y140y10PuEnQzSEaxaGPmYLqUCSJnC__" alt="Soap 4">
+                        <img data-src="https://lh3.googleusercontent.com/d/1y140y10PuEnQzSEaxaGPmYLqUCSJnC__" alt="Soap 4" loading="lazy" decoding="async">
                     </div>
                         <div class="product-slide" data-title="Neem">
-                        <img src="https://lh3.googleusercontent.com/d/1j7inbVPTmy1O2x1n7BCXmj8pDqVvht-D" alt="Soap 5">
+                        <img data-src="https://lh3.googleusercontent.com/d/1j7inbVPTmy1O2x1n7BCXmj8pDqVvht-D" alt="Soap 5" loading="lazy" decoding="async">
                     </div>
                     <div class="product-slide" data-title="Neem Soap (Small)">
-                        <img src="https://lh3.googleusercontent.com/d/1g1lths4t5oA_SAObJ2dDleUkrlVR4RL5" alt="Soap 6">
+                        <img data-src="https://lh3.googleusercontent.com/d/1g1lths4t5oA_SAObJ2dDleUkrlVR4RL5" alt="Soap 6" loading="lazy" decoding="async">
                     </div>
                     <div class="product-slide" data-title="Loofah Foot Care">
-                        <img src="https://lh3.googleusercontent.com/d/1DgEwUCwgEI5B6n5gYvZYJK11fRKrs0kg" alt="Soap 7">
+                        <img data-src="https://lh3.googleusercontent.com/d/1DgEwUCwgEI5B6n5gYvZYJK11fRKrs0kg" alt="Soap 7" loading="lazy" decoding="async">
                     </div>
                     <div class="product-slide" data-title="Loofah Hand Care">
-                        <img src="https://lh3.googleusercontent.com/d/14W8m08nvADOWqsbLcwvAkgX9JMsrpXZv" alt="Soap 8">
+                        <img data-src="https://lh3.googleusercontent.com/d/14W8m08nvADOWqsbLcwvAkgX9JMsrpXZv" alt="Soap 8" loading="lazy" decoding="async">
                     </div>
                     <div class="product-slide" data-title="Natural Loofah">
-                        <img src="https://lh3.googleusercontent.com/d/1MOhuhC7ZI2p5GQE30KQh4E0lfjJqw9a3" alt="Soap 9">
+                        <img data-src="https://lh3.googleusercontent.com/d/1MOhuhC7ZI2p5GQE30KQh4E0lfjJqw9a3" alt="Soap 9" loading="lazy" decoding="async">
                     </div>
                   </div>
                 <div class="category-info-box">
@@ -1244,35 +1330,35 @@
                     </button>
                     <div class="herb-grid">
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1R87-OnEc9xI6DlOd6Y47JYO3Y7fFM0r5', 'Charcoal Powder ( چارکول پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1R87-OnEc9xI6DlOd6Y47JYO3Y7fFM0r5" alt="Charcoal Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1R87-OnEc9xI6DlOd6Y47JYO3Y7fFM0r5" alt="Charcoal Powder" loading="lazy" decoding="async">
                             <span>Charcoal Powder</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1gsbmXd6lFcjPoddwTADWaBSmagnBwVrc', 'Sandalwood Powder (چندن / صندل پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1gsbmXd6lFcjPoddwTADWaBSmagnBwVrc" alt="Sandalwood Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1gsbmXd6lFcjPoddwTADWaBSmagnBwVrc" alt="Sandalwood Powder" loading="lazy" decoding="async">
                             <span>Sandalwood Powder</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1prus3q-_kd_73z60ZDVXpAwLX9y50U14', 'Hibiscus Powder (گڑھل / ہبسکس پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1prus3q-_kd_73z60ZDVXpAwLX9y50U14" alt="Hibiscus Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1prus3q-_kd_73z60ZDVXpAwLX9y50U14" alt="Hibiscus Powder" loading="lazy" decoding="async">
                             <span>Hibiscus Powder</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1-boS9cRQ6KDn3k1IK_-lNfLcOSIjoxGU', 'Neem Powder (نیم پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1-boS9cRQ6KDn3k1IK_-lNfLcOSIjoxGU" alt="Neem Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1-boS9cRQ6KDn3k1IK_-lNfLcOSIjoxGU" alt="Neem Powder" loading="lazy" decoding="async">
                             <span>Neem Powder</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1VRNbgxO6AYJqvtzJ0273v_mvCgyZk7ND', 'Manjistha Powder (منجسٹھا پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1VRNbgxO6AYJqvtzJ0273v_mvCgyZk7ND" alt="Manjistha Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1VRNbgxO6AYJqvtzJ0273v_mvCgyZk7ND" alt="Manjistha Powder" loading="lazy" decoding="async">
                             <span>Manjistha Powder</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1ZN14nSiZKcmgW81BiTXJTroDqJqr1wRp', 'Mulethi Powder (ملہٹھی پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1ZN14nSiZKcmgW81BiTXJTroDqJqr1wRp" alt="Mulethi Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1ZN14nSiZKcmgW81BiTXJTroDqJqr1wRp" alt="Mulethi Powder" loading="lazy" decoding="async">
                             <span>Mulethi Powder</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1bawaynIT2-KLBuHJ3MAuIr0XwyXDL08G', 'Orange Peel Powder (سنترے / مالٹے کے چھلکے کا پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1bawaynIT2-KLBuHJ3MAuIr0XwyXDL08G" alt="Orange Peel Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1bawaynIT2-KLBuHJ3MAuIr0XwyXDL08G" alt="Orange Peel Powder" loading="lazy" decoding="async">
                             <span>Orange Peel Powder</span>
                         </div>
                            <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1fPsd0t4gbwxoRpIAKw5QdOYt6L1J2qfC', 'Turmeric Powder (ہلدی پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1fPsd0t4gbwxoRpIAKw5QdOYt6L1J2qfC" alt="Turmeric Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1fPsd0t4gbwxoRpIAKw5QdOYt6L1J2qfC" alt="Turmeric Powder" loading="lazy" decoding="async">
                             <span>Turmeric Powder</span>
                         </div>
                     </div>
@@ -1300,7 +1386,7 @@
                 <div class="reviews-slider-track auto-scroll-track">
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1CfpYSLShKgSYScIq8SGQn5PIPhaD_O2X" class="review-user-img" alt="User">
+                            <img src="https://lh3.googleusercontent.com/d/1CfpYSLShKgSYScIq8SGQn5PIPhaD_O2X" class="review-user-img" alt="User" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Miss Kushnood</h5>
                                 <div class="stars">★★★★★</div>
@@ -1312,7 +1398,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/17mu77Q5KlGWl4O7cdQponvabMU2Ng4vP" class="review-user-img" alt="M Asif">
+                            <img src="https://lh3.googleusercontent.com/d/17mu77Q5KlGWl4O7cdQponvabMU2Ng4vP" class="review-user-img" alt="M Asif" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>محمد آصف گجرات (Our Repeat Customer)</h5>
                                 <div class="stars">★★★★★</div>
@@ -1322,7 +1408,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid">
+                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Mr. Kateel's Family  Gujranwala (Our Repeat Customer for All Products)</h5>
                                 <div class="stars">★★★★★</div>
@@ -1332,7 +1418,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="User">
+                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="User" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>محمد سبحان</h5>
                                 <div class="stars">★★★★★</div>
@@ -1349,7 +1435,7 @@
             <div class="category-showcase-card">
                 <div class="product-slider-box auto-prod-slider">
                     <div class="product-slide active" data-title="Special Offers & Bundles">
-                        <img src="https://lh3.googleusercontent.com/d/1ufGBCorw4vsoOFcw7MvNFL-whIuxyYfb" alt="Bundle">
+                        <img src="https://lh3.googleusercontent.com/d/1ufGBCorw4vsoOFcw7MvNFL-whIuxyYfb" alt="Bundle" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="category-info-box">
@@ -1362,35 +1448,35 @@
                     </button>
                     <div class="herb-grid">
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1dk7FOdiiDCP51uzwF0wyN-3jB2C_dXo3', 'Pure Hair Oil')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1dk7FOdiiDCP51uzwF0wyN-3jB2C_dXo3" alt="Oil">
+                            <img data-src="https://lh3.googleusercontent.com/d/1dk7FOdiiDCP51uzwF0wyN-3jB2C_dXo3" alt="Oil" loading="lazy" decoding="async">
                             <span>Herbal Oil</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1usTfMvx-EqBEGkF-cbK9qYvWMGEYcXsB', 'Herbal Shampoo')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1usTfMvx-EqBEGkF-cbK9qYvWMGEYcXsB" alt="Shampoo">
+                            <img data-src="https://lh3.googleusercontent.com/d/1usTfMvx-EqBEGkF-cbK9qYvWMGEYcXsB" alt="Shampoo" loading="lazy" decoding="async">
                             <span>Pure Organic Shampoo</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1UBQlfw4glvDFULu5-3fnnvm7XIwPI1az', 'Loofah Soap')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1UBQlfw4glvDFULu5-3fnnvm7XIwPI1az" alt="Soap">
+                            <img data-src="https://lh3.googleusercontent.com/d/1UBQlfw4glvDFULu5-3fnnvm7XIwPI1az" alt="Soap" loading="lazy" decoding="async">
                             <span>Loofah Soap</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1IavnjexMKNo81QvVhYZAKvbCFTTiLpZk', 'Whitening')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1IavnjexMKNo81QvVhYZAKvbCFTTiLpZk" alt="Soap">
+                            <img data-src="https://lh3.googleusercontent.com/d/1IavnjexMKNo81QvVhYZAKvbCFTTiLpZk" alt="Soap" loading="lazy" decoding="async">
                             <span>Whitening</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1qFLDAalF1z8cAIXzLmbQbPwxwRYvcfCF', 'Whitening Soap (Small)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1qFLDAalF1z8cAIXzLmbQbPwxwRYvcfCF" alt="Soap">
+                            <img data-src="https://lh3.googleusercontent.com/d/1qFLDAalF1z8cAIXzLmbQbPwxwRYvcfCF" alt="Soap" loading="lazy" decoding="async">
                             <span>Whitening Soap (Small)</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1Tt0ujYxi1WReW_HupPp90ynKMeEjD0kQ', 'Neem Soap')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1Tt0ujYxi1WReW_HupPp90ynKMeEjD0kQ" alt="Soap">
+                            <img data-src="https://lh3.googleusercontent.com/d/1Tt0ujYxi1WReW_HupPp90ynKMeEjD0kQ" alt="Soap" loading="lazy" decoding="async">
                             <span>Neem Soap</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1g1lths4t5oA_SAObJ2dDleUkrlVR4RL5', 'Neem Soap (Small)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1g1lths4t5oA_SAObJ2dDleUkrlVR4RL5" alt="Soap">
+                            <img data-src="https://lh3.googleusercontent.com/d/1g1lths4t5oA_SAObJ2dDleUkrlVR4RL5" alt="Soap" loading="lazy" decoding="async">
                             <span>Neem Soap (Small)</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1Iw87wQ55Xg09zlZ44_ZxQ3Ie4SKSLDDx', 'Ubtan and Hair Mask')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1Iw87wQ55Xg09zlZ44_ZxQ3Ie4SKSLDDx" alt="Ubtan Mask">
+                            <img data-src="https://lh3.googleusercontent.com/d/1Iw87wQ55Xg09zlZ44_ZxQ3Ie4SKSLDDx" alt="Ubtan Mask" loading="lazy" decoding="async">
                             <span>Ubtan and Hair Mask</span>
                         </div>
                     </div>
@@ -1419,7 +1505,7 @@
             <div class="category-showcase-card">
                 <div class="product-slider-box auto-prod-slider">
                     <div class="product-slide active" data-title="Custom Herbal Powder">
-                        <img src="https://lh3.googleusercontent.com/d/1Iw87wQ55Xg09zlZ44_ZxQ3Ie4SKSLDDx" alt="Custom">
+                        <img src="https://lh3.googleusercontent.com/d/1Iw87wQ55Xg09zlZ44_ZxQ3Ie4SKSLDDx" alt="Custom" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="category-info-box">
@@ -1432,47 +1518,47 @@
                     </button>
                     <div class="herb-grid">
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1fPsd0t4gbwxoRpIAKw5QdOYt6L1J2qfC', 'Turmeric Powder (ہلدی پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1fPsd0t4gbwxoRpIAKw5QdOYt6L1J2qfC" alt="Turmeric Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1fPsd0t4gbwxoRpIAKw5QdOYt6L1J2qfC" alt="Turmeric Powder" loading="lazy" decoding="async">
                             <span>Turmeric Powder</span>
                         </div>
                       <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1bawaynIT2-KLBuHJ3MAuIr0XwyXDL08G', 'Orange Peel Powder (سنترے / مالٹے کے چھلکے کا پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1bawaynIT2-KLBuHJ3MAuIr0XwyXDL08G" alt="Orange Peel Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1bawaynIT2-KLBuHJ3MAuIr0XwyXDL08G" alt="Orange Peel Powder" loading="lazy" decoding="async">
                             <span>Orange Peel Powder</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1zKjV2fO94NiXdFSOSgEd63rKe-9579eF', 'Hibiscus Powder (گڑہل پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1zKjV2fO94NiXdFSOSgEd63rKe-9579eF" alt="Hibiscus Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1zKjV2fO94NiXdFSOSgEd63rKe-9579eF" alt="Hibiscus Powder" loading="lazy" decoding="async">
                             <span>Hibiscus Powder</span>
                         </div>
                           <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1fFlrO5LdXj3BjZZBe_NZKOy0QpplZpDT', 'Sandalwood Powder (صندل کا پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1fFlrO5LdXj3BjZZBe_NZKOy0QpplZpDT" alt="Sandalwood Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1fFlrO5LdXj3BjZZBe_NZKOy0QpplZpDT" alt="Sandalwood Powder" loading="lazy" decoding="async">
                             <span>Sandalwood Powder</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1ZN14nSiZKcmgW81BiTXJTroDqJqr1wRp', 'Mulethi Powder (ملہٹھی پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1ZN14nSiZKcmgW81BiTXJTroDqJqr1wRp" alt="Mulethi Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1ZN14nSiZKcmgW81BiTXJTroDqJqr1wRp" alt="Mulethi Powder" loading="lazy" decoding="async">
                             <span>Mulethi Powder</span>
                         </div>
                       <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1q_yDdRZpHh7lFBy_vjJDSQkLIctqfZNK', 'Besan Powder (بیسن / چنے کا آٹا)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1q_yDdRZpHh7lFBy_vjJDSQkLIctqfZNK" alt="Besan Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1q_yDdRZpHh7lFBy_vjJDSQkLIctqfZNK" alt="Besan Powder" loading="lazy" decoding="async">
                             <span>Besan Powder</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1djJXtj1NThQ8mvnOapoB-Xzkv2cz00e-', 'Rose Petal Powder (گلاب کے پھول کا پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1djJXtj1NThQ8mvnOapoB-Xzkv2cz00e-" alt="Rose Petal Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1djJXtj1NThQ8mvnOapoB-Xzkv2cz00e-" alt="Rose Petal Powder" loading="lazy" decoding="async">
                             <span>Rose Petal Powder</span>
                         </div>
                         <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1DsweR1Xv3UhG72m-Xe8TB9013hakraVe', 'Oats Powder (اوٹس پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1DsweR1Xv3UhG72m-Xe8TB9013hakraVe" alt="Oats Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1DsweR1Xv3UhG72m-Xe8TB9013hakraVe" alt="Oats Powder" loading="lazy" decoding="async">
                             <span>Oats Powder</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1VRNbgxO6AYJqvtzJ0273v_mvCgyZk7ND', 'Manjistha Powder (منجسٹھا پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1VRNbgxO6AYJqvtzJ0273v_mvCgyZk7ND" alt="Manjistha Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1VRNbgxO6AYJqvtzJ0273v_mvCgyZk7ND" alt="Manjistha Powder" loading="lazy" decoding="async">
                             <span>Manjistha Powder</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1BMWkUH_OUSz46KZiBoTdX4h6F1sxaHz1', 'Rice Powder (چاول کا پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1BMWkUH_OUSz46KZiBoTdX4h6F1sxaHz1" alt="Rice Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1BMWkUH_OUSz46KZiBoTdX4h6F1sxaHz1" alt="Rice Powder" loading="lazy" decoding="async">
                             <span>Rice Powder</span>
                         </div>
                          <div class="herb-chip" onclick="openHerbPopup('https://lh3.googleusercontent.com/d/1ClaJH8KrKsxF9VDw6oqPRPbki-JjDx5a', 'Husn-e-Yousuf Powder (حسنِ یوسف پاؤڈر)')">
-                            <img data-src="https://lh3.googleusercontent.com/d/1ClaJH8KrKsxF9VDw6oqPRPbki-JjDx5a" alt="Husn-e-Yousuf Powder">
+                            <img data-src="https://lh3.googleusercontent.com/d/1ClaJH8KrKsxF9VDw6oqPRPbki-JjDx5a" alt="Husn-e-Yousuf Powder" loading="lazy" decoding="async">
                             <span>Husn-e-Yousuf Powder</span>
                         </div>
                     </div>
@@ -1502,7 +1588,7 @@
                 <div class="reviews-slider-track auto-scroll-track">
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1CfpYSLShKgSYScIq8SGQn5PIPhaD_O2X" class="review-user-img" alt="Customer">
+                            <img src="https://lh3.googleusercontent.com/d/1CfpYSLShKgSYScIq8SGQn5PIPhaD_O2X" class="review-user-img" alt="Customer" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Mrs. Khurram</h5>
                                 <div class="stars">★★★★★</div>
@@ -1518,7 +1604,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid">
+                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Mr. Kateel's Family  Gujranwala (Our Repeat Customer)</h5>
                                 <div class="stars">★★★★★</div>
@@ -1528,7 +1614,7 @@
                     </div>
                     <div class="section-review-card" onclick="openReviewPopup(this)">
                         <div class="review-user-info">
-                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid">
+                            <img src="https://lh3.googleusercontent.com/d/1FFvrk51Px-q7cNC60V37npTfID2htmGm" class="review-user-img" alt="Qari Abid" loading="lazy" decoding="async">
                             <div class="review-user-details">
                                 <h5>Malik Aslam's Family  Sialkot</h5>
                                 <div class="stars">★★★★★</div>
@@ -1546,23 +1632,23 @@
             <div class="story-video-grid">
                 <div class="story-video-card" data-video="video1">
                     <h4>1. Organic Hair Oil Making</h4>
-                    <div class="video-box"><iframe src="https://youtube.com/embed/SPNBt55J1XY" allowfullscreen></iframe></div>
+                    <div class="video-box"><iframe src="https://youtube.com/embed/SPNBt55J1XY" allowfullscreen loading="lazy"></iframe></div>
                 </div>
                 <div class="story-video-card" data-video="video2">
                     <h4>2. Herbal Shampoo Making</h4>
-                    <div class="video-box"><iframe src="https://youtube.com/embed/BiN0LQDNQcE" allowfullscreen></iframe></div>
+                    <div class="video-box"><iframe src="https://youtube.com/embed/BiN0LQDNQcE" allowfullscreen loading="lazy"></iframe></div>
                 </div>
                 <div class="story-video-card" data-video="video3">
                     <h4>3. Soap Crafting Story</h4>
-                    <div class="video-box"><iframe src="https://youtube.com/embed/SPNBt55J1XY" allowfullscreen></iframe></div>
+                    <div class="video-box"><iframe src="https://youtube.com/embed/SPNBt55J1XY" allowfullscreen loading="lazy"></iframe></div>
                 </div>
                 <div class="story-video-card" data-video="video4">
                     <h4>4. Hair Mask Preparation</h4>
-                    <div class="video-box"><iframe src="https://youtube.com/embed/SPNBt55J1XY" allowfullscreen></iframe></div>
+                    <div class="video-box"><iframe src="https://youtube.com/embed/SPNBt55J1XY" allowfullscreen loading="lazy"></iframe></div>
                 </div>
                 <div class="story-video-card" data-video="video5">
                     <h4>5. Organic Ubtan Recipe</h4>
-                    <div class="video-box"><iframe src="https://youtube.com/embed/SPNBt55J1XY" allowfullscreen></iframe></div>
+                    <div class="video-box"><iframe src="https://youtube.com/embed/SPNBt55J1XY" allowfullscreen loading="lazy"></iframe></div>
                 </div>
             </div>
         </section>
@@ -1588,7 +1674,7 @@
         <div class="modal-content">
             <span class="modal-close" onclick="closeSocialModal()">&times;</span>
             <h3 style="color: var(--primary-green); margin-bottom: 10px;">Live Customer Social Feedback</h3>
-            <img id="modalImg" src="https://lh3.googleusercontent.com/d/1QK_5DV8XYf3TrT0rPH0O-NuGR7RKlha3" alt="Feedback">
+            <img id="modalImg" src="https://lh3.googleusercontent.com/d/1QK_5DV8XYf3TrT0rPH0O-NuGR7RKlha3" alt="Feedback" loading="lazy" decoding="async">
             <div style="margin-top: 15px;">
                 <button class="tab-btn" onclick="prevModalImg()">❮ Prev</button>
                 <button class="tab-btn" onclick="nextModalImg()">Next ❯</button>
@@ -1600,7 +1686,7 @@
         <div class="modal-content" onclick="event.stopPropagation()">
             <span class="modal-close" onclick="closeHerbPopup()">&times;</span>
             <h4 id="herbTitle" style="color: var(--primary-green); margin-bottom: 10px; font-size: 15px;">Botanical Herb</h4>
-            <img id="herbModalImg" src="" alt="Herb View">
+            <img id="herbModalImg" src="" alt="Herb View" loading="lazy" decoding="async">
         </div>
     </div>
 
@@ -1721,6 +1807,16 @@
     <!-- CENTRAL CONTROL PANEL & JAVASCRIPT LOGIC -->
     <script>
         const SITE_SETTINGS = {
+            // Default hero slides shown to every visitor after publishing this file.
+            // The on-page controls save a personal preview preference in this browser only.
+            heroSlides: {
+                oils: true,
+                shampoos: true,
+                soaps: true,
+                onDemand: false,
+                ubtan: false,
+                bundles: false
+            },
             sections: {
                 pureOils: true,
                 pureShampoos: true,
@@ -1760,6 +1856,8 @@
             if (isOpen) {
                 gridEl.querySelectorAll('img[data-src]').forEach(img => {
                     img.src = img.getAttribute('data-src');
+                    img.loading = 'lazy';
+                    img.decoding = 'async';
                     img.removeAttribute('data-src');
                 });
             }
@@ -1793,6 +1891,7 @@
                     if (gooBtn) gooBtn.style.display = cfg.googleReview ? "inline-flex" : "none";
                 }
             }
+            syncHeroLinkedSections();
             updateFloatingCartCount();
         });
 
@@ -1827,85 +1926,208 @@
             });
         }
 
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.hero-slide');
-        setInterval(() => {
-            if(slides.length > 0) {
-                slides[currentSlide].classList.remove('active');
-                currentSlide = (currentSlide + 1) % slides.length;
-                slides[currentSlide].classList.add('active');
+        // Hero slider: only enabled slides participate; backgrounds load on demand.
+        const HERO_SLIDER_STORAGE_KEY = 'fangam_hero_slides_v1';
+        const heroSliderSection = document.getElementById('heroSliderSection');
+        const heroSlides = Array.from(document.querySelectorAll('#heroSliderSection .hero-slide'));
+        const heroSettingsTrigger = document.getElementById('heroSettingsTrigger');
+        const heroSettingsPanel = document.getElementById('heroSettingsPanel');
+        const heroSettingsRoot = document.querySelector('.hero-settings');
+        // Keep management controls off the public storefront; open them with ?slider-settings=1.
+        const heroSettingsMode = new URLSearchParams(window.location.search).get('slider-settings') === '1';
+        if (heroSettingsRoot) heroSettingsRoot.hidden = !heroSettingsMode;
+        let heroSlidePreferences = { ...SITE_SETTINGS.heroSlides };
+        try {
+            const savedHeroPreferences = localStorage.getItem(HERO_SLIDER_STORAGE_KEY);
+            if (savedHeroPreferences) heroSlidePreferences = { ...heroSlidePreferences, ...JSON.parse(savedHeroPreferences) };
+        } catch (e) { /* Keep published defaults if browser storage is unavailable. */ }
+
+        function loadHeroBackground(slide) {
+            if (!slide || slide.dataset.bgLoaded === 'true') return;
+            const imageUrl = slide.dataset.bgUrl;
+            const gradient = slide.dataset.bgGradient || 'linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4))';
+            if (imageUrl) {
+                slide.style.backgroundImage = `${gradient}, url("${imageUrl}")`;
+                slide.dataset.bgLoaded = 'true';
             }
-        }, 4000);
+        }
+
+        function getEnabledHeroSlides() {
+            return heroSlides.filter(slide => heroSlidePreferences[slide.dataset.heroKey] !== false);
+        }
+
+        function syncHeroLinkedSections() {
+            const onDemandSection = document.querySelector('[data-section="onDemand"]');
+            const offersSection = document.querySelector('[data-section="comboOffers"]');
+            if (onDemandSection) {
+                const showOnDemand = SITE_SETTINGS.sections.onDemand || heroSlidePreferences.onDemand || heroSlidePreferences.ubtan;
+                onDemandSection.style.display = showOnDemand ? 'block' : 'none';
+            }
+            if (offersSection) {
+                const showOffers = SITE_SETTINGS.sections.comboOffers || heroSlidePreferences.bundles;
+                offersSection.style.display = showOffers ? 'block' : 'none';
+            }
+        }
+
+        let currentSlide = 0;
+        let heroTimer = null;
+        function applyHeroSlidePreferences() {
+            const enabledSlides = getEnabledHeroSlides();
+            heroSlides.forEach(slide => {
+                const enabled = heroSlidePreferences[slide.dataset.heroKey] !== false;
+                slide.hidden = !enabled;
+                slide.classList.toggle('active', false);
+            });
+            if (!enabledSlides.length) {
+                if (heroSliderSection) heroSliderSection.hidden = true;
+                clearInterval(heroTimer);
+                return;
+            }
+            if (heroSliderSection) heroSliderSection.hidden = false;
+            currentSlide = Math.min(currentSlide, enabledSlides.length - 1);
+            enabledSlides[currentSlide].classList.add('active');
+            loadHeroBackground(enabledSlides[currentSlide]);
+            clearInterval(heroTimer);
+            if (enabledSlides.length > 1) {
+                heroTimer = setInterval(() => {
+                    const active = getEnabledHeroSlides();
+                    if (!active.length || document.hidden) return;
+                    active[currentSlide]?.classList.remove('active');
+                    currentSlide = (currentSlide + 1) % active.length;
+                    loadHeroBackground(active[currentSlide]);
+                    active[currentSlide].classList.add('active');
+                }, 4500);
+            }
+        }
+
+        document.querySelectorAll('[data-hero-toggle]').forEach(toggle => {
+            const key = toggle.dataset.heroToggle;
+            toggle.checked = heroSlidePreferences[key] !== false;
+            toggle.addEventListener('change', () => {
+                heroSlidePreferences[key] = toggle.checked;
+                currentSlide = 0;
+                try { localStorage.setItem(HERO_SLIDER_STORAGE_KEY, JSON.stringify(heroSlidePreferences)); } catch (e) {}
+                syncHeroLinkedSections();
+                applyHeroSlidePreferences();
+            });
+        });
+        if (heroSettingsTrigger && heroSettingsPanel) {
+            heroSettingsTrigger.addEventListener('click', () => {
+                const opening = heroSettingsPanel.hidden;
+                heroSettingsPanel.hidden = !opening;
+                heroSettingsTrigger.setAttribute('aria-expanded', String(opening));
+            });
+        }
+        applyHeroSlidePreferences();
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) applyHeroSlidePreferences();
+        });
 
         const prodSliders = document.querySelectorAll('.auto-prod-slider');
         prodSliders.forEach(sliderBox => {
-            const pSlides = sliderBox.querySelectorAll('.product-slide');
-            let pIndex = 0;
-            let sliderTimer;
+            const pSlides = Array.from(sliderBox.querySelectorAll('.product-slide'));
+            if (!pSlides.length) return;
+            let pIndex = Math.max(0, pSlides.findIndex(slide => slide.classList.contains('active')));
+            if (!pSlides.some(slide => slide.classList.contains('active'))) pSlides[0].classList.add('active');
+            let sliderTimer = null;
+            let sliderIsVisible = false;
+            let sliderIsPaused = false;
 
-            pSlides.forEach(slide => {
+            pSlides.forEach((slide, index) => {
+                const img = slide.querySelector('img[data-src]');
+                if (img) { img.loading = 'lazy'; img.decoding = 'async'; }
                 const titleText = slide.getAttribute('data-title');
-                if(titleText && titleText.trim() !== "") {
-                    let caption = document.createElement('div');
+                if (titleText && titleText.trim() !== '' && !slide.querySelector('.slide-caption')) {
+                    const caption = document.createElement('div');
                     caption.className = 'slide-caption';
                     caption.innerText = titleText;
                     slide.appendChild(caption);
                 }
             });
 
-            const startProdSlide = () => {
+            function ensureProductSlideImage(slide) {
+                const img = slide && slide.querySelector('img[data-src]');
+                if (img) {
+                    img.src = img.getAttribute('data-src');
+                    img.removeAttribute('data-src');
+                }
+            }
+            ensureProductSlideImage(pSlides[pIndex]);
+
+            function stopProdSlide() { clearInterval(sliderTimer); sliderTimer = null; }
+            function startProdSlide() {
+                stopProdSlide();
+                if (!sliderIsVisible || sliderIsPaused || pSlides.length < 2 || document.hidden) return;
                 sliderTimer = setInterval(() => {
-                    if(pSlides.length > 0) {
-                        pSlides[pIndex].classList.remove('active');
-                        pIndex = (pIndex + 1) % pSlides.length;
-                        pSlides[pIndex].classList.add('active');
-                    }
-                }, 3000);
-            };
+                    pSlides[pIndex].classList.remove('active');
+                    pIndex = (pIndex + 1) % pSlides.length;
+                    ensureProductSlideImage(pSlides[pIndex]);
+                    pSlides[pIndex].classList.add('active');
+                }, 3500);
+            }
+            sliderBox.addEventListener('mouseenter', () => { sliderIsPaused = true; stopProdSlide(); });
+            sliderBox.addEventListener('mouseleave', () => { sliderIsPaused = false; startProdSlide(); });
+            sliderBox.addEventListener('touchstart', () => { sliderIsPaused = true; stopProdSlide(); }, { passive: true });
+            sliderBox.addEventListener('touchend', () => { setTimeout(() => { sliderIsPaused = false; startProdSlide(); }, 1800); }, { passive: true });
 
-            const stopProdSlide = () => clearInterval(sliderTimer);
-            startProdSlide();
-
-            sliderBox.addEventListener('mouseenter', stopProdSlide);
-            sliderBox.addEventListener('mouseleave', startProdSlide);
-            sliderBox.addEventListener('touchstart', stopProdSlide);
-            sliderBox.addEventListener('touchend', startProdSlide);
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        sliderIsVisible = entry.isIntersecting;
+                        if (sliderIsVisible) { ensureProductSlideImage(pSlides[pIndex]); startProdSlide(); }
+                        else stopProdSlide();
+                    });
+                }, { rootMargin: '120px 0px' });
+                observer.observe(sliderBox);
+            } else { sliderIsVisible = true; startProdSlide(); }
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                document.querySelectorAll('.auto-prod-slider').forEach(box => {
+                    if (box._fangamStopSlider) box._fangamStopSlider();
+                });
+            }
         });
 
         const tracks = document.querySelectorAll('.auto-scroll-track');
         tracks.forEach(track => {
-            let scrollInterval;
+            let scrollInterval = null;
             let isPaused = false;
-
-            const startScroll = () => {
-                if (isPaused) return;
-                scrollInterval = setInterval(() => {
-                    if (!isPaused) {
-                        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) {
-                            track.scrollLeft = 0;
-                        } else {
-                            track.scrollLeft += 1.2;
-                        }
-                    }
-                }, 35);
-            };
+            let isVisible = false;
 
             const stopScroll = () => {
-                isPaused = true;
                 clearInterval(scrollInterval);
+                scrollInterval = null;
             };
-
-            const resumeScroll = () => {
-                isPaused = false;
-                startScroll();
+            const startScroll = () => {
+                if (isPaused || !isVisible || document.hidden || scrollInterval) return;
+                scrollInterval = setInterval(() => {
+                    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) {
+                        track.scrollLeft = 0;
+                    } else {
+                        track.scrollLeft += 1.2;
+                    }
+                }, 45);
             };
+            const pauseScroll = () => { isPaused = true; stopScroll(); };
+            const resumeScroll = () => { isPaused = false; startScroll(); };
 
-            startScroll();
-            track.addEventListener('mouseenter', stopScroll);
+            track.addEventListener('mouseenter', pauseScroll);
             track.addEventListener('mouseleave', resumeScroll);
-            track.addEventListener('touchstart', stopScroll);
-            track.addEventListener('touchend', () => {
-                setTimeout(resumeScroll, 3000);
+            track.addEventListener('touchstart', pauseScroll, { passive: true });
+            track.addEventListener('touchend', () => { setTimeout(resumeScroll, 2500); }, { passive: true });
+
+            if ('IntersectionObserver' in window) {
+                const reviewObserver = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        isVisible = entry.isIntersecting;
+                        if (isVisible) startScroll(); else stopScroll();
+                    });
+                }, { rootMargin: '80px 0px' });
+                reviewObserver.observe(track);
+            } else { isVisible = true; startScroll(); }
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) stopScroll(); else startScroll();
             });
         });
 
