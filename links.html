@@ -5,13 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fangam Organic - Product Categories</title>
-    
-    <!-- DNS Prefetching for Instant Speed -->
+
+    <!-- DNS Prefetch & Preconnect for Instant Loading Speed -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+    <link rel="dns-prefetch" href="https://lh3.googleusercontent.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -36,6 +41,7 @@
             color: #2D2B29;
             font-family: 'Plus Jakarta Sans', sans-serif;
             -webkit-tap-highlight-color: transparent;
+            text-rendering: optimizeSpeed;
         }
 
         .brand-heading {
@@ -55,11 +61,11 @@
     <!-- Header Section -->
     <header class="w-full bg-[#F0F5F1]/95 backdrop-blur-md sticky top-0 z-50 border-b border-[#D4E2D6]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            
+
             <!-- Brand Logo & Name -->
             <a href="https://fangamorganic.com" class="flex items-center space-x-3">
                 <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center shadow-md overflow-hidden border border-[#D4E2D6]">
-                    <img src="https://lh3.googleusercontent.com/d/1NJYUBfxZMMcO2Wqh_wzsuyUjeC-mi97V" alt="Fangam Logo" class="w-full h-full object-cover">
+                    <img src="https://lh3.googleusercontent.com/d/1NJYUBfxZMMcO2Wqh_wzsuyUjeC-mi97V" alt="Fangam Logo" decoding="async" fetchpriority="high" class="w-full h-full object-cover">
                 </div>
                 <div>
                     <span class="brand-heading text-lg sm:text-xl tracking-tight text-[#1A3320]">Fangam Organic</span>
@@ -69,7 +75,7 @@
 
             <!-- Custom Language Dropdown (50+ Languages) -->
             <div class="relative">
-                <button id="langMenuBtn" onclick="toggleLangMenu()" class="flex items-center space-x-2 bg-white border border-[#C5D6C8] hover:border-[#1A3320] text-[#1A3320] px-4 py-2.5 rounded-full text-sm font-semibold shadow-xs transition-all cursor-pointer">
+                <button id="langMenuBtn" type="button" onclick="toggleLangMenu()" class="flex items-center space-x-2 bg-white border border-[#C5D6C8] hover:border-[#1A3320] text-[#1A3320] px-4 py-2.5 rounded-full text-sm font-semibold shadow-xs transition-all cursor-pointer">
                     <svg class="w-4 h-4 text-[#1A3320]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
                     </svg>
@@ -85,56 +91,56 @@
                         Select Language
                     </div>
                     <div class="divide-y divide-gray-50">
-                        <button onclick="changeLanguage('en', 'English')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>English</span><span class="text-xs text-gray-400">EN</span></button>
-                        <button onclick="changeLanguage('ur', 'اردو (Urdu)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>اردو</span><span class="text-xs text-gray-400">UR</span></button>
-                        <button onclick="changeLanguage('ar', 'العربية (Arabic)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>العربية</span><span class="text-xs text-gray-400">AR</span></button>
-                        <button onclick="changeLanguage('hi', 'हिन्दी (Hindi)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>हिन्दी</span><span class="text-xs text-gray-400">HI</span></button>
-                        <button onclick="changeLanguage('es', 'Español (Spanish)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Español</span><span class="text-xs text-gray-400">ES</span></button>
-                        <button onclick="changeLanguage('fr', 'Français (French)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Français</span><span class="text-xs text-gray-400">FR</span></button>
-                        <button onclick="changeLanguage('de', 'Deutsch (German)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Deutsch</span><span class="text-xs text-gray-400">DE</span></button>
-                        <button onclick="changeLanguage('zh-CN', '中文 (Chinese)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>中文</span><span class="text-xs text-gray-400">ZH</span></button>
-                        <button onclick="changeLanguage('ja', '日本語 (Japanese)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>日本語</span><span class="text-xs text-gray-400">JA</span></button>
-                        <button onclick="changeLanguage('ru', 'Русский (Russian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Русский</span><span class="text-xs text-gray-400">RU</span></button>
-                        <button onclick="changeLanguage('tr', 'Türkçe (Turkish)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Türkçe</span><span class="text-xs text-gray-400">TR</span></button>
-                        <button onclick="changeLanguage('fa', 'فارسی (Persian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>فارسی</span><span class="text-xs text-gray-400">FA</span></button>
-                        <button onclick="changeLanguage('bn', 'বাংলা (Bengali)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>বাংলা</span><span class="text-xs text-gray-400">BN</span></button>
-                        <button onclick="changeLanguage('pa', 'ਪੰਜਾਬੀ (Punjabi)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>ਪੰਜਾਬੀ</span><span class="text-xs text-gray-400">PA</span></button>
-                        <button onclick="changeLanguage('it', 'Italiano (Italian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Italiano</span><span class="text-xs text-gray-400">IT</span></button>
-                        <button onclick="changeLanguage('pt', 'Português (Portuguese)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Português</span><span class="text-xs text-gray-400">PT</span></button>
-                        <button onclick="changeLanguage('id', 'Bahasa Indonesia')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Indonesian</span><span class="text-xs text-gray-400">ID</span></button>
-                        <button onclick="changeLanguage('ms', 'Bahasa Melayu')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Malay</span><span class="text-xs text-gray-400">MS</span></button>
-                        <button onclick="changeLanguage('ko', '한국어 (Korean)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>한국어</span><span class="text-xs text-gray-400">KO</span></button>
-                        <button onclick="changeLanguage('vi', 'Tiếng Việt')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Tiếng Việt</span><span class="text-xs text-gray-400">VI</span></button>
-                        <button onclick="changeLanguage('th', 'ไทย (Thai)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>ไทย</span><span class="text-xs text-gray-400">TH</span></button>
-                        <button onclick="changeLanguage('nl', 'Nederlands (Dutch)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Nederlands</span><span class="text-xs text-gray-400">NL</span></button>
-                        <button onclick="changeLanguage('pl', 'Polski (Polish)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Polski</span><span class="text-xs text-gray-400">PL</span></button>
-                        <button onclick="changeLanguage('uk', 'Українська (Ukrainian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Українська</span><span class="text-xs text-gray-400">UK</span></button>
-                        <button onclick="changeLanguage('el', 'Ελληνικά (Greek)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Ελληνικά</span><span class="text-xs text-gray-400">EL</span></button>
-                        <button onclick="changeLanguage('he', 'עברית (Hebrew)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>עברית</span><span class="text-xs text-gray-400">HE</span></button>
-                        <button onclick="changeLanguage('sv', 'Svenska (Swedish)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Svenska</span><span class="text-xs text-gray-400">SV</span></button>
-                        <button onclick="changeLanguage('no', 'Norsk (Norwegian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Norsk</span><span class="text-xs text-gray-400">NO</span></button>
-                        <button onclick="changeLanguage('fi', 'Suomi (Finnish)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Suomi</span><span class="text-xs text-gray-400">FI</span></button>
-                        <button onclick="changeLanguage('da', 'Dansk (Danish)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Dansk</span><span class="text-xs text-gray-400">DA</span></button>
-                        <button onclick="changeLanguage('cs', 'Čeština (Czech)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Čeština</span><span class="text-xs text-gray-400">CS</span></button>
-                        <button onclick="changeLanguage('hu', 'Magyar (Hungarian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Magyar</span><span class="text-xs text-gray-400">HU</span></button>
-                        <button onclick="changeLanguage('ro', 'Română (Romanian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Română</span><span class="text-xs text-gray-400">RO</span></button>
-                        <button onclick="changeLanguage('sk', 'Slovenčina (Slovak)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Slovenčina</span><span class="text-xs text-gray-400">SK</span></button>
-                        <button onclick="changeLanguage('bg', 'Български (Bulgarian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Български</span><span class="text-xs text-gray-400">BG</span></button>
-                        <button onclick="changeLanguage('hr', 'Hrvatski (Croatian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Hrvatski</span><span class="text-xs text-gray-400">HR</span></button>
-                        <button onclick="changeLanguage('sr', 'Српски (Serbian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Српски</span><span class="text-xs text-gray-400">SR</span></button>
-                        <button onclick="changeLanguage('sl', 'Slovenščina (Slovenian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Slovenščina</span><span class="text-xs text-gray-400">SL</span></button>
-                        <button onclick="changeLanguage('et', 'Eesti (Estonian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Eesti</span><span class="text-xs text-gray-400">ET</span></button>
-                        <button onclick="changeLanguage('lv', 'Latviešu (Latvian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Latviešu</span><span class="text-xs text-gray-400">LV</span></button>
-                        <button onclick="changeLanguage('lt', 'Lietuvių (Lithuanian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Lietuvių</span><span class="text-xs text-gray-400">LT</span></button>
-                        <button onclick="changeLanguage('sw', 'Kiswahili (Swahili)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Kiswahili</span><span class="text-xs text-gray-400">SW</span></button>
-                        <button onclick="changeLanguage('af', 'Afrikaans')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Afrikaans</span><span class="text-xs text-gray-400">AF</span></button>
-                        <button onclick="changeLanguage('fil', 'Filipino')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Filipino</span><span class="text-xs text-gray-400">FIL</span></button>
-                        <button onclick="changeLanguage('sq', 'Shqip (Albanian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Shqip</span><span class="text-xs text-gray-400">SQ</span></button>
-                        <button onclick="changeLanguage('ka', 'ქართული (Georgian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>ქართული</span><span class="text-xs text-gray-400">KA</span></button>
-                        <button onclick="changeLanguage('hy', 'Հայերեն (Armenian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Հայերեն</span><span class="text-xs text-gray-400">HY</span></button>
-                        <button onclick="changeLanguage('az', 'Azərbaycan (Azerbaijani)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Azərbaycan</span><span class="text-xs text-gray-400">AZ</span></button>
-                        <button onclick="changeLanguage('kk', 'Қазақ тілі (Kazakh)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Қазақ</span><span class="text-xs text-gray-400">KK</span></button>
-                        <button onclick="changeLanguage('uz', 'Oʻzbekcha (Uzbek)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Oʻzbek</span><span class="text-xs text-gray-400">UZ</span></button>
+                        <button type="button" onclick="changeLanguage('en', 'English')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>English</span><span class="text-xs text-gray-400">EN</span></button>
+                        <button type="button" onclick="changeLanguage('ur', 'اردو (Urdu)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>اردو</span><span class="text-xs text-gray-400">UR</span></button>
+                        <button type="button" onclick="changeLanguage('ar', 'العربية (Arabic)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>العربية</span><span class="text-xs text-gray-400">AR</span></button>
+                        <button type="button" onclick="changeLanguage('hi', 'हिन्दी (Hindi)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>हिन्दी</span><span class="text-xs text-gray-400">HI</span></button>
+                        <button type="button" onclick="changeLanguage('es', 'Español (Spanish)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Español</span><span class="text-xs text-gray-400">ES</span></button>
+                        <button type="button" onclick="changeLanguage('fr', 'Français (French)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Français</span><span class="text-xs text-gray-400">FR</span></button>
+                        <button type="button" onclick="changeLanguage('de', 'Deutsch (German)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Deutsch</span><span class="text-xs text-gray-400">DE</span></button>
+                        <button type="button" onclick="changeLanguage('zh-CN', '中文 (Chinese)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>中文</span><span class="text-xs text-gray-400">ZH</span></button>
+                        <button type="button" onclick="changeLanguage('ja', '日本語 (Japanese)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>日本語</span><span class="text-xs text-gray-400">JA</span></button>
+                        <button type="button" onclick="changeLanguage('ru', 'Русский (Russian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Русский</span><span class="text-xs text-gray-400">RU</span></button>
+                        <button type="button" onclick="changeLanguage('tr', 'Türkçe (Turkish)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Türkçe</span><span class="text-xs text-gray-400">TR</span></button>
+                        <button type="button" onclick="changeLanguage('fa', 'فارسی (Persian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>فارسی</span><span class="text-xs text-gray-400">FA</span></button>
+                        <button type="button" onclick="changeLanguage('bn', 'বাংলা (Bengali)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>বাংলা</span><span class="text-xs text-gray-400">BN</span></button>
+                        <button type="button" onclick="changeLanguage('pa', 'ਪੰਜਾਬੀ (Punjabi)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>ਪੰਜਾਬੀ</span><span class="text-xs text-gray-400">PA</span></button>
+                        <button type="button" onclick="changeLanguage('it', 'Italiano (Italian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Italiano</span><span class="text-xs text-gray-400">IT</span></button>
+                        <button type="button" onclick="changeLanguage('pt', 'Português (Portuguese)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Português</span><span class="text-xs text-gray-400">PT</span></button>
+                        <button type="button" onclick="changeLanguage('id', 'Bahasa Indonesia')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Indonesian</span><span class="text-xs text-gray-400">ID</span></button>
+                        <button type="button" onclick="changeLanguage('ms', 'Bahasa Melayu')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Malay</span><span class="text-xs text-gray-400">MS</span></button>
+                        <button type="button" onclick="changeLanguage('ko', '한국어 (Korean)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>한국어</span><span class="text-xs text-gray-400">KO</span></button>
+                        <button type="button" onclick="changeLanguage('vi', 'Tiếng Việt')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Tiếng Việt</span><span class="text-xs text-gray-400">VI</span></button>
+                        <button type="button" onclick="changeLanguage('th', 'ไทย (Thai)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>ไทย</span><span class="text-xs text-gray-400">TH</span></button>
+                        <button type="button" onclick="changeLanguage('nl', 'Nederlands (Dutch)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Nederlands</span><span class="text-xs text-gray-400">NL</span></button>
+                        <button type="button" onclick="changeLanguage('pl', 'Polski (Polish)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Polski</span><span class="text-xs text-gray-400">PL</span></button>
+                        <button type="button" onclick="changeLanguage('uk', 'Українська (Ukrainian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Українська</span><span class="text-xs text-gray-400">UK</span></button>
+                        <button type="button" onclick="changeLanguage('el', 'Ελληνικά (Greek)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Ελληνικά</span><span class="text-xs text-gray-400">EL</span></button>
+                        <button type="button" onclick="changeLanguage('he', 'עברית (Hebrew)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>עברית</span><span class="text-xs text-gray-400">HE</span></button>
+                        <button type="button" onclick="changeLanguage('sv', 'Svenska (Swedish)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Svenska</span><span class="text-xs text-gray-400">SV</span></button>
+                        <button type="button" onclick="changeLanguage('no', 'Norsk (Norwegian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Norsk</span><span class="text-xs text-gray-400">NO</span></button>
+                        <button type="button" onclick="changeLanguage('fi', 'Suomi (Finnish)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Suomi</span><span class="text-xs text-gray-400">FI</span></button>
+                        <button type="button" onclick="changeLanguage('da', 'Dansk (Danish)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Dansk</span><span class="text-xs text-gray-400">DA</span></button>
+                        <button type="button" onclick="changeLanguage('cs', 'Čeština (Czech)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Čeština</span><span class="text-xs text-gray-400">CS</span></button>
+                        <button type="button" onclick="changeLanguage('hu', 'Magyar (Hungarian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Magyar</span><span class="text-xs text-gray-400">HU</span></button>
+                        <button type="button" onclick="changeLanguage('ro', 'Română (Romanian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Română</span><span class="text-xs text-gray-400">RO</span></button>
+                        <button type="button" onclick="changeLanguage('sk', 'Slovenčina (Slovak)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Slovenčina</span><span class="text-xs text-gray-400">SK</span></button>
+                        <button type="button" onclick="changeLanguage('bg', 'Български (Bulgarian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Български</span><span class="text-xs text-gray-400">BG</span></button>
+                        <button type="button" onclick="changeLanguage('hr', 'Hrvatski (Croatian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Hrvatski</span><span class="text-xs text-gray-400">HR</span></button>
+                        <button type="button" onclick="changeLanguage('sr', 'Српски (Serbian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Српски</span><span class="text-xs text-gray-400">SR</span></button>
+                        <button type="button" onclick="changeLanguage('sl', 'Slovenščina (Slovenian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Slovenščina</span><span class="text-xs text-gray-400">SL</span></button>
+                        <button type="button" onclick="changeLanguage('et', 'Eesti (Estonian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Eesti</span><span class="text-xs text-gray-400">ET</span></button>
+                        <button type="button" onclick="changeLanguage('lv', 'Latviešu (Latvian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Latviešu</span><span class="text-xs text-gray-400">LV</span></button>
+                        <button type="button" onclick="changeLanguage('lt', 'Lietuvių (Lithuanian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Lietuvių</span><span class="text-xs text-gray-400">LT</span></button>
+                        <button type="button" onclick="changeLanguage('sw', 'Kiswahili (Swahili)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Kiswahili</span><span class="text-xs text-gray-400">SW</span></button>
+                        <button type="button" onclick="changeLanguage('af', 'Afrikaans')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Afrikaans</span><span class="text-xs text-gray-400">AF</span></button>
+                        <button type="button" onclick="changeLanguage('fil', 'Filipino')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Filipino</span><span class="text-xs text-gray-400">FIL</span></button>
+                        <button type="button" onclick="changeLanguage('sq', 'Shqip (Albanian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Shqip</span><span class="text-xs text-gray-400">SQ</span></button>
+                        <button type="button" onclick="changeLanguage('ka', 'ქართული (Georgian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>ქართული</span><span class="text-xs text-gray-400">KA</span></button>
+                        <button type="button" onclick="changeLanguage('hy', 'Հայերեն (Armenian)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Հայերեն</span><span class="text-xs text-gray-400">HY</span></button>
+                        <button type="button" onclick="changeLanguage('az', 'Azərbaycan (Azerbaijani)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Azərbaycan</span><span class="text-xs text-gray-400">AZ</span></button>
+                        <button type="button" onclick="changeLanguage('kk', 'Қазақ тілі (Kazakh)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Қазақ</span><span class="text-xs text-gray-400">KK</span></button>
+                        <button type="button" onclick="changeLanguage('uz', 'Oʻzbekcha (Uzbek)')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F0F5F1] text-[#2D2B29] font-medium flex items-center justify-between"><span>Oʻzbek</span><span class="text-xs text-gray-400">UZ</span></button>
                     </div>
                 </div>
             </div>
@@ -147,7 +153,7 @@
 
     <!-- Main Catalog Portal -->
     <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
-        
+
         <!-- Hero Header -->
         <div class="text-center max-w-2xl mx-auto mb-10">
             <span class="text-xs uppercase tracking-widest text-[#556B5D] bg-[#EAF2EC] border border-[#D4E2D6] px-4 py-1.5 rounded-full inline-block mb-3 font-bold shadow-2xs">
@@ -161,105 +167,8 @@
             </p>
         </div>
 
-        <!-- 5 FAST-LOADING CATEGORY BUTTONS/CARDS -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
-
-            <!-- 1. OILS -->
-            <a href="https://fangamorganic.com/fshodetails" 
-               class="bg-[#EAF2EC] rounded-3xl p-6 border border-[#D4E2D6] shadow-xs hover:shadow-lg transition-all duration-200 flex items-center justify-between group active:scale-98">
-                <div class="flex items-center space-x-4">
-                    <div class="w-14 h-14 rounded-2xl bg-white border border-[#D4E2D6] flex items-center justify-center text-2xl shadow-2xs group-hover:bg-[#1A3320] group-hover:text-white transition-colors">
-                        💧
-                    </div>
-                    <div>
-                        <h2 class="brand-heading text-xl text-[#1A3320]">Oils</h2>
-                        <p class="text-xs text-[#556B5D]">Hair & Essential Oils</p>
-                    </div>
-                </div>
-                <div class="w-10 h-10 rounded-full bg-white border border-[#D4E2D6] flex items-center justify-center text-[#1A3320] group-hover:bg-[#1A3320] group-hover:text-white transition-colors">
-                    <svg class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                    </svg>
-                </div>
-            </a>
-
-            <!-- 2. SHAMPOOS -->
-            <a href="https://fangamorganic.com/shampoodetail" 
-               class="bg-[#EAF2EC] rounded-3xl p-6 border border-[#D4E2D6] shadow-xs hover:shadow-lg transition-all duration-200 flex items-center justify-between group active:scale-98">
-                <div class="flex items-center space-x-4">
-                    <div class="w-14 h-14 rounded-2xl bg-white border border-[#D4E2D6] flex items-center justify-center text-2xl shadow-2xs group-hover:bg-[#1A3320] group-hover:text-white transition-colors">
-                        🧴
-                    </div>
-                    <div>
-                        <h2 class="brand-heading text-xl text-[#1A3320]">Shampoos</h2>
-                        <p class="text-xs text-[#556B5D]">Organic Herbal Cleansers</p>
-                    </div>
-                </div>
-                <div class="w-10 h-10 rounded-full bg-white border border-[#D4E2D6] flex items-center justify-center text-[#1A3320] group-hover:bg-[#1A3320] group-hover:text-white transition-colors">
-                    <svg class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                    </svg>
-                </div>
-            </a>
-
-            <!-- 3. SOAPS -->
-            <a href="https://fangamorganic.com/soapsdetail" 
-               class="bg-[#EAF2EC] rounded-3xl p-6 border border-[#D4E2D6] shadow-xs hover:shadow-lg transition-all duration-200 flex items-center justify-between group active:scale-98">
-                <div class="flex items-center space-x-4">
-                    <div class="w-14 h-14 rounded-2xl bg-white border border-[#D4E2D6] flex items-center justify-center text-2xl shadow-2xs group-hover:bg-[#1A3320] group-hover:text-white transition-colors">
-                        🧼
-                    </div>
-                    <div>
-                        <h2 class="brand-heading text-xl text-[#1A3320]">Soaps</h2>
-                        <p class="text-xs text-[#556B5D]">Herbal Handcrafted Soaps</p>
-                    </div>
-                </div>
-                <div class="w-10 h-10 rounded-full bg-white border border-[#D4E2D6] flex items-center justify-center text-[#1A3320] group-hover:bg-[#1A3320] group-hover:text-white transition-colors">
-                    <svg class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                    </svg>
-                </div>
-            </a>
-
-            <!-- 4. UBTAN -->
-            <a href="https://fangamorganic.com/ubtan" 
-               class="bg-[#EAF2EC] rounded-3xl p-6 border border-[#D4E2D6] shadow-xs hover:shadow-lg transition-all duration-200 flex items-center justify-between group active:scale-98">
-                <div class="flex items-center space-x-4">
-                    <div class="w-14 h-14 rounded-2xl bg-white border border-[#D4E2D6] flex items-center justify-center text-2xl shadow-2xs group-hover:bg-[#1A3320] group-hover:text-white transition-colors">
-                        ✨
-                    </div>
-                    <div>
-                        <h2 class="brand-heading text-xl text-[#1A3320]">Ubtan</h2>
-                        <p class="text-xs text-[#556B5D]">Radiance Ubtan Powder</p>
-                    </div>
-                </div>
-                <div class="w-10 h-10 rounded-full bg-white border border-[#D4E2D6] flex items-center justify-center text-[#1A3320] group-hover:bg-[#1A3320] group-hover:text-white transition-colors">
-                    <svg class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                    </svg>
-                </div>
-            </a>
-
-            <!-- 5. HAIR MASKS -->
-            <a href="https://fangamorganic.com/hairmask" 
-               class="bg-[#EAF2EC] rounded-3xl p-6 border border-[#D4E2D6] shadow-xs hover:shadow-lg transition-all duration-200 flex items-center justify-between group active:scale-98 sm:col-span-2 lg:col-span-1">
-                <div class="flex items-center space-x-4">
-                    <div class="w-14 h-14 rounded-2xl bg-white border border-[#D4E2D6] flex items-center justify-center text-2xl shadow-2xs group-hover:bg-[#1A3320] group-hover:text-white transition-colors">
-                        🌿
-                    </div>
-                    <div>
-                        <h2 class="brand-heading text-xl text-[#1A3320]">Hair Masks</h2>
-                        <p class="text-xs text-[#556B5D]">Botanical Hair Treatment</p>
-                    </div>
-                </div>
-                <div class="w-10 h-10 rounded-full bg-white border border-[#D4E2D6] flex items-center justify-center text-[#1A3320] group-hover:bg-[#1A3320] group-hover:text-white transition-colors">
-                    <svg class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                    </svg>
-                </div>
-            </a>
-
-        </div>
+        <!-- 5 FAST-LOADING CATEGORY BUTTONS/CARDS (Dynamically rendered from LINEUP_VISIBILITY_CONFIG) -->
+        <div id="product-lineup-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto"></div>
     </main>
 
     <!-- Footer -->
@@ -268,6 +177,98 @@
             &copy; 2026 Fangam Organic. All rights reserved. Designed for pure natural wellness.
         </p>
     </footer>
+
+    <!-- ===================================================================== -->
+    <!-- پروڈکٹ لائن اپ ہائیڈ / ان ہائیڈ کنٹرول سیکشن (SHOW / HIDE LINEUPS)     -->
+    <!-- یہاں سے کسی بھی پروڈکٹ لائن اپ کو true (دکھائیں) یا false (چھپائیں) کریں -->
+    <!-- فی الحال Ubtan اور Hair Masks ڈس کنٹینیو/ہائیڈ ہونے کی وجہ سے false ہیں   -->
+    <!-- ===================================================================== -->
+    <script>
+        const LINEUP_VISIBILITY_CONFIG = {
+            oils:      true,   // 1. آئل (Oils) — دکھانے کے لیے true، چھپانے کے لیے false
+            shampoos:  true,   // 2. شیمپو (Shampoos) — دکھانے کے لیے true، چھپانے کے لیے false
+            soaps:     true,   // 3. سوپس (Soaps) — دکھانے کے لیے true، چھپانے کے لیے false
+            ubtan:     false,  // 4. ابٹن (Ubtan) — فی الحال false (ہائیڈ)
+            hairMasks: false   // 5. ہیئر ماسک (Hair Masks) — فی الحال false (ہائیڈ)
+        };
+
+        const PRODUCT_LINEUPS = [
+            {
+                key: 'oils',
+                title: 'Oils',
+                subtitle: 'Hair & Essential Oils',
+                icon: '💧',
+                url: 'https://fangamorganic.com/fshodetails'
+            },
+            {
+                key: 'shampoos',
+                title: 'Shampoos',
+                subtitle: 'Organic Herbal Cleansers',
+                icon: '🧴',
+                url: 'https://fangamorganic.com/shampoodetail'
+            },
+            {
+                key: 'soaps',
+                title: 'Soaps',
+                subtitle: 'Herbal Handcrafted Soaps',
+                icon: '🧼',
+                url: 'https://fangamorganic.com/soapsdetail'
+            },
+            {
+                key: 'ubtan',
+                title: 'Ubtan',
+                subtitle: 'Radiance Ubtan Powder',
+                icon: '✨',
+                url: 'https://fangamorganic.com/ubtan'
+            },
+            {
+                key: 'hairMasks',
+                title: 'Hair Masks',
+                subtitle: 'Botanical Hair Treatment',
+                icon: '🌿',
+                url: 'https://fangamorganic.com/hairmask'
+            }
+        ];
+
+        function isLineupVisible(key) {
+            return Boolean(LINEUP_VISIBILITY_CONFIG[key]);
+        }
+
+        function renderProductLineups() {
+            const grid = document.getElementById('product-lineup-grid');
+            if (!grid) return;
+
+            const visibleItems = PRODUCT_LINEUPS.filter(item => isLineupVisible(item.key));
+
+            grid.innerHTML = visibleItems.map((item, idx) => {
+                const isLastOddOnSm = (visibleItems.length % 2 === 1 && idx === visibleItems.length - 1)
+                    ? 'sm:col-span-2 lg:col-span-1'
+                    : '';
+
+                return `
+                    <a href="${item.url}"
+                       class="bg-[#EAF2EC] rounded-3xl p-6 border border-[#D4E2D6] shadow-xs hover:shadow-lg transition-all duration-200 flex items-center justify-between group active:scale-98 ${isLastOddOnSm}">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-2xl bg-white border border-[#D4E2D6] flex items-center justify-center text-2xl shadow-2xs group-hover:bg-[#1A3320] group-hover:text-white transition-colors">
+                                ${item.icon}
+                            </div>
+                            <div>
+                                <h2 class="brand-heading text-xl text-[#1A3320]">${item.title}</h2>
+                                <p class="text-xs text-[#556B5D]">${item.subtitle}</p>
+                            </div>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-white border border-[#D4E2D6] flex items-center justify-center text-[#1A3320] group-hover:bg-[#1A3320] group-hover:text-white transition-colors">
+                            <svg class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        renderProductLineups();
+    </script>
 
     <!-- Translation Logic (Asynchronous for maximum speed) -->
     <script type="text/javascript">
