@@ -180,7 +180,7 @@
                 <!-- 3-Step Selector Grid -->
                 <div class="p-5 sm:p-6 space-y-6">
                     <!-- Step 1: Hair Oil -->
-                    <div class="bg-brand-bg border border-emerald-200 rounded-2xl p-4">
+                    <div id="bundle-step-1-box" class="bg-brand-bg border border-emerald-200 rounded-2xl p-4">
                         <div class="flex items-center justify-between mb-3">
                             <div class="flex items-center gap-2">
                                 <span class="w-7 h-7 rounded-full bg-brand-dark text-brand-accent font-extrabold text-xs flex items-center justify-center">1</span>
@@ -195,7 +195,7 @@
                     </div>
 
                     <!-- Step 2: Shampoo -->
-                    <div class="bg-brand-bg border border-emerald-200 rounded-2xl p-4">
+                    <div id="bundle-step-2-box" class="bg-brand-bg border border-emerald-200 rounded-2xl p-4">
                         <div class="flex items-center justify-between mb-3">
                             <div class="flex items-center gap-2">
                                 <span class="w-7 h-7 rounded-full bg-brand-dark text-brand-accent font-extrabold text-xs flex items-center justify-center">2</span>
@@ -210,7 +210,7 @@
                     </div>
 
                     <!-- Step 3: Organic Soaps (Small Min 5, Large Min 3) -->
-                    <div class="bg-brand-bg border border-emerald-200 rounded-2xl p-4">
+                    <div id="bundle-step-3-box" class="bg-brand-bg border border-emerald-200 rounded-2xl p-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                             <div class="flex items-center gap-2">
                                 <span class="w-7 h-7 rounded-full bg-brand-dark text-brand-accent font-extrabold text-xs flex items-center justify-center">3</span>
@@ -612,17 +612,84 @@
         // English: Set true to show & enable a tab, or false to hide & skip loading it.
         // =========================================================================
         const TAB_VISIBILITY_CONFIG = {
-            oils:       true,  // 1. Hair Oils (ہیئر آئلز)
-            shampoos:   true,  // 2. Shampoos (شیمپو)
-            soaps:      true,  // 3. Organic Soaps (آرگینک سوپس)
+            oils:       true,   // 1. Hair Oils (ہیئر آئلز)
+            shampoos:   true,   // 2. Shampoos (شیمپو)
+            soaps:      true,   // 3. Organic Soaps (آرگینک سوپس)
             essentials: false,  // 4. Individual Care Essentials (انڈیویجول کیئر ایسینشلز)
             bundles:    false   // 5. Special Offers & Bundles (اسپیشل آفرز اینڈ بنڈلز)
         };
 
-        const SHOW_SOAPS_TAB = Boolean(TAB_VISIBILITY_CONFIG.soaps);
+        // =========================================================================
+        // 🟪 UNIVERSAL TRUE / FALSE VISIBILITY FOR EVERY SECTION & EVERY SOAP
+        // اردو: ہر سیکشن اور ہر پروڈکٹ/صابن کو الگ الگ true (شو) یا false (ہائیڈ) کریں۔
+        //      نئے صابن کی کاپیاں فی الحال false ہیں؛ جب چاہیں true کر دیں۔
+        // =========================================================================
+        const SECTION_VISIBILITY_CONFIG = {
+            oilsSection:          true,
+            shampoosSection:      true,
+            soapsSection:         true,
+            soapsBanner:          true,
+            essentialsSection:    true,
+            essentialsBanner:     true,
+            bundlesSection:       true,
+            customBundleBuilder:  true,
+            bundleStepOil:        true,
+            bundleStepShampoo:    true,
+            bundleStepSoap:       true
+        };
+
+        const PRODUCT_VISIBILITY_CONFIG = {
+            // --- Hair Oils ---
+            'oil-100':               true,
+            'oil-150':               true,
+            'oil-200':               true,
+
+            // --- Shampoos ---
+            'shampoo-100':           true,
+            'shampoo-220':           true,
+
+            // --- Organic Soaps: 2 Small Whitening, 2 Large Whitening ---
+            'soap-whitening-sm':     true,   // Whitening Small #1 (Existing)
+            'soap-whitening-sm-2':   false,  // Whitening Small #2 (New copy - false until ready)
+            'soap-whitening-lg':     true,   // Whitening Large #1 (Existing)
+            'soap-whitening-lg-2':   false,  // Whitening Large #2 (New copy - false until ready)
+
+            // --- Organic Soaps: 2 Small Neem, 2 Large Neem ---
+            'soap-neem-sm':          true,   // Neem Small #1 (Existing)
+            'soap-neem-sm-2':        false,  // Neem Small #2 (New copy - false until ready)
+            'soap-neem-lg':          true,   // Neem Large #1 (Existing)
+            'soap-neem-lg-2':        false,  // Neem Large #2 (New copy - false until ready)
+
+            // --- Organic Soaps: 2 Large Loofah ---
+            'soap-loofah-lg':        true,   // Loofah Large #1 (Existing)
+            'soap-loofah-lg-2':      false,  // Loofah Large #2 (New copy - false until ready)
+
+            // --- Individual Care Essentials ---
+            'ubtan-powder':          true,
+            'hair-mask':             true,
+            'winter-moisturizer':    true
+        };
+
+        const SHOW_SOAPS_TAB = Boolean(TAB_VISIBILITY_CONFIG.soaps && SECTION_VISIBILITY_CONFIG.soapsSection);
+
+        function isSectionVisible(sectionKey) {
+            return SECTION_VISIBILITY_CONFIG[sectionKey] !== false;
+        }
+
+        function isItemVisible(id) {
+            return PRODUCT_VISIBILITY_CONFIG[id] !== false;
+        }
 
         function isTabEnabled(tabKey) {
-            return Boolean(TAB_VISIBILITY_CONFIG[tabKey]);
+            if (!Boolean(TAB_VISIBILITY_CONFIG[tabKey])) return false;
+            const map = {
+                oils: 'oilsSection',
+                shampoos: 'shampoosSection',
+                soaps: 'soapsSection',
+                essentials: 'essentialsSection',
+                bundles: 'bundlesSection'
+            };
+            return isSectionVisible(map[tabKey]);
         }
 
         function getEnabledTabs() {
@@ -643,11 +710,16 @@
         };
 
         const SOAP_MOQ_CONFIG = {
-            'soap-whitening-sm': { minQty: 5, sizeLabel: 'Small (PKR 250)', sizeType: 'small' },
-            'soap-neem-sm':      { minQty: 5, sizeLabel: 'Small (PKR 250)', sizeType: 'small' },
-            'soap-whitening-lg': { minQty: 3, sizeLabel: 'Large (PKR 500)', sizeType: 'large' },
-            'soap-neem-lg':      { minQty: 3, sizeLabel: 'Large (PKR 500)', sizeType: 'large' },
-            'soap-loofah-lg':    { minQty: 3, sizeLabel: 'Large (PKR 500)', sizeType: 'large' }
+            'soap-whitening-sm':   { minQty: 5, sizeLabel: 'Small (PKR 250)', sizeType: 'small' },
+            'soap-whitening-sm-2': { minQty: 5, sizeLabel: 'Small (PKR 250)', sizeType: 'small' },
+            'soap-neem-sm':        { minQty: 5, sizeLabel: 'Small (PKR 250)', sizeType: 'small' },
+            'soap-neem-sm-2':      { minQty: 5, sizeLabel: 'Small (PKR 250)', sizeType: 'small' },
+            'soap-whitening-lg':   { minQty: 3, sizeLabel: 'Large (PKR 500)', sizeType: 'large' },
+            'soap-whitening-lg-2': { minQty: 3, sizeLabel: 'Large (PKR 500)', sizeType: 'large' },
+            'soap-neem-lg':        { minQty: 3, sizeLabel: 'Large (PKR 500)', sizeType: 'large' },
+            'soap-neem-lg-2':      { minQty: 3, sizeLabel: 'Large (PKR 500)', sizeType: 'large' },
+            'soap-loofah-lg':      { minQty: 3, sizeLabel: 'Large (PKR 500)', sizeType: 'large' },
+            'soap-loofah-lg-2':    { minQty: 3, sizeLabel: 'Large (PKR 500)', sizeType: 'large' }
         };
 
         // =========================================================================
@@ -667,6 +739,13 @@
             return 1;
         }
 
+        function isSoapSmallItem(itemOrId) {
+            const id = typeof itemOrId === 'string' ? itemOrId : itemOrId.id;
+            const cfg = SOAP_MOQ_CONFIG[id];
+            if (cfg) return cfg.sizeType === 'small';
+            return id.includes('-sm');
+        }
+
         function evaluateSoapsTabOrderStatus() {
             let smallQty = 0;
             let largeQty = 0;
@@ -675,8 +754,7 @@
 
             Object.values(cart).forEach(item => {
                 if (!item || item.category !== 'soaps') return;
-                const cfg = SOAP_MOQ_CONFIG[item.id];
-                const isSmall = cfg ? cfg.sizeType === 'small' : item.id.endsWith('-sm');
+                const isSmall = isSoapSmallItem(item);
                 if (isSmall) {
                     smallQty += item.qty;
                     smallSubtotal += item.price * item.qty;
@@ -814,44 +892,54 @@
         // =========================================================================
         const PRODUCT_STATUS_CONFIG = {
             // --- 1. HAIR OILS (تیل) ---
-            'oil-100':           'in-stock',
-            'oil-150':           'in-stock',
-            'oil-200':           'Restocking Soon',
+            'oil-100':             'in-stock',
+            'oil-150':             'in-stock',
+            'oil-200':             'Restocking Soon',
 
             // --- 2. SHAMPOOS (شیمپو) ---
-            'shampoo-100':       'in-stock',
-            'shampoo-220':       'in-stock',
+            'shampoo-100':         'in-stock',
+            'shampoo-220':         'in-stock',
 
-            // --- 3. ORGANIC SOAPS - SMALL & LARGE ---
-            'soap-whitening-sm': 'in-stock',
-            'soap-whitening-lg': 'in-stock',
-            'soap-neem-sm':      'in-stock',
-            'soap-neem-lg':      'in-stock',
-            'soap-loofah-lg':    'in-stock',
+            // --- 3. ORGANIC SOAPS - SMALL & LARGE (2 COPIES EACH) ---
+            'soap-whitening-sm':   'in-stock',
+            'soap-whitening-sm-2': 'in-stock',
+            'soap-whitening-lg':   'in-stock',
+            'soap-whitening-lg-2': 'in-stock',
+            'soap-neem-sm':        'in-stock',
+            'soap-neem-sm-2':      'in-stock',
+            'soap-neem-lg':        'in-stock',
+            'soap-neem-lg-2':      'in-stock',
+            'soap-loofah-lg':      'in-stock',
+            'soap-loofah-lg-2':    'in-stock',
 
             // --- 4. INDIVIDUAL CARE ESSENTIALS (ابٹن، ہیئر ماسک، موسچرائزر) ---
-            'ubtan-powder':      'in-stock',
-            'hair-mask':         'in-stock',
-            'winter-moisturizer':'in-stock'
+            'ubtan-powder':        'in-stock',
+            'hair-mask':           'in-stock',
+            'winter-moisturizer':  'in-stock'
         };
 
         // =========================================================================
         // 🟡 پروڈکٹ کے اوپر کونے میں بلنکنگ بیج / میسج کنٹرول (CORNER BADGES)
         // =========================================================================
         const PRODUCT_BADGE_CONFIG = {
-            'oil-100':           'HOT SELLER',
-            'oil-150':           '',
-            'oil-200':           '',
-            'shampoo-100':       'TRENDING',
-            'shampoo-220':       '',
-            'soap-whitening-sm': 'FRESH BATCH 3–4D • MIN 5',
-            'soap-whitening-lg': 'FRESH BATCH 3–4D • MIN 3',
-            'soap-neem-sm':      'FRESH BATCH 3–4D • MIN 5',
-            'soap-neem-lg':      'FRESH BATCH 3–4D • MIN 3',
-            'soap-loofah-lg':    'FRESH BATCH 3–4D • MIN 3',
-            'ubtan-powder':      'FRESH BATCH 3–4D',
-            'hair-mask':         'FRESH BATCH 3–4D',
-            'winter-moisturizer':'NEW • FRESH BATCH 3–4D'
+            'oil-100':             'HOT SELLER',
+            'oil-150':             '',
+            'oil-200':             '',
+            'shampoo-100':         'TRENDING',
+            'shampoo-220':         '',
+            'soap-whitening-sm':   'FRESH BATCH 3–4D • MIN 5',
+            'soap-whitening-sm-2': 'FRESH BATCH 3–4D • MIN 5',
+            'soap-whitening-lg':   'FRESH BATCH 3–4D • MIN 3',
+            'soap-whitening-lg-2': 'FRESH BATCH 3–4D • MIN 3',
+            'soap-neem-sm':        'FRESH BATCH 3–4D • MIN 5',
+            'soap-neem-sm-2':      'FRESH BATCH 3–4D • MIN 5',
+            'soap-neem-lg':        'FRESH BATCH 3–4D • MIN 3',
+            'soap-neem-lg-2':      'FRESH BATCH 3–4D • MIN 3',
+            'soap-loofah-lg':      'FRESH BATCH 3–4D • MIN 3',
+            'soap-loofah-lg-2':    'FRESH BATCH 3–4D • MIN 3',
+            'ubtan-powder':        'FRESH BATCH 3–4D',
+            'hair-mask':           'FRESH BATCH 3–4D',
+            'winter-moisturizer':  'NEW • FRESH BATCH 3–4D'
         };
 
         const BADGE_PRESETS = {
@@ -943,7 +1031,10 @@
 
         function isProductAvailable(id) {
             if (id.startsWith('custom-bundle-')) {
-                return isTabEnabled('bundles');
+                return isTabEnabled('bundles') && isSectionVisible('customBundleBuilder');
+            }
+            if (!isItemVisible(id)) {
+                return false;
             }
             const prod = allProducts.find(item => item.id === id);
             if (prod && !isTabEnabled(prod.category)) {
@@ -1024,14 +1115,24 @@
                 desc_ur: 'اورگینک فارمولا شیمپو کا باقاعدہ سائز۔ بالوں کو انتہائی نرم، ریشمی اور چمکدار بناتا ہے۔'
             },
 
-            // --- ORGANIC SOAPS (ویڈیو لنک یہاں خالی چھوڑا ہے، ویڈیو بننے پر لنک پیسٹ کر دیں) ---
+            // --- ORGANIC SOAPS (2 Small Whitening, 2 Large Whitening, 2 Small Neem, 2 Large Neem, 2 Large Loofah) ---
             {
                 id: 'soap-whitening-sm',
                 category: 'soaps',
                 name: 'Whitening Soap (Small)',
                 price: 250,
                 image: 'https://lh3.googleusercontent.com/d/1y140y10PuEnQzSEaxaGPmYLqUCSJnC__',
-                videoEmbed: '', // <-- صابن کی ویڈیو بننے پر یہاں یوٹیوب Embed لنک لگائیں
+                videoEmbed: '',
+                desc: 'Pure blend botanical whitening soap (Small size). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.',
+                desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (چھوٹا سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔'
+            },
+            {
+                id: 'soap-whitening-sm-2',
+                category: 'soaps',
+                name: 'Whitening Soap (Small)',
+                price: 250,
+                image: 'https://lh3.googleusercontent.com/d/1y140y10PuEnQzSEaxaGPmYLqUCSJnC__',
+                videoEmbed: '',
                 desc: 'Pure blend botanical whitening soap (Small size). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.',
                 desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (چھوٹا سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔'
             },
@@ -1041,7 +1142,17 @@
                 name: 'Whitening Soap (Large)',
                 price: 500,
                 image: 'https://lh3.googleusercontent.com/d/1Jdf9MdFDEmubx-Bg3-Kep_dgG2bJg_Ei',
-                videoEmbed: '', // <-- صابن کی ویڈیو بننے پر یہاں یوٹیوب Embed لنک لگائیں
+                videoEmbed: '',
+                desc: 'Pure blend botanical whitening soap (Large size). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.',
+                desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (بڑا سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔'
+            },
+            {
+                id: 'soap-whitening-lg-2',
+                category: 'soaps',
+                name: 'Whitening Soap (Large)',
+                price: 500,
+                image: 'https://lh3.googleusercontent.com/d/1Jdf9MdFDEmubx-Bg3-Kep_dgG2bJg_Ei',
+                videoEmbed: '',
                 desc: 'Pure blend botanical whitening soap (Large size). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.',
                 desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (بڑا سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔'
             },
@@ -1051,7 +1162,17 @@
                 name: 'Neem Soap (Small)',
                 price: 250,
                 image: 'https://lh3.googleusercontent.com/d/1g1lths4t5oA_SAObJ2dDleUkrlVR4RL5',
-                videoEmbed: '', // <-- صابن کی ویڈیو بننے پر یہاں یوٹیوب Embed لنک لگائیں
+                videoEmbed: '',
+                desc: 'Anti-bacterial organic neem soap (Small size). Highly effective against acne, pimples, and skin itchiness.',
+                desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (چھوٹا سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔'
+            },
+            {
+                id: 'soap-neem-sm-2',
+                category: 'soaps',
+                name: 'Neem Soap (Small)',
+                price: 250,
+                image: 'https://lh3.googleusercontent.com/d/1g1lths4t5oA_SAObJ2dDleUkrlVR4RL5',
+                videoEmbed: '',
                 desc: 'Anti-bacterial organic neem soap (Small size). Highly effective against acne, pimples, and skin itchiness.',
                 desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (چھوٹا سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔'
             },
@@ -1061,7 +1182,17 @@
                 name: 'Neem Soap (Large)',
                 price: 500,
                 image: 'https://lh3.googleusercontent.com/d/1j7inbVPTmy1O2x1n7BCXmj8pDqVvht-D',
-                videoEmbed: '', // <-- صابن کی ویڈیو بننے پر یہاں یوٹیوب Embed لنک لگائیں
+                videoEmbed: '',
+                desc: 'Anti-bacterial organic neem soap (Large size). Highly effective against acne, pimples, and skin itchiness.',
+                desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (بڑا سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔'
+            },
+            {
+                id: 'soap-neem-lg-2',
+                category: 'soaps',
+                name: 'Neem Soap (Large)',
+                price: 500,
+                image: 'https://lh3.googleusercontent.com/d/1j7inbVPTmy1O2x1n7BCXmj8pDqVvht-D',
+                videoEmbed: '',
                 desc: 'Anti-bacterial organic neem soap (Large size). Highly effective against acne, pimples, and skin itchiness.',
                 desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (بڑا سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔'
             },
@@ -1071,7 +1202,17 @@
                 name: 'Natural Loofah Soap',
                 price: 500,
                 image: 'https://lh3.googleusercontent.com/d/11l2lxpngQV6nvlLVlC7oSq8LO7RNwY4P',
-                videoEmbed: '', // <-- صابن کی ویڈیو بننے پر یہاں یوٹیوب Embed لنک لگائیں
+                videoEmbed: '',
+                desc: 'Exfoliating soap embedded with natural loofah fiber (Large size). Gently removes dead skin cells.',
+                desc_ur: 'قدرتی لوفہ فائبر پر مشتمل صابن (بڑا سائز)۔ مردہ جلد کے خلیوں کو آہستہ سے صاف کرتا ہے۔'
+            },
+            {
+                id: 'soap-loofah-lg-2',
+                category: 'soaps',
+                name: 'Natural Loofah Soap',
+                price: 500,
+                image: 'https://lh3.googleusercontent.com/d/11l2lxpngQV6nvlLVlC7oSq8LO7RNwY4P',
+                videoEmbed: '',
                 desc: 'Exfoliating soap embedded with natural loofah fiber (Large size). Gently removes dead skin cells.',
                 desc_ur: 'قدرتی لوفہ فائبر پر مشتمل صابن (بڑا سائز)۔ مردہ جلد کے خلیوں کو آہستہ سے صاف کرتا ہے۔'
             },
@@ -1251,19 +1392,24 @@
             document.getElementById('current-category-desc').innerText = titles[tabKey].desc;
 
             // Banners visibility
-            const showSoapsBanner = tabKey === 'soaps' && isTabEnabled('soaps');
+            const showSoapsBanner = tabKey === 'soaps' && isTabEnabled('soaps') && isSectionVisible('soapsBanner');
+            const showEssentialsBanner = tabKey === 'essentials' && isTabEnabled('essentials') && isSectionVisible('essentialsBanner');
             document.getElementById('soaps-moq-banner').classList.toggle('hidden', !showSoapsBanner);
-            document.getElementById('essentials-mto-banner').classList.toggle('hidden', tabKey !== 'essentials');
+            document.getElementById('essentials-mto-banner').classList.toggle('hidden', !showEssentialsBanner);
 
-            // Bundles vs Standard Grid visibility (do not render inactive tab DOM/images)
+            // Bundles vs Standard Grid visibility (do not render inactive tab/section DOM/images)
             const customBundleSec = document.getElementById('custom-bundle-section');
             const productsGrid = document.getElementById('products-grid');
 
             if (tabKey === 'bundles') {
                 productsGrid.innerHTML = '';
                 productsGrid.classList.add('hidden');
-                customBundleSec.classList.remove('hidden');
-                renderCustomBundleBuilder();
+                if (isSectionVisible('customBundleBuilder')) {
+                    customBundleSec.classList.remove('hidden');
+                    renderCustomBundleBuilder();
+                } else {
+                    customBundleSec.classList.add('hidden');
+                }
             } else {
                 customBundleSec.classList.add('hidden');
                 productsGrid.classList.remove('hidden');
@@ -1289,7 +1435,7 @@
         function getBundleSelectedItems(type) {
             const selected = customBundleState[type] || {};
             return Object.entries(selected)
-                .map(([id, qty]) => ({ product: allProducts.find(p => p.id === id), qty: Number(qty) || 0 }))
+                .map(([id, qty]) => ({ product: allProducts.find(p => p.id === id && isItemVisible(p.id)), qty: Number(qty) || 0 }))
                 .filter(entry => entry.product && entry.qty > 0);
         }
 
@@ -1297,7 +1443,7 @@
             const soaps = getBundleSelectedItems('soap');
             let small = 0, large = 0;
             soaps.forEach(({ product, qty }) => {
-                if (product.id.endsWith('-sm')) small += qty;
+                if (isSoapSmallItem(product)) small += qty;
                 else large += qty;
             });
             const total = small + large;
@@ -1324,7 +1470,7 @@
             } else {
                 let initialQty = 1;
                 if (type === 'soap') {
-                    const isSmall = id.endsWith('-sm');
+                    const isSmall = isSoapSmallItem(id);
                     const totals = getBundleSoapTotals();
                     if (isSmall && totals.large === 0 && totals.small === 0) initialQty = BUNDLE_SOAP_RULES.smallOnlyMin;
                     else if (!isSmall && totals.small === 0 && totals.large === 0) initialQty = BUNDLE_SOAP_RULES.largeOnlyMin;
@@ -1408,9 +1554,17 @@
         }
 
         function renderCustomBundleBuilder() {
-            const oils = isTabEnabled('oils') ? allProducts.filter(p => p.category === 'oils') : [];
-            const shampoos = isTabEnabled('shampoos') ? allProducts.filter(p => p.category === 'shampoos') : [];
-            const soaps = isTabEnabled('soaps') ? allProducts.filter(p => p.category === 'soaps') : [];
+            const showOilStep = isTabEnabled('oils') && isSectionVisible('bundleStepOil');
+            const showShampooStep = isTabEnabled('shampoos') && isSectionVisible('bundleStepShampoo');
+            const showSoapStep = isTabEnabled('soaps') && isSectionVisible('bundleStepSoap');
+
+            document.getElementById('bundle-step-1-box').classList.toggle('hidden', !showOilStep);
+            document.getElementById('bundle-step-2-box').classList.toggle('hidden', !showShampooStep);
+            document.getElementById('bundle-step-3-box').classList.toggle('hidden', !showSoapStep);
+
+            const oils = showOilStep ? allProducts.filter(p => p.category === 'oils' && isItemVisible(p.id)) : [];
+            const shampoos = showShampooStep ? allProducts.filter(p => p.category === 'shampoos' && isItemVisible(p.id)) : [];
+            const soaps = showSoapStep ? allProducts.filter(p => p.category === 'soaps' && isItemVisible(p.id)) : [];
 
             ['oil', 'shampoo', 'soap'].forEach(type => {
                 Object.keys(customBundleState[type]).forEach(id => {
@@ -1528,7 +1682,7 @@
                 container.innerHTML = '';
                 return;
             }
-            const filtered = allProducts.filter(p => p.category === currentTab);
+            const filtered = allProducts.filter(p => p.category === currentTab && isItemVisible(p.id));
 
             container.innerHTML = filtered.map(p => {
                 const available = isProductAvailable(p.id);
@@ -1567,7 +1721,7 @@
                     : 'text-amber-800 bg-amber-50 border-amber-200/80';
 
                 return `
-                    <div class="product-card bg-white rounded-2xl p-4 shadow-sm hover:shadow-xl border border-gray-100 flex flex-col justify-between relative">
+                    <div id="product-card-${p.id}" class="product-card bg-white rounded-2xl p-4 shadow-sm hover:shadow-xl border border-gray-100 flex flex-col justify-between relative">
                         <div>
                             <div class="w-full h-52 rounded-xl overflow-hidden mb-3 bg-gray-50/70 border border-gray-100 flex items-center justify-center p-3 relative">
                                 ${cornerBadgeHtml ? `<div class="absolute top-2.5 left-2.5 z-10">${cornerBadgeHtml}</div>` : ''}
@@ -1590,7 +1744,7 @@
 
         function openProductModal(id) {
             const p = allProducts.find(item => item.id === id);
-            if (!p || !isTabEnabled(p.category)) return;
+            if (!p || !isTabEnabled(p.category) || !isItemVisible(id)) return;
             currentModalProductId = id;
             const minQty = getMinOrderQty(id);
             modalQtyVal = cart[id] ? Math.max(minQty, cart[id].qty) : minQty;
