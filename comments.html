@@ -128,17 +128,17 @@
         <!-- Primary View Switcher: Screenshot Reviews | Voice Reviews | Video Reviews -->
         <section id="main-tabs-section" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
             <div id="main-tabs-bar" class="bg-white p-2 rounded-2xl border border-brand-200 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <button id="main-tab-screenshots" onclick="switchMainView('screenshots')" class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-brand-emerald text-white shadow-sm">
+                <button type="button" id="main-tab-screenshots" onclick="switchMainView('screenshots')" class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-brand-emerald text-white shadow-sm cursor-pointer">
                     <i class="fa-solid fa-images"></i>
                     <span>Screenshot Reviews</span>
                     <span id="total-screenshot-badge" class="px-2 py-0.5 text-xs rounded-full bg-white/20 text-white">0</span>
                 </button>
-                <button id="main-tab-voice" onclick="switchMainView('voice')" class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-brand-50 text-brand-800 hover:bg-brand-100">
+                <button type="button" id="main-tab-voice" onclick="switchMainView('voice')" class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-brand-50 text-brand-800 hover:bg-brand-100 cursor-pointer">
                     <i class="fa-solid fa-microphone-lines text-brand-emerald"></i>
                     <span>Voice Reviews</span>
                     <span id="total-voice-badge" class="px-2 py-0.5 text-xs rounded-full bg-brand-200 text-brand-900">0</span>
                 </button>
-                <button id="main-tab-video" onclick="switchMainView('video')" class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-brand-50 text-brand-800 hover:bg-brand-100">
+                <button type="button" id="main-tab-video" onclick="switchMainView('video')" class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-brand-50 text-brand-800 hover:bg-brand-100 cursor-pointer">
                     <i class="fa-solid fa-video text-brand-emerald"></i>
                     <span>Video Reviews</span>
                     <span id="total-video-badge" class="px-2 py-0.5 text-xs rounded-full bg-brand-200 text-brand-900">0</span>
@@ -151,22 +151,22 @@
             <!-- Category Filters -->
             <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
                 <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3" id="filter-buttons">
-                    <button onclick="filterReviews('all')" class="filter-btn active-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-brand-800 text-white shadow-sm border border-brand-800" data-filter="all">
+                    <button type="button" onclick="filterReviews('all')" class="filter-btn active-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-brand-800 text-white shadow-sm border border-brand-800" data-filter="all">
                         <i class="fa-solid fa-layer-group mr-1.5"></i> All Reviews <span id="count-all" class="ml-1 opacity-80 text-xs font-semibold">(0)</span>
                     </button>
-                    <button onclick="filterReviews('facebook')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-gray-700 hover:bg-gray-50 border border-gray-200 shadow-sm" data-filter="facebook">
+                    <button type="button" onclick="filterReviews('facebook')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-gray-700 hover:bg-gray-50 border border-gray-200 shadow-sm" data-filter="facebook">
                         <i class="fa-brands fa-facebook text-blue-600 mr-1.5"></i> Facebook <span id="count-facebook" class="ml-1 text-gray-400 text-xs font-semibold">(0)</span>
                     </button>
-                    <button onclick="filterReviews('instagram')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-gray-700 hover:bg-gray-50 border border-gray-200 shadow-sm" data-filter="instagram">
+                    <button type="button" onclick="filterReviews('instagram')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-gray-700 hover:bg-gray-50 border border-gray-200 shadow-sm" data-filter="instagram">
                         <i class="fa-brands fa-instagram text-pink-600 mr-1.5"></i> Instagram <span id="count-instagram" class="ml-1 text-gray-400 text-xs font-semibold">(0)</span>
                     </button>
-                    <button onclick="filterReviews('whatsapp')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-gray-700 hover:bg-gray-50 border border-gray-200 shadow-sm" data-filter="whatsapp">
+                    <button type="button" onclick="filterReviews('whatsapp')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-gray-700 hover:bg-gray-50 border border-gray-200 shadow-sm" data-filter="whatsapp">
                         <i class="fa-brands fa-whatsapp text-green-600 mr-1.5"></i> WhatsApp <span id="count-whatsapp" class="ml-1 text-gray-400 text-xs font-semibold">(0)</span>
                     </button>
-                    <button onclick="filterReviews('tiktok')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-gray-700 hover:bg-gray-50 border border-gray-200 shadow-sm" data-filter="tiktok">
+                    <button type="button" onclick="filterReviews('tiktok')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-gray-700 hover:bg-gray-50 border border-gray-200 shadow-sm" data-filter="tiktok">
                         <i class="fa-brands fa-tiktok text-gray-900 mr-1.5"></i> TikTok <span id="count-tiktok" class="ml-1 text-gray-400 text-xs font-semibold">(0)</span>
                     </button>
-                    <button onclick="filterReviews('youtube')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-gray-700 hover:bg-gray-50 border border-gray-200 shadow-sm" data-filter="youtube">
+                    <button type="button" onclick="filterReviews('youtube')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-gray-700 hover:bg-gray-50 border border-gray-200 shadow-sm" data-filter="youtube">
                         <i class="fa-brands fa-youtube text-red-600 mr-1.5"></i> YouTube <span id="count-youtube" class="ml-1 text-gray-400 text-xs font-semibold">(0)</span>
                     </button>
                 </div>
@@ -455,7 +455,7 @@
                     <p class="text-xs sm:text-sm text-gray-500 mb-6 leading-relaxed">
                         We haven't added review screenshots for <span id="empty-platform-name" class="font-semibold text-brand-800">this platform</span> yet. Please check back soon or view all active customer reviews!
                     </p>
-                    <button onclick="filterReviews('all')" class="px-5 py-2 text-xs font-semibold rounded-full bg-brand-emerald text-white hover:bg-emerald-800 transition-colors shadow-sm">
+                    <button type="button" onclick="filterReviews('all')" class="px-5 py-2 text-xs font-semibold rounded-full bg-brand-emerald text-white hover:bg-emerald-800 transition-colors shadow-sm">
                         View All Customer Reviews
                     </button>
                 </div>
@@ -489,13 +489,13 @@
                 <div id="voice-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start"></div>
 
                 <!-- Voice Empty State -->
-                <div id="voice-empty-state" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-brand-100 shadow-sm max-w-md mx-auto my-8">
-                    <div class="w-16 h-16 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto text-2xl mb-4 border border-brand-200">
-                        <i class="fa-solid fa-microphone-slash"></i>
+                <div id="voice-empty-state" class="text-center py-16 px-4 bg-white rounded-2xl border border-brand-200 shadow-sm max-w-lg mx-auto my-8">
+                    <div class="w-16 h-16 rounded-full bg-brand-50 text-brand-emerald flex items-center justify-center mx-auto text-2xl mb-4 border border-brand-200">
+                        <i class="fa-solid fa-microphone-lines"></i>
                     </div>
-                    <h3 class="font-serif font-bold text-lg text-brand-900 mb-2">No Voice Notes Added Yet</h3>
-                    <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
-                        Customer voice notes will appear here as soon as they are added.
+                    <h3 class="font-serif font-bold text-xl text-brand-900 mb-2">Voice Reviews Section Ready</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                        No customer voice notes have been added yet. Once you add Google Drive audio links in <code class="px-1.5 py-0.5 rounded bg-brand-100 text-brand-900 text-xs">VOICE_REVIEWS</code>, verified voice notes (and replies, if added) will appear right here.
                     </p>
                 </div>
 
@@ -528,13 +528,13 @@
                 <div id="video-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start"></div>
 
                 <!-- Video Empty State -->
-                <div id="video-empty-state" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-brand-100 shadow-sm max-w-md mx-auto my-8">
-                    <div class="w-16 h-16 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto text-2xl mb-4 border border-brand-200">
-                        <i class="fa-solid fa-video-slash"></i>
+                <div id="video-empty-state" class="text-center py-16 px-4 bg-white rounded-2xl border border-brand-200 shadow-sm max-w-lg mx-auto my-8">
+                    <div class="w-16 h-16 rounded-full bg-brand-50 text-brand-emerald flex items-center justify-center mx-auto text-2xl mb-4 border border-brand-200">
+                        <i class="fa-solid fa-video"></i>
                     </div>
-                    <h3 class="font-serif font-bold text-lg text-brand-900 mb-2">No Video Reviews Added Yet</h3>
-                    <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
-                        Customer video reviews will appear here once added.
+                    <h3 class="font-serif font-bold text-xl text-brand-900 mb-2">Video Reviews Section Ready</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                        No customer video reviews have been added yet. Once you add YouTube or Google Drive video links in <code class="px-1.5 py-0.5 rounded bg-brand-100 text-brand-900 text-xs">VIDEO_REVIEWS</code>, playable video cards will appear right here.
                     </p>
                 </div>
 
@@ -572,7 +572,7 @@
     <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden opacity-0 transition-opacity duration-300 flex flex-col items-center justify-between p-4 sm:p-6" onclick="closeLightbox(event)">
         <div class="w-full max-w-4xl flex items-center justify-between text-white pb-3 z-10" onclick="event.stopPropagation()">
             <span id="modal-caption" class="text-sm sm:text-base font-medium tracking-wide">Customer Feedback Screenshot</span>
-            <button onclick="closeLightboxForce()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg transition-colors">
+            <button type="button" onclick="closeLightboxForce()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg transition-colors">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
@@ -588,13 +588,13 @@
     <script>
         /* =========================================================================
            1. TABS ON / OFF CONTROL SECTION
-           - true  = Tab ON (visible & active)
+           - true  = Tab ON (visible & clickable)
            - false = Tab OFF (hidden)
            ========================================================================= */
         const TAB_SETTINGS = {
             screenshots: true,   // Screenshot Reviews tab ON/OFF
-            voice: false,        // Voice Reviews tab ON/OFF
-            video: false         // Video Reviews tab ON/OFF
+            voice: true,         // Voice Reviews tab ON/OFF
+            video: true          // Video Reviews tab ON/OFF
         };
 
         /* =========================================================================
@@ -614,16 +614,6 @@
             //     driveUrl: "https://drive.google.com/file/d/CUSTOMER_AUDIO_ID/view?usp=sharing",
             //     replyDriveUrl: "https://drive.google.com/file/d/FANGAM_REPLY_AUDIO_ID/view?usp=sharing",
             //     replyNote: "Usage guidance shared by Fangam Organic."
-            // },
-
-            // Example 2 (Sirf customer voice, reply nahi lagana):
-            // {
-            //     name: "Verified Customer",
-            //     city: "Gujrat",
-            //     product: "Organic Neem Soap",
-            //     note: "Praised mild feel and natural aroma.",
-            //     driveUrl: "https://drive.google.com/file/d/CUSTOMER_AUDIO_ID/view?usp=sharing",
-            //     replyDriveUrl: ""
             // },
         ];
 
@@ -645,25 +635,20 @@
             //     note: "Shared honest video review after 3 weeks of use.",
             //     videoUrl: "https://www.youtube.com/watch?v=YOUR_YOUTUBE_ID"
             // },
-
-            // Example Google Drive Video:
-            // {
-            //     name: "Verified Customer",
-            //     city: "Sialkot",
-            //     product: "Herbal Shampoo & Soap",
-            //     note: "Customer recorded video feedback on WhatsApp and uploaded to Drive.",
-            //     videoUrl: "https://drive.google.com/file/d/YOUR_DRIVE_VIDEO_ID/view?usp=sharing"
-            // },
         ];
 
-        let activeTabKey = null;
-
-        document.addEventListener('DOMContentLoaded', () => {
+        function initReviewsPage() {
             updateReviewCounts();
             renderVoiceReviews();
             renderVideoReviews();
             applyTabVisibilityAndInitialView();
-        });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initReviewsPage);
+        } else {
+            initReviewsPage();
+        }
 
         /* ------------------ TAB ON/OFF CONTROLLER ------------------ */
         function applyTabVisibilityAndInitialView() {
@@ -700,7 +685,6 @@
             if (allOffNotice) allOffNotice.classList.add('hidden');
             if (tabsSection) tabsSection.classList.remove('hidden');
 
-            // Adjust grid columns dynamically based on how many tabs are ON
             const tabsBar = document.getElementById('main-tabs-bar');
             if (tabsBar) {
                 tabsBar.classList.remove('sm:grid-cols-1', 'sm:grid-cols-2', 'sm:grid-cols-3');
@@ -760,7 +744,6 @@
             const trimmed = String(rawUrl).trim();
             if (!trimmed) return null;
 
-            // 1. Check YouTube
             const ytId = extractYouTubeId(trimmed);
             if (ytId) {
                 return {
@@ -771,7 +754,6 @@
                 };
             }
 
-            // 2. Check Google Drive
             const driveId = trimmed.includes('drive.google.com') || trimmed.includes('docs.google.com') || /^[a-zA-Z0-9_-]{20,}$/.test(trimmed)
                 ? extractDriveFileId(trimmed)
                 : '';
@@ -784,7 +766,6 @@
                 };
             }
 
-            // 3. Direct HTTP/HTTPS video URL (.mp4, .webm, .ogg, .mov, or other video link)
             if (/^https?:\/\//i.test(trimmed)) {
                 return {
                     type: 'video',
@@ -816,11 +797,9 @@
         /* ------------------ MAIN TAB SWITCHER ------------------ */
         function switchMainView(viewName) {
             if (!TAB_SETTINGS[viewName]) {
-                applyTabVisibilityAndInitialView();
                 return;
             }
 
-            activeTabKey = viewName;
             stopAllVoiceAudio();
 
             const views = {
@@ -848,8 +827,8 @@
                 }
                 if (tabs[key]) {
                     tabs[key].className = isSelected
-                        ? "flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-brand-emerald text-white shadow-sm"
-                        : "flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-brand-50 text-brand-800 hover:bg-brand-100";
+                        ? "flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-brand-emerald text-white shadow-sm cursor-pointer"
+                        : "flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-brand-50 text-brand-800 hover:bg-brand-100 cursor-pointer";
                 }
                 if (badges[key]) {
                     badges[key].className = isSelected
@@ -886,7 +865,7 @@
                         onerror="onAudioError('${uid}')"></audio>
 
                     <div class="flex items-center gap-3">
-                        <button id="btn-${uid}" onclick="toggleAudioPlay('${uid}')"
+                        <button type="button" id="btn-${uid}" onclick="toggleAudioPlay('${uid}')"
                             class="w-10 h-10 rounded-full ${btnBgClass} text-white flex items-center justify-center shrink-0 shadow transition-colors"
                             aria-label="Play or pause ${labelText}">
                             <i id="icon-${uid}" class="fa-solid fa-play ml-0.5 text-sm"></i>
@@ -914,12 +893,12 @@
             if (voiceBadge) voiceBadge.innerText = validItems.length;
 
             if (validItems.length === 0) {
-                container.innerHTML = '';
-                emptyState.classList.remove('hidden');
+                if (container) container.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
                 return;
             }
 
-            emptyState.classList.add('hidden');
+            if (emptyState) emptyState.classList.add('hidden');
 
             container.innerHTML = validItems.map((item, index) => {
                 const customerStreamUrl = buildDriveStreamUrl(item.driveUrl);
@@ -1085,12 +1064,12 @@
             if (videoBadge) videoBadge.innerText = validItems.length;
 
             if (validItems.length === 0) {
-                container.innerHTML = '';
-                emptyState.classList.remove('hidden');
+                if (container) container.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
                 return;
             }
 
-            emptyState.classList.add('hidden');
+            if (emptyState) emptyState.classList.add('hidden');
 
             container.innerHTML = validItems.map((item) => {
                 const resolved = resolveVideoPlayer(item.videoUrl);
