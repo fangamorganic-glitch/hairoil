@@ -614,6 +614,7 @@
         const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbzmsiyp0jcFAPakhDeFuILBypF92Jl_YvMBQqefeAyK5fJKAUWmrAivC9cIAhZac4mdZg/exec";
         const CART_STORAGE_KEY = 'fangam_organic_unified_cart_final';
         const WHATSAPP_NUMBER = '923000634445';
+        const SHARE_BASE_PATH = '/share';
 
         const TAB_VISIBILITY_CONFIG = {
             oils:       true,
@@ -861,11 +862,8 @@
         }
 
         function getProductShareUrl(productId) {
-            const product = allProducts.find(p => p.id === productId);
-            const url = new URL(window.location.href);
-            url.searchParams.set('product', productId);
-            url.hash = product ? product.category : currentTab;
-            return url.toString();
+            const base = SHARE_BASE_PATH.replace(/\/+$/, '');
+            return `${window.location.origin}${base}/${encodeURIComponent(productId)}.html`;
         }
 
         async function copyTextToClipboard(text) {
@@ -891,32 +889,8 @@
             if (!product) return;
 
             const shareUrl = getProductShareUrl(product.id);
-            const shareText = `*${product.name}*\nPrice: PKR ${product.price.toLocaleString()}\n${product.desc}\n\nDirect Link: ${shareUrl}`;
+            const shareText = `*${product.name}*\nPrice: PKR ${product.price.toLocaleString()}\n${product.desc}\n\n${shareUrl}`;
 
-            // 1. Try Web Share API with image file (best for mobile WhatsApp / Status)
-            if (navigator.share && product.image && !product.image.startsWith('data:image/svg+xml')) {
-                try {
-                    const response = await fetch(product.image, { mode: 'cors' });
-                    if (response.ok) {
-                        const blob = await response.blob();
-                        const ext = (blob.type && blob.type.includes('png')) ? 'png' : 'jpg';
-                        const file = new File([blob], `${product.id}.${ext}`, { type: blob.type || 'image/jpeg' });
-                        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                            await navigator.share({
-                                title: `${product.name} — Fangam Organic`,
-                                text: shareText,
-                                files: [file]
-                            });
-                            showShareToast('Shared with image & direct link!');
-                            return;
-                        }
-                    }
-                } catch (_) {
-                    // Fallback to text + URL share below
-                }
-            }
-
-            // 2. Try Web Share API with text & URL
             if (navigator.share) {
                 try {
                     await navigator.share({
@@ -924,16 +898,15 @@
                         text: shareText,
                         url: shareUrl
                     });
-                    showShareToast('Shared product link!');
+                    showShareToast('Banner link shared!');
                     return;
                 } catch (err) {
                     if (err && err.name === 'AbortError') return;
                 }
             }
 
-            // 3. Desktop / fallback: copy link + open WhatsApp share
-            await copyTextToClipboard(shareText);
-            showShareToast('Link & details copied! Opening WhatsApp...');
+            await copyTextToClipboard(shareUrl);
+            showShareToast('Banner link copied! Opening WhatsApp...');
             window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
         }
 
