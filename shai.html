@@ -1026,40 +1026,36 @@
             if (!product) return;
 
             const shareUrl = getProductShareUrl(product.id);
-            const shareText = `*${product.name}*\nPrice: PKR ${product.price.toLocaleString()}\n${product.desc}\n\nDirect Link: ${shareUrl}`;
 
             if (navigator.share) {
                 try {
                     const cardFile = await buildWhatsAppStatusCardFile(product);
                     if (navigator.canShare && navigator.canShare({ files: [cardFile] })) {
                         await navigator.share({
-                            title: `${product.name} — Fangam Organic`,
-                            text: shareText,
+                            text: shareUrl,
                             files: [cardFile]
                         });
-                        showShareToast('Shared with organic status background & link!');
+                        showShareToast('Shared with status card & link!');
                         return;
                     }
                 } catch (_) {
-                    // Fallback to link/text share if CORS or browser blocks file share
+                    // Fallback to link-only share if CORS or browser blocks file share
                 }
 
                 try {
                     await navigator.share({
-                        title: `${product.name} — Fangam Organic`,
-                        text: shareText,
                         url: shareUrl
                     });
-                    showShareToast('Shared product link!');
+                    showShareToast('Product link shared!');
                     return;
                 } catch (err) {
                     if (err && err.name === 'AbortError') return;
                 }
             }
 
-            await copyTextToClipboard(shareText);
-            showShareToast('Link & details copied! Opening WhatsApp...');
-            window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
+            await copyTextToClipboard(shareUrl);
+            showShareToast('Link copied! Opening WhatsApp...');
+            window.open(`https://wa.me/?text=${encodeURIComponent(shareUrl)}`, '_blank');
         }
 
         function generateOrderId() { return '#FO-' + Math.floor(1000 + Math.random() * 9000); }
@@ -1500,3 +1496,4 @@
     </script>
 </body>
 </html>
+```[cite: 1]
