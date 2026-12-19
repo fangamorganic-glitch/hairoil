@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Fangam Organic - Pure &amp; Natural Herbal Products</title>
+    <title>Fangam Organic - Pure & Natural Herbal Products</title>
     <meta name="description" content="Discover Fangam Organic herbal hair oils, shampoos and handmade soaps, crafted with botanical ingredients for natural hair and skin care.">
     <meta name="keywords" content="Fangam Organic, herbal hair oil, organic shampoo, handmade soap, neem soap, loofah soap, natural hair care Pakistan">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Fangam Organic">
-    <meta property="og:title" content="Fangam Organic | Pure &amp; Natural Herbal Hair &amp; Skin Care">
+    <meta property="og:title" content="Fangam Organic | Pure & Natural Herbal Hair & Skin Care">
     <meta property="og:description" content="100% pure herbal hair oils, sulfate-free shampoos, and handmade organic soaps crafted with natural botanicals. Tap to explore!">
     <meta property="og:url" content="https://fangamorganic.com/">
     <meta property="og:image" content="https://lh3.googleusercontent.com/d/1jOjuL7H3si4KkmlYKUJGf6ynfvuy2bB3">
@@ -25,7 +25,7 @@
 
     <!-- Twitter Card Preview -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Fangam Organic | Pure &amp; Natural Herbal Hair &amp; Skin Care">
+    <meta name="twitter:title" content="Fangam Organic | Pure & Natural Herbal Hair & Skin Care">
     <meta name="twitter:description" content="100% pure herbal hair oils, sulfate-free shampoos, and handmade organic soaps crafted with natural botanicals.">
     <meta name="twitter:image" content="https://lh3.googleusercontent.com/d/1jOjuL7H3si4KkmlYKUJGf6ynfvuy2bB3">
 
@@ -375,8 +375,9 @@
             .product-slide img { max-height: 300px; }
         }
 
-        /* Pure Oils: one consistent, responsive showcase frame for mixed image ratios */
-        .oil-slider-frame {
+        /* Pure Oils & Soaps: consistent, responsive showcase frame for mixed image ratios */
+        .oil-slider-frame,
+        .soap-slider-frame {
             height: clamp(330px, 34vw, 410px);
             min-height: 0;
             padding: 12px;
@@ -385,10 +386,12 @@
             border-radius: 14px;
             box-shadow: inset 0 0 0 1px rgba(255,255,255,0.85), 0 5px 18px rgba(35, 83, 43, 0.08);
         }
-        .oil-slider-frame .product-slide {
+        .oil-slider-frame .product-slide,
+        .soap-slider-frame .product-slide {
             padding: 14px;
         }
-        .oil-slider-frame .product-slide img {
+        .oil-slider-frame .product-slide img,
+        .soap-slider-frame .product-slide img {
             width: 100%;
             height: 100%;
             max-width: 100%;
@@ -405,14 +408,17 @@
             box-shadow: 0 3px 12px rgba(0,0,0,0.055);
         }
         @media (max-width: 900px) {
-            .oil-slider-frame {
+            .oil-slider-frame,
+            .soap-slider-frame {
                 height: clamp(290px, 82vw, 370px);
                 min-height: 0;
                 margin: 0;
                 padding: 10px;
             }
-            .oil-slider-frame .product-slide { padding: 10px; }
-            .oil-slider-frame .product-slide img { padding: 6px; }
+            .oil-slider-frame .product-slide,
+            .soap-slider-frame .product-slide { padding: 10px; }
+            .oil-slider-frame .product-slide img,
+            .soap-slider-frame .product-slide img { padding: 6px; }
         }
         .slide-caption {
             margin-top: 10px;
@@ -984,7 +990,6 @@
     </header>
 
     <!-- Hero Slider Section -->
-    <!-- Hero slider controls: per-browser preview/settings (see note in panel). -->
     <section class="hero-settings" aria-label="Hero slider settings">
         <button type="button" class="hero-settings-trigger" id="heroSettingsTrigger" aria-expanded="false" aria-controls="heroSettingsPanel">
             <i class="fa-solid fa-sliders"></i> Slider Settings / سلائیڈر سیٹنگز
@@ -996,7 +1001,7 @@
                 <label><input type="checkbox" data-hero-toggle="shampoos" checked> <span>Shampoos / شیمپو</span></label>
                 <label><input type="checkbox" data-hero-toggle="soaps" checked> <span>Organic Soaps / آرگینک صابن</span></label>
                 <label><input type="checkbox" data-hero-toggle="onDemand"> <span>On-Demand / حسبِ ضرورت</span></label>
-                <label><input type="checkbox" data-hero-toggle="ubtan"> <span>Ubtan &amp; Masks / اُبٹن اور ماسک</span></label>
+                <label><input type="checkbox" data-hero-toggle="ubtan"> <span>Ubtan & Masks / اُبٹن اور ماسک</span></label>
                 <label><input type="checkbox" data-hero-toggle="bundles"> <span>Bundle Offers / بنڈل آفرز</span></label>
             </div>
             <p class="hero-settings-note" dir="rtl">یہ سیٹنگ اسی براؤزر میں محفوظ ہوگی۔ تمام وزیٹرز کے لیے مستقل تبدیلی کے لیے کوڈ میں SITE_SETTINGS.heroSlides کی ڈیفالٹ ویلیوز تبدیل کرکے GitHub پر اپ ڈیٹ کریں۔</p>
@@ -1034,15 +1039,15 @@
         </div>
         <div class="hero-slide" data-hero-key="ubtan" data-bg-gradient="linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4))" data-bg-url="https://lh3.googleusercontent.com/d/140r3pkyeVpWTh0hv6C5PilKwEWGoVv_t">
             <div class="hero-content">
-                <h1>Organic Ubtan &amp; Masks</h1>
-                <p>Traditional herbal powders crafted for radiant skin glow &amp; smooth texture.</p>
+                <h1>Organic Ubtan & Masks</h1>
+                <p>Traditional herbal powders crafted for radiant skin glow & smooth texture.</p>
                 <a href="#on-demand" class="btn-shop">Discover Ubtan</a>
             </div>
         </div>
         <div class="hero-slide" data-hero-key="bundles" data-bg-gradient="linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5))" data-bg-url="https://lh3.googleusercontent.com/d/1k4ycMVahcgnjERrT6YgypMnKQD1socZO">
             <div class="hero-content">
                 <h1>Bundle Offers</h1>
-                <p>Special discounts on organic skincare &amp; herbal hair care bundles. Order now!</p>
+                <p>Special discounts on organic skincare & herbal hair care bundles. Order now!</p>
                 <a href="#combo-offers" class="btn-shop">View Offers</a>
             </div>
         </div>
@@ -1215,8 +1220,8 @@
                         <h4><i class="fa-solid fa-circle-check"></i> Key Benefits:</h4>
                         <ul>
                             <li>Stops hair fall within 4-5 uses</li>
-                            <li>Stimulates new hair growth &amp; root strengthening</li>
-                            <li>Eliminates dandruff &amp; scalp dryness</li>
+                            <li>Stimulates new hair growth & root strengthening</li>
+                            <li>Eliminates dandruff & scalp dryness</li>
                         </ul>
                     </div>
 
@@ -1339,7 +1344,7 @@
                 </div>
                 <div class="category-info-box">
                     <h3>Fangam Organic Herbal Shampoo</h3>
-                    <p>SLS &amp; Paraben free gentle natural shampoo designed to clean hair preserving natural moisture.</p>
+                    <p>SLS & Paraben free gentle natural shampoo designed to clean hair preserving natural moisture.</p>
 
                     <h4 style="font-size: 13px; color: var(--primary-green); margin-top: 10px;">Key Botanical Ingredients (Click to Zoom):</h4>
                     <button type="button" class="herb-toggle-btn" onclick="toggleHerbGrid(this, 'Click to View Herbs (11)', 'Hide Herbs')">
@@ -1396,7 +1401,7 @@
                         <h4><i class="fa-solid fa-circle-check"></i> Key Benefits:</h4>
                         <ul>
                             <li>Chemical-free scalp cleansing</li>
-                            <li>Protects natural hydration &amp; shine</li>
+                            <li>Protects natural hydration & shine</li>
                         </ul>
                     </div>
 
@@ -1468,31 +1473,61 @@
             </div>
         </section>
 
-        <!-- 3. PURE ORGANIC SOAPS SECTION -->
+        <!-- 3. PURE ORGANIC SOAPS SECTION (15 Soaps from soaps.html) -->
         <section id="pure-soaps" class="product-section-wrapper" data-section="pureSoaps">
             <h2 class="section-title"><i class="fa-solid fa-soap"></i> Pure Organic Soaps</h2>
             <div class="category-showcase-card">
-                <div class="product-slider-box auto-prod-slider" title="Tap or click to zoom">
+                <div class="product-slider-box auto-prod-slider soap-slider-frame" title="Tap or click to zoom">
                     <span class="zoom-hint-badge"><i class="fa-solid fa-magnifying-glass-plus"></i> Tap to Zoom</span>
-                    <div class="product-slide active" data-title="Whitening">
-                        <img src="https://lh3.googleusercontent.com/d/1Jdf9MdFDEmubx-Bg3-Kep_dgG2bJg_Ei" alt="Soap 3" loading="lazy" decoding="async">
+                    <div class="product-slide active" data-title="Whitening Soap (Solo Bar)">
+                        <img src="https://lh3.googleusercontent.com/d/1KmqEo7phFeOgSt32_adNsO2yzKOFsR90" alt="Whitening Soap (Solo Bar)" decoding="async">
+                    </div>
+                    <div class="product-slide" data-title="Honey Soap (Solo Bar)">
+                        <img data-src="https://lh3.googleusercontent.com/d/1ucLkCpQKlAyVMAYHIXkaDhf-vUkoHsjQ" alt="Honey Soap (Solo Bar)" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-slide" data-title="Neem Soap (Solo Bar)">
+                        <img data-src="https://lh3.googleusercontent.com/d/1faANznQpGmZCd63k6CTt3vjnayw2nlds" alt="Neem Soap (Solo Bar)" loading="lazy" decoding="async">
                     </div>
                     <div class="product-slide" data-title="Whitening Soap (Small)">
-                        <img data-src="https://lh3.googleusercontent.com/d/1y140y10PuEnQzSEaxaGPmYLqUCSJnC__" alt="Soap 4" loading="lazy" decoding="async">
+                        <img data-src="https://lh3.googleusercontent.com/d/1Ol8afDshWiyx8NPnHFsrXy1ktmqwMFCI" alt="Whitening Soap (Small)" loading="lazy" decoding="async">
                     </div>
-                    <div class="product-slide" data-title="Neem">
-                        <img data-src="https://lh3.googleusercontent.com/d/1j7inbVPTmy1O2x1n7BCXmj8pDqVvht-D" alt="Soap 5" loading="lazy" decoding="async">
+                    <div class="product-slide" data-title="Honey Soap (Small)">
+                        <img data-src="https://lh3.googleusercontent.com/d/1pjwQ1D0gka0VW-svdSRzZYKG28T0FaPF" alt="Honey Soap (Small)" loading="lazy" decoding="async">
                     </div>
                     <div class="product-slide" data-title="Neem Soap (Small)">
-                        <img data-src="https://lh3.googleusercontent.com/d/1g1lths4t5oA_SAObJ2dDleUkrlVR4RL5" alt="Soap 6" loading="lazy" decoding="async">
+                        <img data-src="https://lh3.googleusercontent.com/d/1Frimj5TgWaG8yIVLUHTwISHglQwwOpeI" alt="Neem Soap (Small)" loading="lazy" decoding="async">
                     </div>
-                    <div class="product-slide" data-title="Loofah Soap">
-                        <img data-src="https://lh3.googleusercontent.com/d/11l2lxpngQV6nvlLVlC7oSq8LO7RNwY4P" alt="Soap 7" loading="lazy" decoding="async">
+                    <div class="product-slide" data-title="Whitening Soap (Medium)">
+                        <img data-src="https://lh3.googleusercontent.com/d/175la94hKI2tYH8uv_WTzLCCPMI1YTYrv" alt="Whitening Soap (Medium)" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-slide" data-title="Honey Soap (Medium)">
+                        <img data-src="https://lh3.googleusercontent.com/d/18YBTCE64rY5JmIllpjr2d6oESkiSX4bw" alt="Honey Soap (Medium)" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-slide" data-title="Neem Soap (Medium)">
+                        <img data-src="https://lh3.googleusercontent.com/d/1yKUoByzcB_LxUDIA6bBBmeCvIPM5009A" alt="Neem Soap (Medium)" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-slide" data-title="Whitening Soap (Large)">
+                        <img data-src="https://lh3.googleusercontent.com/d/1HWAXWYDdJKbH60324e--3lt-dWz8gM5o" alt="Whitening Soap (Large)" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-slide" data-title="Honey Soap (Large)">
+                        <img data-src="https://lh3.googleusercontent.com/d/1TH2Ds-BWRBQauOYMykuhaRnoJzx44YE5" alt="Honey Soap (Large)" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-slide" data-title="Neem Soap (Large)">
+                        <img data-src="https://lh3.googleusercontent.com/d/1S1bKLJDPcsnmzO0MrKTyiTGHmBpBegcT" alt="Neem Soap (Large)" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-slide" data-title="Natural Loofah Soap (Whitening)">
+                        <img data-src="https://lh3.googleusercontent.com/d/187vxrQrzycfDqqNewKyx40Q4soE-vv6-" alt="Natural Loofah Soap (Whitening)" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-slide" data-title="Natural Loofah Soap (Honey)">
+                        <img data-src="https://lh3.googleusercontent.com/d/18br8cytPDpfqm0QXg90lCQjrUukZ8Y3v" alt="Natural Loofah Soap (Honey)" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-slide" data-title="Natural Loofah Soap (Neem)">
+                        <img data-src="https://lh3.googleusercontent.com/d/1-Pl6Hs4ZNxS0IC6BYiQ2Uh6oAHEIVgit" alt="Natural Loofah Soap (Neem)" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="category-info-box">
                     <h3>Fangam Artisanal Handmade Soaps</h3>
-                    <p>Handcrafted organic soaps including Neem, Charcoal, Sandal, and Ubtan variants for glowing skin.</p>
+                    <p>Handcrafted organic soaps including Whitening, Honey, Neem, and Natural Loofah variants across Solo Bar, Small, Medium, and Large sizes for glowing skin.</p>
 
                     <h4 style="font-size: 13px; color: var(--primary-green); margin-top: 10px;">Key Soap Powders (Click to Zoom):</h4>
                     <button type="button" class="herb-toggle-btn" onclick="toggleHerbGrid(this, 'Click to View Powders (8)', 'Hide Powders')">
@@ -1536,7 +1571,7 @@
                     <div class="info-sub-box">
                         <h4><i class="fa-solid fa-circle-check"></i> Key Benefits:</h4>
                         <ul>
-                            <li>Deep skin detox &amp; acne defense</li>
+                            <li>Deep skin detox & acne defense</li>
                             <li>Gentle exfoliation and tan removal</li>
                         </ul>
                     </div>
@@ -1600,7 +1635,7 @@
 
         <!-- 4. SPECIAL OFFERS & BUNDLES SECTION -->
         <section id="combo-offers" class="product-section-wrapper" data-section="comboOffers">
-            <h2 class="section-title"><i class="fa-solid fa-box-archive"></i> Special Offers &amp; Bundles</h2>
+            <h2 class="section-title"><i class="fa-solid fa-box-archive"></i> Special Offers & Bundles</h2>
             <div class="category-showcase-card">
                 <div class="product-slider-box auto-prod-slider" title="Tap or click to zoom">
                     <span class="zoom-hint-badge"><i class="fa-solid fa-magnifying-glass-plus"></i> Tap to Zoom</span>
@@ -1654,7 +1689,7 @@
                     <div class="info-sub-box">
                         <h4><i class="fa-solid fa-circle-check"></i> Why Choose This Bundle?</h4>
                         <ul>
-                            <li>Complete 360-degree skin &amp; hair routine</li>
+                            <li>Complete 360-degree skin & hair routine</li>
                             <li>Maximum savings compared to single items</li>
                         </ul>
                     </div>
@@ -1671,7 +1706,7 @@
 
         <!-- 5. ON-DEMAND CUSTOM SOLUTIONS SECTION -->
         <section id="on-demand" class="product-section-wrapper" data-section="onDemand">
-            <h2 class="section-title"><i class="fa-solid fa-hand-holding-heart"></i> On-Demand Custom Solutions (Beauty &amp; Seasonal Items)</h2>
+            <h2 class="section-title"><i class="fa-solid fa-hand-holding-heart"></i> On-Demand Custom Solutions (Beauty & Seasonal Items)</h2>
             <div class="category-showcase-card">
                 <div class="product-slider-box auto-prod-slider" title="Tap or click to zoom">
                     <span class="zoom-hint-badge"><i class="fa-solid fa-magnifying-glass-plus"></i> Tap to Zoom</span>
@@ -1680,7 +1715,7 @@
                     </div>
                 </div>
                 <div class="category-info-box">
-                    <h3>Customized Herbal Powders, Ubtan &amp; Masks</h3>
+                    <h3>Customized Herbal Powders, Ubtan & Masks</h3>
                     <p>Freshly blended custom organic powders, facial Ubtan, and Hair Masks crafted for your specific needs.</p>
 
                     <h4 style="font-size: 13px; color: var(--primary-green); margin-top: 10px;">Custom Powders (Click to Zoom):</h4>
@@ -1838,7 +1873,7 @@
     <!-- Zoomable Slide Lightbox Modal (Zoom In / Zoom Out / Reset / Prev / Next) -->
     <div class="modal-overlay" id="slideZoomModal" onclick="closeSlideZoomModal()">
         <div class="modal-content zoom-modal-box" onclick="event.stopPropagation()">
-            <span class="modal-close" onclick="closeSlideZoomModal()">&times;</span>
+            <span class="modal-close" onclick="closeSlideZoomModal()">×</span>
             <h4 id="zoomSlideTitle" style="color: var(--primary-green); font-size: 15px; padding-right: 28px;">Slide Preview</h4>
             <div class="zoom-stage" id="zoomStage">
                 <img id="zoomTargetImg" src="" alt="Zoomed Slide" onclick="toggleQuickZoom()">
@@ -1857,7 +1892,7 @@
     <!-- Modals -->
     <div class="modal-overlay" id="socialModal">
         <div class="modal-content">
-            <span class="modal-close" onclick="closeSocialModal()">&times;</span>
+            <span class="modal-close" onclick="closeSocialModal()">×</span>
             <h3 style="color: var(--primary-green); margin-bottom: 10px;">Live Customer Social Feedback</h3>
             <img id="modalImg" src="https://lh3.googleusercontent.com/d/1QK_5DV8XYf3TrT0rPH0O-NuGR7RKlha3" alt="Feedback" loading="lazy" decoding="async">
             <div style="margin-top: 15px;">
@@ -1869,7 +1904,7 @@
 
     <div class="modal-overlay" id="herbModal" onclick="closeHerbPopup()">
         <div class="modal-content" onclick="event.stopPropagation()">
-            <span class="modal-close" onclick="closeHerbPopup()">&times;</span>
+            <span class="modal-close" onclick="closeHerbPopup()">×</span>
             <h4 id="herbTitle" style="color: var(--primary-green); margin-bottom: 10px; font-size: 15px;">Botanical Herb</h4>
             <img id="herbModalImg" src="" alt="Herb View" loading="lazy" decoding="async">
         </div>
@@ -1878,7 +1913,7 @@
     <!-- Review Popup Modal -->
     <div class="modal-overlay" id="reviewModal" onclick="closeReviewPopup()">
         <div class="modal-content" onclick="event.stopPropagation()">
-            <span class="modal-close" onclick="closeReviewPopup()">&times;</span>
+            <span class="modal-close" onclick="closeReviewPopup()">×</span>
             <div id="reviewModalBody" style="text-align: center; padding-top: 10px;"></div>
         </div>
     </div>
@@ -1886,7 +1921,7 @@
     <!-- Order Tracking Modal (Clean Courier Logos Grid) -->
     <div class="modal-overlay" id="trackingModal" onclick="closeTrackingModal()">
         <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 440px;">
-            <span class="modal-close" onclick="closeTrackingModal()">&times;</span>
+            <span class="modal-close" onclick="closeTrackingModal()">×</span>
             <h3 style="color: var(--primary-green); margin-bottom: 6px; font-size: 19px; display: flex; align-items: center; justify-content: center; gap: 8px;">
                 <i class="fa-solid fa-truck-fast"></i> Track Your Order
             </h3>
@@ -1913,8 +1948,8 @@
                 </a>
 
                 <a href="https://www.mulphilog.com/tracking/" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 10px; border: 1.5px solid #e0e0e0; border-radius: 10px; text-decoration: none; background: #fff; transition: 0.2s;" onmouseover="this.style.borderColor='#ef6c00'; this.style.background='#fff8f0';" onmouseout="this.style.borderColor='#e0e0e0'; this.style.background='#fff';">
-                    <div style="background: #ef6c00; color: #fff; font-weight: 800; font-size: 16px; padding: 4px 14px; border-radius: 6px; margin-bottom: 6px;">M&amp;P</div>
-                    <span style="font-size: 11.5px; font-weight: 600; color: #333;">M&amp;P Express</span>
+                    <div style="background: #ef6c00; color: #fff; font-weight: 800; font-size: 16px; padding: 4px 14px; border-radius: 6px; margin-bottom: 6px;">M&P</div>
+                    <span style="font-size: 11.5px; font-weight: 600; color: #333;">M&P Express</span>
                 </a>
 
                 <a href="https://trax.pk/tracking/" target="_blank" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 10px; border: 1.5px solid #e0e0e0; border-radius: 10px; text-decoration: none; background: #fff; transition: 0.2s;" onmouseover="this.style.borderColor='#0288d1'; this.style.background='#f0f9ff';" onmouseout="this.style.borderColor='#e0e0e0'; this.style.background='#fff';">
@@ -1959,7 +1994,7 @@
                 <h3>Customer Support</h3>
                 <ul>
                     <li><a href="https://fangamorganic.com/faq">FAQs</a></li>
-                    <li><a href="https://fangamorganic.com/terms-conditions">Terms &amp; Conditions</a></li>
+                    <li><a href="https://fangamorganic.com/terms-conditions">Terms & Conditions</a></li>
                     <li><a href="https://fangamorganic.com/shipping-policy">Shipping Policy</a></li>
                     <li><a href="https://fangamorganic.com/privacy-policy">Privacy Policy</a></li>
                     <li><a href="https://fangamorganic.com/contact-us">Contact Us</a></li>
@@ -1972,7 +2007,7 @@
                 <p><i class="fa-solid fa-phone"></i> +92 300 0634445</p>
             </div>
         </div>
-        <div class="footer-bottom"><p>&copy; 2026 Fangam Organic. All Rights Reserved.</p></div>
+        <div class="footer-bottom"><p>© 2026 Fangam Organic. All Rights Reserved.</p></div>
     </footer>
 
     <!-- CENTRAL CONTROL PANEL & JAVASCRIPT LOGIC -->
