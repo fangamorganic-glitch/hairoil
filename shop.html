@@ -57,6 +57,12 @@
 </head>
 <body class="text-gray-800 antialiased pb-24">
 
+    <!-- Share Toast Notification -->
+    <div id="share-toast" class="fixed top-20 right-4 z-[60] hidden bg-brand-dark text-brand-accent border border-brand-accent/50 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2">
+        <i class="fas fa-check-circle"></i>
+        <span id="share-toast-text">Product link copied!</span>
+    </div>
+
     <!-- Header / Navbar -->
     <header class="bg-brand-dark text-white shadow-lg sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -115,8 +121,8 @@
                         <span>Made-to-Order Fresh Herbal Soaps</span>
                     </div>
                     <p class="text-xs text-gray-700 leading-relaxed">
-                        <strong>Solo Bar / Small / Medium Soaps:</strong> Min. <strong class="text-brand-dark">5 pcs</strong> (mix freely) &nbsp;|&nbsp;
-                        <strong>Large / Loofah Soaps:</strong> Min. <strong class="text-brand-dark">3 pcs</strong> (mix freely) &nbsp;|&nbsp;
+                        <strong>Solo Bar / Small / Medium Soaps:</strong> Min. <strong class="text-brand-dark">5 pcs</strong> (mix freely)  | 
+                        <strong>Large / Loofah Soaps:</strong> Min. <strong class="text-brand-dark">3 pcs</strong> (mix freely)  | 
                         <strong>Mixed Sizes:</strong> Reach <strong class="text-brand-dark">PKR 1,500</strong> total to unlock.
                     </p>
                     <p class="text-[11px] text-amber-900 font-medium">
@@ -148,7 +154,7 @@
                         <span>Freshly Prepared Upon Order — No Minimum Quantity!</span>
                     </div>
                     <p class="text-xs text-gray-700 leading-relaxed">
-                        Ubtan Powder, Hair Mask &amp; Winter Moisturizer are freshly crafted on demand.
+                        Ubtan Powder, Hair Mask & Winter Moisturizer are freshly crafted on demand.
                         <strong class="text-emerald-800">Order even 1 piece</strong> — freshly prepared in 2–4 working days (+3–7 days for out-of-city delivery).
                     </p>
                 </div>
@@ -168,7 +174,7 @@
                             <i class="fas fa-wand-magic-sparkles"></i> Build Your Own Bundle • Flat 5% OFF
                         </span>
                         <h4 class="text-xl sm:text-2xl font-bold">Create Your Custom 3-Category Care Combo</h4>
-                        <p class="text-xs text-gray-200 mt-1">Select multiple <strong class="text-brand-accent">Hair Oils + Shampoos + Organic Soaps</strong> — price &amp; 5% discount calculate automatically!</p>
+                        <p class="text-xs text-gray-200 mt-1">Select multiple <strong class="text-brand-accent">Hair Oils + Shampoos + Organic Soaps</strong> — price & 5% discount calculate automatically!</p>
                     </div>
                     <div class="bg-white/10 border border-brand-accent/40 rounded-2xl px-4 py-3 text-center flex-shrink-0">
                         <div class="text-[10px] uppercase tracking-wider text-brand-accent font-bold">Bundle Discount</div>
@@ -297,9 +303,9 @@
                 <div class="w-full h-56 rounded-xl overflow-hidden bg-gray-50 border border-gray-200 flex items-center justify-center p-3">
                     <img id="modal-img" src="" alt="Product Image" class="max-h-full max-w-full object-contain">
                 </div>
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                     <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-brand-dark">Product Name</h3>
-                    <span id="modal-price" class="text-lg sm:text-xl font-bold text-brand-primary">PKR 0</span>
+                    <span id="modal-price" class="text-lg sm:text-xl font-bold text-brand-primary whitespace-nowrap">PKR 0</span>
                 </div>
                 <div id="modal-moq-note" class="hidden bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold px-3 py-2 rounded-xl"></div>
                 <div class="bg-emerald-50/40 p-4 rounded-xl border border-emerald-100">
@@ -340,6 +346,10 @@
                 </div>
                 <button id="modal-add-btn" class="flex-1 bg-brand-primary hover:bg-brand-dark text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition shadow-md flex items-center justify-center gap-2">
                     <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+                <button type="button" id="modal-share-btn" onclick="shareCurrentProduct()" title="Share Product & Direct Link" class="bg-brand-accent hover:bg-amber-400 text-brand-dark px-3.5 py-2.5 rounded-xl font-bold text-sm transition shadow-md flex items-center justify-center gap-1.5 flex-shrink-0">
+                    <i class="fas fa-share-nodes"></i>
+                    <span class="hidden sm:inline">Share</span>
                 </button>
             </div>
         </div>
@@ -628,216 +638,21 @@
         };
 
         const SOAPS_MASTER_CONFIG = [
-            {
-                id: 'soap-solo-whitening',
-                name: 'Whitening Soap (Solo Bar)',
-                price: 200,
-                sizeType: 'small',
-                sizeLabel: 'Solo Bar',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 5',
-                image: 'https://lh3.googleusercontent.com/d/1KmqEo7phFeOgSt32_adNsO2yzKOFsR90',
-                videoEmbed: '',
-                desc: 'Pure blend botanical whitening soap (Solo Bar). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.',
-                desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (سولو بار)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔'
-            },
-            {
-                id: 'soap-solo-honey',
-                name: 'Honey Soap (Solo Bar)',
-                price: 200,
-                sizeType: 'small',
-                sizeLabel: 'Solo Bar',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 5',
-                image: 'https://lh3.googleusercontent.com/d/1ucLkCpQKlAyVMAYHIXkaDhf-vUkoHsjQ',
-                videoEmbed: '',
-                desc: 'Natural moisturizing honey soap (Solo Bar). Deeply hydrates and softens skin for a smooth natural glow.',
-                desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (سولو بار)۔ جلد کو نرم، ملائم اور تروتازہ بناتا ہے۔'
-            },
-            {
-                id: 'soap-solo-neem',
-                name: 'Neem Soap (Solo Bar)',
-                price: 200,
-                sizeType: 'small',
-                sizeLabel: 'Solo Bar',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 5',
-                image: 'https://lh3.googleusercontent.com/d/1faANznQpGmZCd63k6CTt3vjnayw2nlds',
-                videoEmbed: '',
-                desc: 'Anti-bacterial organic neem soap (Solo Bar). Highly effective against acne, pimples, and skin itchiness.',
-                desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (سولو بار)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔'
-            },
-            {
-                id: 'soap-sm-whitening',
-                name: 'Whitening Soap (Small)',
-                price: 300,
-                sizeType: 'small',
-                sizeLabel: 'Small',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 5',
-                image: 'https://lh3.googleusercontent.com/d/1Ol8afDshWiyx8NPnHFsrXy1ktmqwMFCI',
-                videoEmbed: '',
-                desc: 'Pure blend botanical whitening soap (Small size). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.',
-                desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (چھوٹا سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔'
-            },
-            {
-                id: 'soap-sm-honey',
-                name: 'Honey Soap (Small)',
-                price: 300,
-                sizeType: 'small',
-                sizeLabel: 'Small',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 5',
-                image: 'https://lh3.googleusercontent.com/d/1pjwQ1D0gka0VW-svdSRzZYKG28T0FaPF',
-                videoEmbed: '',
-                desc: 'Natural moisturizing honey soap (Small size). Deeply hydrates and softens skin naturally.',
-                desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (چھوٹا سائز)۔ جلد کو نرم اور ملائم بناتا ہے۔'
-            },
-            {
-                id: 'soap-sm-neem',
-                name: 'Neem Soap (Small)',
-                price: 300,
-                sizeType: 'small',
-                sizeLabel: 'Small',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 5',
-                image: 'https://lh3.googleusercontent.com/d/1Frimj5TgWaG8yIVLUHTwISHglQwwOpeI',
-                videoEmbed: '',
-                desc: 'Anti-bacterial organic neem soap (Small size). Highly effective against acne, pimples, and skin itchiness.',
-                desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (چھوٹا سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔'
-            },
-            {
-                id: 'soap-md-whitening',
-                name: 'Whitening Soap (Medium)',
-                price: 400,
-                sizeType: 'small',
-                sizeLabel: 'Medium',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 5',
-                image: 'https://lh3.googleusercontent.com/d/175la94hKI2tYH8uv_WTzLCCPMI1YTYrv',
-                videoEmbed: '',
-                desc: 'Pure blend botanical whitening soap (Medium size). Brightens skin tone and reduces dark spots.',
-                desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (میڈیم سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔'
-            },
-            {
-                id: 'soap-md-honey',
-                name: 'Honey Soap (Medium)',
-                price: 400,
-                sizeType: 'small',
-                sizeLabel: 'Medium',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 5',
-                image: 'https://lh3.googleusercontent.com/d/18YBTCE64rY5JmIllpjr2d6oESkiSX4bw',
-                videoEmbed: '',
-                desc: 'Natural moisturizing honey soap (Medium size). Deeply hydrates and softens skin naturally.',
-                desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (میڈیم سائز)۔ جلد کو نرم اور ملائم بناتا ہے۔'
-            },
-            {
-                id: 'soap-md-neem',
-                name: 'Neem Soap (Medium)',
-                price: 400,
-                sizeType: 'small',
-                sizeLabel: 'Medium',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 5',
-                image: 'https://lh3.googleusercontent.com/d/1yKUoByzcB_LxUDIA6bBBmeCvIPM5009A',
-                videoEmbed: '',
-                desc: 'Anti-bacterial organic neem soap (Medium size). Highly effective against acne, pimples, and skin itchiness.',
-                desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (میڈیم سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔'
-            },
-            {
-                id: 'soap-lg-whitening',
-                name: 'Whitening Soap (Large)',
-                price: 500,
-                sizeType: 'large',
-                sizeLabel: 'Large',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 3',
-                image: 'https://lh3.googleusercontent.com/d/1HWAXWYDdJKbH60324e--3lt-dWz8gM5o',
-                videoEmbed: '',
-                desc: 'Pure blend botanical whitening soap (Large size). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.',
-                desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (بڑا سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔'
-            },
-            {
-                id: 'soap-lg-honey',
-                name: 'Honey Soap (Large)',
-                price: 500,
-                sizeType: 'large',
-                sizeLabel: 'Large',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 3',
-                image: 'https://lh3.googleusercontent.com/d/1TH2Ds-BWRBQauOYMykuhaRnoJzx44YE5',
-                videoEmbed: '',
-                desc: 'Natural moisturizing honey soap (Large size). Deeply hydrates and softens skin naturally.',
-                desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (بڑا سائز)۔ جلد کو نرم اور ملائم بناتا ہے۔'
-            },
-            {
-                id: 'soap-lg-neem',
-                name: 'Neem Soap (Large)',
-                price: 500,
-                sizeType: 'large',
-                sizeLabel: 'Large',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 3',
-                image: 'https://lh3.googleusercontent.com/d/1S1bKLJDPcsnmzO0MrKTyiTGHmBpBegcT',
-                videoEmbed: '',
-                desc: 'Anti-bacterial organic neem soap (Large size). Highly effective against acne, pimples, and skin itchiness.',
-                desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (بڑا سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔'
-            },
-            {
-                id: 'soap-loofah-whitening',
-                name: 'Natural Loofah Soap (Whitening)',
-                price: 550,
-                sizeType: 'large',
-                sizeLabel: 'Loofah',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 3',
-                image: 'https://lh3.googleusercontent.com/d/187vxrQrzycfDqqNewKyx40Q4soE-vv6-',
-                videoEmbed: '',
-                desc: 'Exfoliating square soap embedded with natural loofah fiber (Whitening variant). Gently removes dead skin cells.',
-                desc_ur: 'قدرتی لوفہ فائبر پر مشتمل چکور صابن (وائٹننگ)۔ مردہ جلد کے خلیوں کو آہستہ سے صاف کرتا ہے۔'
-            },
-            {
-                id: 'soap-loofah-honey',
-                name: 'Natural Loofah Soap (Honey)',
-                price: 550,
-                sizeType: 'large',
-                sizeLabel: 'Loofah',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 3',
-                image: 'https://lh3.googleusercontent.com/d/18br8cytPDpfqm0QXg90lCQjrUukZ8Y3v',
-                videoEmbed: '',
-                desc: 'Exfoliating square soap embedded with natural loofah fiber (Honey variant). Gently removes dead skin cells and moisturizes.',
-                desc_ur: 'قدرتی لوفہ فائبر پر مشتمل چکور صابن (ہنی)۔ جلد کو نرم اور تروتازہ رکھتا ہے۔'
-            },
-            {
-                id: 'soap-loofah-neem',
-                name: 'Natural Loofah Soap (Neem)',
-                price: 550,
-                sizeType: 'large',
-                sizeLabel: 'Loofah',
-                visible: true,
-                status: 'in-stock',
-                badge: 'FRESH BATCH 3–4D • MIN 3',
-                image: 'https://lh3.googleusercontent.com/d/1-Pl6Hs4ZNxS0IC6BYiQ2Uh6oAHEIVgit',
-                videoEmbed: '',
-                desc: 'Exfoliating square soap embedded with natural loofah fiber (Neem variant). Gently cleanses and purifies skin.',
-                desc_ur: 'قدرتی لوفہ فائبر پر مشتمل چکور صابن (نیم)۔ جلد کی گہرائی سے صفائی کرتا ہے۔'
-            }
+            { id: 'soap-solo-whitening', name: 'Whitening Soap (Solo Bar)', price: 200, sizeType: 'small', sizeLabel: 'Solo Bar', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 5', image: 'https://lh3.googleusercontent.com/d/1KmqEo7phFeOgSt32_adNsO2yzKOFsR90', videoEmbed: '', desc: 'Pure blend botanical whitening soap (Solo Bar). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.', desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (سولو بار)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔' },
+            { id: 'soap-solo-honey', name: 'Honey Soap (Solo Bar)', price: 200, sizeType: 'small', sizeLabel: 'Solo Bar', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 5', image: 'https://lh3.googleusercontent.com/d/1ucLkCpQKlAyVMAYHIXkaDhf-vUkoHsjQ', videoEmbed: '', desc: 'Natural moisturizing honey soap (Solo Bar). Deeply hydrates and softens skin for a smooth natural glow.', desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (سولو بار)۔ جلد کو نرم، ملائم اور تروتازہ بناتا ہے۔' },
+            { id: 'soap-solo-neem', name: 'Neem Soap (Solo Bar)', price: 200, sizeType: 'small', sizeLabel: 'Solo Bar', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 5', image: 'https://lh3.googleusercontent.com/d/1faANznQpGmZCd63k6CTt3vjnayw2nlds', videoEmbed: '', desc: 'Anti-bacterial organic neem soap (Solo Bar). Highly effective against acne, pimples, and skin itchiness.', desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (سولو بار)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔' },
+            { id: 'soap-sm-whitening', name: 'Whitening Soap (Small)', price: 300, sizeType: 'small', sizeLabel: 'Small', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 5', image: 'https://lh3.googleusercontent.com/d/1Ol8afDshWiyx8NPnHFsrXy1ktmqwMFCI', videoEmbed: '', desc: 'Pure blend botanical whitening soap (Small size). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.', desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (چھوٹا سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔' },
+            { id: 'soap-sm-honey', name: 'Honey Soap (Small)', price: 300, sizeType: 'small', sizeLabel: 'Small', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 5', image: 'https://lh3.googleusercontent.com/d/1pjwQ1D0gka0VW-svdSRzZYKG28T0FaPF', videoEmbed: '', desc: 'Natural moisturizing honey soap (Small size). Deeply hydrates and softens skin naturally.', desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (چھوٹا سائز)۔ جلد کو نرم اور ملائم بناتا ہے۔' },
+            { id: 'soap-sm-neem', name: 'Neem Soap (Small)', price: 300, sizeType: 'small', sizeLabel: 'Small', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 5', image: 'https://lh3.googleusercontent.com/d/1Frimj5TgWaG8yIVLUHTwISHglQwwOpeI', videoEmbed: '', desc: 'Anti-bacterial organic neem soap (Small size). Highly effective against acne, pimples, and skin itchiness.', desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (چھوٹا سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔' },
+            { id: 'soap-md-whitening', name: 'Whitening Soap (Medium)', price: 400, sizeType: 'small', sizeLabel: 'Medium', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 5', image: 'https://lh3.googleusercontent.com/d/175la94hKI2tYH8uv_WTzLCCPMI1YTYrv', videoEmbed: '', desc: 'Pure blend botanical whitening soap (Medium size). Brightens skin tone and reduces dark spots.', desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (میڈیم سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔' },
+            { id: 'soap-md-honey', name: 'Honey Soap (Medium)', price: 400, sizeType: 'small', sizeLabel: 'Medium', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 5', image: 'https://lh3.googleusercontent.com/d/18YBTCE64rY5JmIllpjr2d6oESkiSX4bw', videoEmbed: '', desc: 'Natural moisturizing honey soap (Medium size). Deeply hydrates and softens skin naturally.', desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (میڈیم سائز)۔ جلد کو نرم اور ملائم بناتا ہے۔' },
+            { id: 'soap-md-neem', name: 'Neem Soap (Medium)', price: 400, sizeType: 'small', sizeLabel: 'Medium', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 5', image: 'https://lh3.googleusercontent.com/d/1yKUoByzcB_LxUDIA6bBBmeCvIPM5009A', videoEmbed: '', desc: 'Anti-bacterial organic neem soap (Medium size). Highly effective against acne, pimples, and skin itchiness.', desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (میڈیم سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔' },
+            { id: 'soap-lg-whitening', name: 'Whitening Soap (Large)', price: 500, sizeType: 'large', sizeLabel: 'Large', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 3', image: 'https://lh3.googleusercontent.com/d/1HWAXWYDdJKbH60324e--3lt-dWz8gM5o', videoEmbed: '', desc: 'Pure blend botanical whitening soap (Large size). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.', desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (بڑا سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔' },
+            { id: 'soap-lg-honey', name: 'Honey Soap (Large)', price: 500, sizeType: 'large', sizeLabel: 'Large', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 3', image: 'https://lh3.googleusercontent.com/d/1TH2Ds-BWRBQauOYMykuhaRnoJzx44YE5', videoEmbed: '', desc: 'Natural moisturizing honey soap (Large size). Deeply hydrates and softens skin naturally.', desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (بڑا سائز)۔ جلد کو نرم اور ملائم بناتا ہے۔' },
+            { id: 'soap-lg-neem', name: 'Neem Soap (Large)', price: 500, sizeType: 'large', sizeLabel: 'Large', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 3', image: 'https://lh3.googleusercontent.com/d/1S1bKLJDPcsnmzO0MrKTyiTGHmBpBegcT', videoEmbed: '', desc: 'Anti-bacterial organic neem soap (Large size). Highly effective against acne, pimples, and skin itchiness.', desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (بڑا سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔' },
+            { id: 'soap-loofah-whitening', name: 'Natural Loofah Soap (Whitening)', price: 550, sizeType: 'large', sizeLabel: 'Loofah', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 3', image: 'https://lh3.googleusercontent.com/d/187vxrQrzycfDqqNewKyx40Q4soE-vv6-', videoEmbed: '', desc: 'Exfoliating square soap embedded with natural loofah fiber (Whitening variant). Gently removes dead skin cells.', desc_ur: 'قدرتی لوفہ فائبر پر مشتمل چکور صابن (وائٹننگ)۔ مردہ جلد کے خلیوں کو آہستہ سے صاف کرتا ہے۔' },
+            { id: 'soap-loofah-honey', name: 'Natural Loofah Soap (Honey)', price: 550, sizeType: 'large', sizeLabel: 'Loofah', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 3', image: 'https://lh3.googleusercontent.com/d/18br8cytPDpfqm0QXg90lCQjrUukZ8Y3v', videoEmbed: '', desc: 'Exfoliating square soap embedded with natural loofah fiber (Honey variant). Gently removes dead skin cells and moisturizes.', desc_ur: 'قدرتی لوفہ فائبر پر مشتمل چکور صابن (ہنی)۔ جلد کو نرم اور تروتازہ رکھتا ہے۔' },
+            { id: 'soap-loofah-neem', name: 'Natural Loofah Soap (Neem)', price: 550, sizeType: 'large', sizeLabel: 'Loofah', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D • MIN 3', image: 'https://lh3.googleusercontent.com/d/1-Pl6Hs4ZNxS0IC6BYiQ2Uh6oAHEIVgit', videoEmbed: '', desc: 'Exfoliating square soap embedded with natural loofah fiber (Neem variant). Gently cleanses and purifies skin.', desc_ur: 'قدرتی لوفہ فائبر پر مشتمل چکور صابن (نیم)۔ جلد کی گہرائی سے صفائی کرتا ہے۔' }
         ];
 
         const PRODUCT_VISIBILITY_CONFIG = {
@@ -871,8 +686,6 @@
                 sizeType: s.sizeType === 'large' ? 'large' : 'small'
             };
         });
-
-        const SHOW_SOAPS_TAB = Boolean(TAB_VISIBILITY_CONFIG.soaps && SECTION_VISIBILITY_CONFIG.soapsSection);
 
         function isSectionVisible(sectionKey) { return SECTION_VISIBILITY_CONFIG[sectionKey] !== false; }
         function isItemVisible(id) { return PRODUCT_VISIBILITY_CONFIG[id] !== false; }
@@ -1033,6 +846,217 @@
         let currentModalProductId = null;
         let currentOrderId = '';
         let selectedPaymentMethod = 'cod';
+        let shareToastTimer = null;
+
+        function showShareToast(message) {
+            const toast = document.getElementById('share-toast');
+            const text = document.getElementById('share-toast-text');
+            if (!toast || !text) return;
+            text.innerText = message;
+            toast.classList.remove('hidden');
+            clearTimeout(shareToastTimer);
+            shareToastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        function getProductShareUrl(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            const url = new URL(window.location.href);
+            url.searchParams.set('product', productId);
+            url.hash = product ? product.category : currentTab;
+            return url.toString();
+        }
+
+        async function copyTextToClipboard(text) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                }
+            } catch (_) {}
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            return ok;
+        }
+
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
+            const words = String(text || '').split(/\s+/).filter(Boolean);
+            const lines = [];
+            let line = '';
+            for (const word of words) {
+                const test = line ? `${line} ${word}` : word;
+                if (ctx.measureText(test).width > maxWidth && line) {
+                    lines.push(line);
+                    line = word;
+                    if (lines.length >= maxLines) break;
+                } else {
+                    line = test;
+                }
+            }
+            if (lines.length < maxLines && line) lines.push(line);
+            lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
+            return y + lines.length * lineHeight;
+        }
+
+        async function loadCorsImage(src) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.referrerPolicy = 'no-referrer';
+                img.onload = () => resolve(img);
+                img.onerror = reject;
+                img.src = src;
+            });
+        }
+
+        async function buildWhatsAppStatusCardFile(product) {
+            const W = 1080, H = 1920;
+            const canvas = document.createElement('canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0, '#1b382b');
+            bgGrad.addColorStop(0.55, '#2d5a42');
+            bgGrad.addColorStop(1, '#f4efe6');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.fillStyle = 'rgba(212, 175, 55, 0.14)';
+            ctx.beginPath();
+            ctx.arc(920, 260, 320, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(248, 253, 249, 0.12)';
+            ctx.beginPath();
+            ctx.arc(160, 1520, 380, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#d4af37';
+            ctx.font = '700 44px Poppins, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('FANGAM ORGANIC', W / 2, 145);
+
+            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.font = '500 24px Poppins, sans-serif';
+            ctx.fillText('PURE & NATURAL CARE', W / 2, 192);
+
+            const cardX = 80, cardY = 250, cardW = W - 160, cardH = 980;
+            ctx.save();
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+            ctx.shadowBlur = 40;
+            ctx.shadowOffsetY = 18;
+            drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 48);
+            ctx.fillStyle = '#fbfdf9';
+            ctx.fill();
+            ctx.restore();
+
+            drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 48);
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            if (product.image && !product.image.startsWith('data:image/svg+xml')) {
+                const img = await loadCorsImage(product.image);
+                const pad = 70;
+                const maxW = cardW - pad * 2;
+                const maxH = cardH - pad * 2;
+                const scale = Math.min(maxW / img.width, maxH / img.height);
+                const drawW = img.width * scale;
+                const drawH = img.height * scale;
+                const drawX = cardX + (cardW - drawW) / 2;
+                const drawY = cardY + (cardH - drawH) / 2;
+
+                ctx.save();
+                ctx.shadowColor = 'rgba(27, 56, 43, 0.18)';
+                ctx.shadowBlur = 24;
+                ctx.shadowOffsetY = 10;
+                ctx.drawImage(img, drawX, drawY, drawW, drawH);
+                ctx.restore();
+            }
+
+            const infoX = 80, infoY = 1280, infoW = W - 160, infoH = 520;
+            drawRoundedRect(ctx, infoX, infoY, infoW, infoH, 44);
+            ctx.fillStyle = '#1b382b';
+            ctx.fill();
+
+            ctx.fillStyle = '#d4af37';
+            ctx.font = '800 58px Poppins, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`PKR ${product.price.toLocaleString()}`, W / 2, infoY + 105);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 40px Poppins, sans-serif';
+            let nextY = wrapCanvasText(ctx, product.name, W / 2, infoY + 175, infoW - 80, 50, 2);
+
+            ctx.fillStyle = 'rgba(248, 253, 249, 0.86)';
+            ctx.font = '400 26px Poppins, sans-serif';
+            nextY = wrapCanvasText(ctx, product.desc, W / 2, nextY + 22, infoW - 90, 36, 3);
+
+            ctx.fillStyle = '#d4af37';
+            ctx.font = '600 22px Poppins, sans-serif';
+            ctx.fillText('Order via link in caption • WhatsApp Status Ready', W / 2, infoY + infoH - 36);
+
+            return new Promise((resolve, reject) => {
+                canvas.toBlob(blob => {
+                    if (!blob) return reject(new Error('Canvas export failed'));
+                    resolve(new File([blob], `${product.id}-status.png`, { type: 'image/png' }));
+                }, 'image/png', 0.95);
+            });
+        }
+
+        async function shareCurrentProduct() {
+            const product = allProducts.find(p => p.id === currentModalProductId);
+            if (!product) return;
+
+            const shareUrl = getProductShareUrl(product.id);
+
+            if (navigator.share) {
+                try {
+                    const cardFile = await buildWhatsAppStatusCardFile(product);
+                    if (navigator.canShare && navigator.canShare({ files: [cardFile] })) {
+                        await navigator.share({
+                            text: shareUrl,
+                            files: [cardFile]
+                        });
+                        showShareToast('Shared with status card & link!');
+                        return;
+                    }
+                } catch (_) {
+                    // Fallback to link-only share if CORS or browser blocks file share
+                }
+
+                try {
+                    await navigator.share({
+                        url: shareUrl
+                    });
+                    showShareToast('Product link shared!');
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            await copyTextToClipboard(shareUrl);
+            showShareToast('Link copied! Opening WhatsApp...');
+            window.open(`https://wa.me/?text=${encodeURIComponent(shareUrl)}`, '_blank');
+        }
 
         function generateOrderId() { return '#FO-' + Math.floor(1000 + Math.random() * 9000); }
         function applyTabsVisibility() { ['oils', 'shampoos', 'soaps', 'essentials', 'bundles'].forEach(t => { const btn = document.getElementById(`tab-btn-${t}`); if (btn) btn.classList.toggle('hidden', !isTabEnabled(t)); }); }
@@ -1076,9 +1100,22 @@
             loadCartFromStorage();
             sanitizeCartAgainstStatus();
             handleUrlHash();
+            handleProductQueryParam();
             window.addEventListener('hashchange', handleUrlHash);
             updateCartUI();
         });
+
+        function handleProductQueryParam() {
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get('product');
+            if (!productId) return;
+            const product = allProducts.find(p => p.id === productId && isItemVisible(p.id));
+            if (!product) return;
+            if (isTabEnabled(product.category)) {
+                switchTab(product.category, false);
+            }
+            setTimeout(() => openProductModal(product.id), 120);
+        }
 
         function handleUrlHash() {
             const hash = window.location.hash.replace('#', '');
@@ -1240,9 +1277,6 @@
             saveCartToStorage(); updateCartUI(); resetCustomBundle(); toggleCartModal();
         }
 
-        // ==========================================
-        // STANDARD PRODUCTS GRID RENDERING (EQUAL FRAMES, SOLO BAR IMAGE SMALLER)
-        // ==========================================
         function getSoapImageClasses(product) {
             if (product.category !== 'soaps') return 'max-h-full max-w-full object-contain';
             const nameLower = product.name.toLowerCase();
@@ -1462,3 +1496,4 @@
     </script>
 </body>
 </html>
+```[cite: 1]
