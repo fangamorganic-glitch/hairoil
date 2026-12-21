@@ -446,28 +446,20 @@
   <div class="top-banner">
     <div class="brand-pill">Fangam Organic</div>
     <h1>Order History Lookup</h1>
-    <p>Enter your full name and phone/WhatsApp number to securely view your order history, items, payment breakdown, and tracking details.</p>
+    <p>Enter the mobile number used when placing your orders to view your order history, items, payment breakdown, and tracking details.</p>
   </div>
 
   <div class="search-card">
-    <div class="search-grid">
-      <div>
-        <label for="customerNameInput" class="field-label">Customer Full Name</label>
-        <input
-          type="text"
-          id="customerNameInput"
-          class="text-input"
-          placeholder="e.g. Ali Raza"
-          onkeypress="if(event.key === 'Enter') searchOrders()"
-        >
-      </div>
+    <div class="search-grid" style="grid-template-columns: 1fr auto;">
       <div>
         <label for="customerPhoneInput" class="field-label">Phone / WhatsApp Number</label>
         <input
           type="tel"
           id="customerPhoneInput"
           class="text-input"
-          placeholder="e.g. 03000634445 or 923000634445"
+          placeholder="e.g. 03001234567"
+          inputmode="tel"
+          autocomplete="tel"
           onkeypress="if(event.key === 'Enter') searchOrders()"
         >
       </div>
@@ -476,8 +468,9 @@
       </button>
     </div>
     <div class="helper-note">
-      Both <strong>Customer Name</strong> and <strong>Phone Number</strong> must match your order record for privacy.
+      Enter the mobile number used for your orders. Orders placed under different names with this number will be listed together.
     </div>
+    <div class="helper-note" style="color:#92400e;">For privacy, do not use a number that is shared with other people. Anyone who knows the number may be able to view its order history.</div>
   </div>
 
   <div id="summaryBar" class="summary-bar">
@@ -491,7 +484,7 @@
   <div id="ordersContainer" class="orders-list">
     <div class="empty-state">
       <i class="fa-solid fa-box-open"></i>
-      <p><strong>No search performed yet.</strong> Enter your name and phone number above to view your order history.</p>
+      <p><strong>No search performed yet.</strong> Enter your mobile number above to view your order history.</p>
     </div>
   </div>
 </div>
@@ -615,15 +608,32 @@
     }).join("");
   }
 
+  // Normalize common Pakistani mobile formats for consistent sheet matching.
+  // The Apps Script must apply equivalent normalization before comparing sheet values.
+  function normalizePhone(value) {
+    let digits = String(value || "").replace(/\D/g, "");
+    if (digits.startsWith("0092")) digits = "0" + digits.slice(4);
+    else if (digits.startsWith("92")) digits = "0" + digits.slice(2);
+    return digits;
+  }
+
+  function maskPhone(value) {
+    const digits = String(value || "").replace(/\D/g, "");
+    return digits.length >= 4 ? "••••••" + digits.slice(-4) : "••••";
+  }
+
   async function searchOrders() {
-    const nameInput = document.getElementById("customerNameInput").value.trim();
-    const phoneInput = document.getElementById("customerPhoneInput").value.trim();
+    const phoneInput = normalizePhone(document.getElementById("customerPhoneInput").value);
     const container = document.getElementById("ordersContainer");
     const summaryBar = document.getElementById("summaryBar");
     const btn = document.getElementById("searchBtn");
 
-    if (!nameInput || !phoneInput) {
-      alert("Please enter both your Full Name and Phone / WhatsApp Number.");
+    if (!phoneInput) {
+      alert("Please enter your Phone / WhatsApp Number.");
+      return;
+    }
+    if (phoneInput.replace(/\D/g, "").length < 10) {
+      alert("Please enter a valid mobile number.");
       return;
     }
 
@@ -638,12 +648,12 @@
     container.innerHTML = `
       <div class="empty-state">
         <i class="fa-solid fa-spinner fa-spin"></i>
-        <p>Verifying your details and fetching orders...</p>
+        <p>Searching orders for this mobile number...</p>
       </div>
     `;
 
     try {
-      const url = `${ORDERS_SHEET_WEB_APP_URL}?name=${encodeURIComponent(nameInput)}&phone=${encodeURIComponent(phoneInput)}`;
+      const url = `${ORDERS_SHEET_WEB_APP_URL}?phone=${encodeURIComponent(phoneInput)}`;
       const res = await fetch(url);
       const data = await res.json();
 
@@ -657,18 +667,15 @@
         container.innerHTML = `
           <div class="empty-state">
             <i class="fa-solid fa-circle-info"></i>
-            <p><strong>No matching orders found</strong> for <strong>${escapeHtml(nameInput)}</strong> (${escapeHtml(phoneInput)}).</p>
-            <p style="font-size:12.5px; margin-top:6px;">Please check that both your name and phone number match the order details.</p>
+            <p><strong>No matching orders found</strong> for mobile number <strong>${escapeHtml(maskPhone(phoneInput))}</strong>.</p>
+            <p style="font-size:12.5px; margin-top:6px;">Please check the mobile number and try again.</p>
           </div>
         `;
         return;
       }
 
-      const verifiedName = orders[0].custName || nameInput;
-      const verifiedPhone = orders[0].custPhone || phoneInput;
-
-      document.getElementById("summaryCustomerText").textContent = `Customer: ${verifiedName}`;
-      document.getElementById("summaryPhoneText").textContent = verifiedPhone;
+      document.getElementById("summaryCustomerText").textContent = "Order history for this mobile number";
+      document.getElementById("summaryPhoneText").textContent = maskPhone(phoneInput);
       document.getElementById("summaryCountText").textContent = `${orders.length} Order${orders.length > 1 ? "s" : ""}`;
       summaryBar.style.display = "flex";
 
@@ -679,11 +686,6 @@
         const trackingText = ord.trackingNo && ord.trackingNo.trim() !== ""
           ? `<span class="tracking-code">${escapeHtml(ord.trackingNo)}</span>`
           : `<span>Pending</span>`;
-
-        const locationText = [ord.custAddress, ord.custCity]
-          .map(v => String(v || "").trim())
-          .filter(Boolean)
-          .join(", ") || "-";
 
         return `
           <article class="order-card">
@@ -706,18 +708,10 @@
 
               <div class="shopify-split">
                 <div class="info-panel">
-                  <div class="section-heading">Customer & Delivery</div>
+                  <div class="section-heading">Customer</div>
                   <div class="info-line">
                     <span class="lbl">Customer</span>
                     <span class="val">${escapeHtml(ord.custName || "-")}</span>
-                  </div>
-                  <div class="info-line">
-                    <span class="lbl">Phone</span>
-                    <span class="val">${escapeHtml(ord.custPhone || "-")}</span>
-                  </div>
-                  <div class="info-line">
-                    <span class="lbl">Address</span>
-                    <span class="val">${escapeHtml(locationText)}</span>
                   </div>
                   <div class="info-line">
                     <span class="lbl">Service</span>
