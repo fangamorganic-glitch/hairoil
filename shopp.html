@@ -56,10 +56,10 @@
         .blinking-dot { animation: blink 1.5s infinite; display: inline-block; }
         @keyframes cornerBadgeBlink {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.55; transform: scale(0.97); }
+            50% { opacity: 0.65; transform: scale(0.96); }
         }
         .corner-badge-blink {
-            animation: cornerBadgeBlink 1.6s ease-in-out infinite;
+            animation: cornerBadgeBlink 1.5s ease-in-out infinite;
         }
     </style>
 </head>
@@ -120,25 +120,7 @@
             <p id="current-category-desc" class="text-xs text-gray-500">Pure cold-pressed herbal hair oils for complete root nourishment.</p>
         </div>
 
-        <!-- Soaps Made-to-Order Banner (MOQ Removed) -->
-        <div id="soaps-moq-banner" class="hidden mb-6 bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs sm:text-sm text-amber-950 shadow-sm space-y-2">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div class="space-y-1">
-                    <div class="font-bold text-brand-dark flex items-center gap-2">
-                        <i class="fas fa-soap text-brand-primary"></i>
-                        <span>Made-to-Order Fresh Herbal Soaps — No Minimum Quantity!</span>
-                    </div>
-                    <p class="text-xs text-gray-700 leading-relaxed">
-                        <strong class="text-emerald-800">Order even 1 soap</strong> — freshly prepared upon order in <strong>3–4 days</strong>. For <strong>out-of-city / distant delivery</strong>, please allow an additional <strong>3–7 days</strong> in transit after preparation.
-                    </p>
-                </div>
-                <span class="self-start sm:self-center bg-brand-dark text-brand-accent text-[11px] font-bold px-3 py-1 rounded-full whitespace-nowrap corner-badge-blink">
-                    Fresh Batch: 3–4 Days (+3–7d Out-City)
-                </span>
-            </div>
-        </div>
-
-        <!-- Individual Care Essentials Made-to-Order Banner (No Min Qty) -->
+        <!-- Individual Care Essentials Made-to-Order Banner -->
         <div id="essentials-mto-banner" class="hidden mb-6 bg-emerald-50 border border-emerald-300 rounded-2xl p-4 text-xs sm:text-sm text-brand-dark shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div class="space-y-1">
@@ -215,7 +197,7 @@
                                 <span class="w-7 h-7 rounded-full bg-brand-dark text-brand-accent font-extrabold text-xs flex items-center justify-center">3</span>
                                 <div>
                                     <h5 class="font-bold text-brand-dark text-sm sm:text-base">Step 3: Choose Organic Soap</h5>
-                                    <p class="text-[11px] text-gray-600">Select any soap variety and quantity you like — no minimum quantity required.</p>
+                                    <p class="text-[11px] text-gray-600">Select any soap variety and quantity you like.</p>
                                 </div>
                             </div>
                             <span id="bundle-step3-status" class="self-start sm:self-center text-[11px] font-bold px-2.5 py-1 rounded-full bg-gray-200 text-gray-700">Not Selected</span>
@@ -543,7 +525,7 @@
                             <input type="radio" name="payment_method" value="bank" onchange="handlePaymentMethodChange()" class="mt-1 accent-brand-primary w-4 h-4 cursor-pointer">
                             <div class="flex-1">
                                 <div class="flex items-center justify-between flex-wrap gap-1">
-                                    <span class="font-bold text-sm text-brand-dark" id="bank-radio-title">Bank / JazzCash / EasyPaisa Transfer</span>
+                                    <span class="font-bold text-sm text-brand-dark" id="bank-radio-title">Bank / Raast Transfer</span>
                                     <span id="bank-waiver-badge" class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Save PKR 75</span>
                                 </div>
                                 <p id="bank-radio-desc" class="text-xs text-gray-600 mt-1 leading-relaxed"></p>
@@ -557,32 +539,54 @@
                                     <span id="bank-saved-amount" class="font-bold">- PKR 75</span>
                                 </div>
                                 <div class="flex justify-between border-t border-emerald-200 pt-1">
-                                    <span class="font-bold text-gray-800">Total Advance Payable via Bank/Wallet:</span>
+                                    <span class="font-bold text-gray-800">Total Advance Payable via Bank/Raast:</span>
                                     <span id="bank-net-payable" class="font-extrabold text-brand-dark text-sm">PKR 0</span>
                                 </div>
                             </div>
                         </div>
                     </label>
 
-                    <!-- Advance Payment Account Info Card -->
-                    <div id="advance-account-card" class="bg-white border border-emerald-200 rounded-xl p-3 text-xs space-y-1.5 shadow-sm">
+                    <!-- Advance Payment Account Info Card (Raast + UBL Bank) -->
+                    <div id="advance-account-card" class="bg-white border border-emerald-200 rounded-xl p-3 text-xs space-y-2.5 shadow-sm">
                         <div class="flex items-center justify-between border-b border-gray-100 pb-1.5 flex-wrap gap-1">
                             <span class="font-bold text-brand-dark flex items-center gap-1.5">
                                 <i class="fas fa-university text-brand-primary"></i> Advance Payment Account
                             </span>
                             <span class="text-[10px] bg-brand-accent/20 text-brand-dark font-bold px-2 py-0.5 rounded">Send Screenshot on WhatsApp</span>
                         </div>
-                        <div class="flex justify-between">
-                            <span class="text-gray-500">Wallet / Bank:</span>
-                            <span id="acc-bank-name" class="font-bold text-gray-800">JazzCash / EasyPaisa</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-gray-500">Account Title:</span>
-                            <span id="acc-title-name" class="font-bold text-gray-800">Ghulam Ghouse</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-gray-500">Account / Number:</span>
-                            <span id="acc-number-val" class="font-extrabold text-brand-primary tracking-wide">03000634445</span>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <!-- Raast Section -->
+                            <div class="bg-emerald-50/70 border border-emerald-200/90 rounded-lg p-2.5 space-y-1">
+                                <div class="flex justify-between items-center border-b border-emerald-200/70 pb-1">
+                                    <span class="text-gray-600 font-medium">Wallet / Raast:</span>
+                                    <span id="acc-raast-name" class="font-extrabold text-brand-dark">Raast</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-gray-500">Account Title:</span>
+                                    <span id="acc-title-name" class="font-bold text-gray-800 text-right">Ghulam Ghouse</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-gray-500">Account Number:</span>
+                                    <span id="acc-number-val" class="font-extrabold text-brand-primary tracking-wide text-right">03000634445</span>
+                                </div>
+                            </div>
+
+                            <!-- UBL Bank Section -->
+                            <div class="bg-amber-50/70 border border-amber-200/90 rounded-lg p-2.5 space-y-1">
+                                <div class="flex justify-between items-center border-b border-amber-200/70 pb-1">
+                                    <span class="text-gray-600 font-medium">Bank:</span>
+                                    <span id="acc-bank-name" class="font-extrabold text-brand-dark">UBL</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-gray-500">Account Title:</span>
+                                    <span id="acc-bank-title" class="font-bold text-gray-800 text-right">Ghulam Ghouse</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-gray-500">Account Number:</span>
+                                    <span id="acc-iban-val" class="font-extrabold text-brand-primary tracking-tight text-right break-all">PK23UNIL0109000204326122</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -618,7 +622,6 @@
             oilsSection:          true,
             shampoosSection:      true,
             soapsSection:         true,
-            soapsBanner:          true,
             essentialsSection:    true,
             essentialsBanner:     true,
             bundlesSection:       true,
@@ -629,21 +632,21 @@
         };
 
         const SOAPS_MASTER_CONFIG = [
-            { id: 'soap-solo-whitening', name: 'Whitening Soap (Solo Bar)', price: 200, sizeType: 'small', sizeLabel: 'Solo Bar', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/1KmqEo7phFeOgSt32_adNsO2yzKOFsR90', videoEmbed: '', desc: 'Pure blend botanical whitening soap (Solo Bar). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.', desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (سولو بار)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔' },
-            { id: 'soap-solo-honey', name: 'Honey Soap (Solo Bar)', price: 200, sizeType: 'small', sizeLabel: 'Solo Bar', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/1ucLkCpQKlAyVMAYHIXkaDhf-vUkoHsjQ', videoEmbed: '', desc: 'Natural moisturizing honey soap (Solo Bar). Deeply hydrates and softens skin for a smooth natural glow.', desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (سولو بار)۔ جلد کو نرم، ملائم اور تروتازہ بناتا ہے۔' },
-            { id: 'soap-solo-neem', name: 'Neem Soap (Solo Bar)', price: 200, sizeType: 'small', sizeLabel: 'Solo Bar', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/1faANznQpGmZCd63k6CTt3vjnayw2nlds', videoEmbed: '', desc: 'Anti-bacterial organic neem soap (Solo Bar). Highly effective against acne, pimples, and skin itchiness.', desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (سولو بار)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔' },
-            { id: 'soap-sm-whitening', name: 'Whitening Soap (Small)', price: 300, sizeType: 'small', sizeLabel: 'Small', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/1Ol8afDshWiyx8NPnHFsrXy1ktmqwMFCI', videoEmbed: '', desc: 'Pure blend botanical whitening soap (Small size). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.', desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (چھوٹا سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔' },
-            { id: 'soap-sm-honey', name: 'Honey Soap (Small)', price: 300, sizeType: 'small', sizeLabel: 'Small', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/1pjwQ1D0gka0VW-svdSRzZYKG28T0FaPF', videoEmbed: '', desc: 'Natural moisturizing honey soap (Small size). Deeply hydrates and softens skin naturally.', desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (چھوٹا سائز)۔ جلد کو نرم اور ملائم بناتا ہے۔' },
-            { id: 'soap-sm-neem', name: 'Neem Soap (Small)', price: 300, sizeType: 'small', sizeLabel: 'Small', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/1Frimj5TgWaG8yIVLUHTwISHglQwwOpeI', videoEmbed: '', desc: 'Anti-bacterial organic neem soap (Small size). Highly effective against acne, pimples, and skin itchiness.', desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (چھوٹا سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔' },
-            { id: 'soap-md-whitening', name: 'Whitening Soap (Medium)', price: 400, sizeType: 'small', sizeLabel: 'Medium', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/175la94hKI2tYH8uv_WTzLCCPMI1YTYrv', videoEmbed: '', desc: 'Pure blend botanical whitening soap (Medium size). Brightens skin tone and reduces dark spots.', desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (میڈیم سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔' },
-            { id: 'soap-md-honey', name: 'Honey Soap (Medium)', price: 400, sizeType: 'small', sizeLabel: 'Medium', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/18YBTCE64rY5JmIllpjr2d6oESkiSX4bw', videoEmbed: '', desc: 'Natural moisturizing honey soap (Medium size). Deeply hydrates and softens skin naturally.', desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (میڈیم سائز)۔ جلد کو نرم اور ملائم بناتا ہے۔' },
-            { id: 'soap-md-neem', name: 'Neem Soap (Medium)', price: 400, sizeType: 'small', sizeLabel: 'Medium', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/1yKUoByzcB_LxUDIA6bBBmeCvIPM5009A', videoEmbed: '', desc: 'Anti-bacterial organic neem soap (Medium size). Highly effective against acne, pimples, and skin itchiness.', desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (میڈیم سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔' },
-            { id: 'soap-lg-whitening', name: 'Whitening Soap (Large)', price: 500, sizeType: 'large', sizeLabel: 'Large', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/1HWAXWYDdJKbH60324e--3lt-dWz8gM5o', videoEmbed: '', desc: 'Pure blend botanical whitening soap (Large size). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.', desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (بڑا سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔' },
-            { id: 'soap-lg-honey', name: 'Honey Soap (Large)', price: 500, sizeType: 'large', sizeLabel: 'Large', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/1TH2Ds-BWRBQauOYMykuhaRnoJzx44YE5', videoEmbed: '', desc: 'Natural moisturizing honey soap (Large size). Deeply hydrates and softens skin naturally.', desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (بڑا سائز)۔ جلد کو نرم اور ملائم بناتا ہے۔' },
-            { id: 'soap-lg-neem', name: 'Neem Soap (Large)', price: 500, sizeType: 'large', sizeLabel: 'Large', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/1S1bKLJDPcsnmzO0MrKTyiTGHmBpBegcT', videoEmbed: '', desc: 'Anti-bacterial organic neem soap (Large size). Highly effective against acne, pimples, and skin itchiness.', desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (بڑا سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔' },
-            { id: 'soap-loofah-whitening', name: 'Natural Loofah Soap (Whitening)', price: 550, sizeType: 'large', sizeLabel: 'Loofah', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/187vxrQrzycfDqqNewKyx40Q4soE-vv6-', videoEmbed: '', desc: 'Exfoliating square soap embedded with natural loofah fiber (Whitening variant). Gently removes dead skin cells.', desc_ur: 'قدرتی لوفہ فائبر پر مشتمل چکور صابن (وائٹننگ)۔ مردہ جلد کے خلیوں کو آہستہ سے صاف کرتا ہے۔' },
-            { id: 'soap-loofah-honey', name: 'Natural Loofah Soap (Honey)', price: 550, sizeType: 'large', sizeLabel: 'Loofah', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/18br8cytPDpfqm0QXg90lCQjrUukZ8Y3v', videoEmbed: '', desc: 'Exfoliating square soap embedded with natural loofah fiber (Honey variant). Gently removes dead skin cells and moisturizes.', desc_ur: 'قدرتی لوفہ فائبر پر مشتمل چکور صابن (ہنی)۔ جلد کو نرم اور تروتازہ رکھتا ہے۔' },
-            { id: 'soap-loofah-neem', name: 'Natural Loofah Soap (Neem)', price: 550, sizeType: 'large', sizeLabel: 'Loofah', visible: true, status: 'in-stock', badge: 'FRESH BATCH 3–4D', image: 'https://lh3.googleusercontent.com/d/1-Pl6Hs4ZNxS0IC6BYiQ2Uh6oAHEIVgit', videoEmbed: '', desc: 'Exfoliating square soap embedded with natural loofah fiber (Neem variant). Gently cleanses and purifies skin.', desc_ur: 'قدرتی لوفہ فائبر پر مشتمل چکور صابن (نیم)۔ جلد کی گہرائی سے صفائی کرتا ہے۔' }
+            { id: 'soap-solo-whitening', name: 'Whitening Soap (Solo Bar)', price: 200, sizeType: 'small', sizeLabel: 'Solo Bar', visible: true, status: 'in-stock', badge: 'INSTANT GLOW • TRY ME', image: 'https://lh3.googleusercontent.com/d/1KmqEo7phFeOgSt32_adNsO2yzKOFsR90', videoEmbed: '', desc: 'Pure blend botanical whitening soap (Solo Bar). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.', desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (سولو بار)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔' },
+            { id: 'soap-solo-honey', name: 'Honey Soap (Solo Bar)', price: 200, sizeType: 'small', sizeLabel: 'Solo Bar', visible: true, status: 'in-stock', badge: 'SOFT SKIN • TRY ME', image: 'https://lh3.googleusercontent.com/d/1ucLkCpQKlAyVMAYHIXkaDhf-vUkoHsjQ', videoEmbed: '', desc: 'Natural moisturizing honey soap (Solo Bar). Deeply hydrates and softens skin for a smooth natural glow.', desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (سولو بار)۔ جلد کو نرم، ملائم اور تروتازہ بناتا ہے۔' },
+            { id: 'soap-solo-neem', name: 'Neem Soap (Solo Bar)', price: 200, sizeType: 'small', sizeLabel: 'Solo Bar', visible: true, status: 'in-stock', badge: 'ACNE FREE • TRY ME', image: 'https://lh3.googleusercontent.com/d/1faANznQpGmZCd63k6CTt3vjnayw2nlds', videoEmbed: '', desc: 'Anti-bacterial organic neem soap (Solo Bar). Highly effective against acne, pimples, and skin itchiness.', desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (سولو بار)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔' },
+            { id: 'soap-sm-whitening', name: 'Whitening Soap (Small)', price: 300, sizeType: 'small', sizeLabel: 'Small', visible: true, status: 'in-stock', badge: 'GLOWING FACE • DAILY', image: 'https://lh3.googleusercontent.com/d/1Ol8afDshWiyx8NPnHFsrXy1ktmqwMFCI', videoEmbed: '', desc: 'Pure blend botanical whitening soap (Small size). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.', desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (چھوٹا سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔' },
+            { id: 'soap-sm-honey', name: 'Honey Soap (Small)', price: 300, sizeType: 'small', sizeLabel: 'Small', visible: true, status: 'in-stock', badge: 'SILKY SMOOTH • DAILY', image: 'https://lh3.googleusercontent.com/d/1pjwQ1D0gka0VW-svdSRzZYKG28T0FaPF', videoEmbed: '', desc: 'Natural moisturizing honey soap (Small size). Deeply hydrates and softens skin naturally.', desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (چھوٹا سائز)۔ جلد کو نرم اور ملائم بناتا ہے۔' },
+            { id: 'soap-sm-neem', name: 'Neem Soap (Small)', price: 300, sizeType: 'small', sizeLabel: 'Small', visible: true, status: 'in-stock', badge: 'PIMPLE CARE • DAILY', image: 'https://lh3.googleusercontent.com/d/1Frimj5TgWaG8yIVLUHTwISHglQwwOpeI', videoEmbed: '', desc: 'Anti-bacterial organic neem soap (Small size). Highly effective against acne, pimples, and skin itchiness.', desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (چھوٹا سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔' },
+            { id: 'soap-md-whitening', name: 'Whitening Soap (Medium)', price: 400, sizeType: 'small', sizeLabel: 'Medium', visible: true, status: 'in-stock', badge: 'BRIGHT TONE • SAVE', image: 'https://lh3.googleusercontent.com/d/175la94hKI2tYH8uv_WTzLCCPMI1YTYrv', videoEmbed: '', desc: 'Pure blend botanical whitening soap (Medium size). Brightens skin tone and reduces dark spots.', desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (میڈیم سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔' },
+            { id: 'soap-md-honey', name: 'Honey Soap (Medium)', price: 400, sizeType: 'small', sizeLabel: 'Medium', visible: true, status: 'in-stock', badge: 'DEEP MOISTURE • SAVE', image: 'https://lh3.googleusercontent.com/d/18YBTCE64rY5JmIllpjr2d6oESkiSX4bw', videoEmbed: '', desc: 'Natural moisturizing honey soap (Medium size). Deeply hydrates and softens skin naturally.', desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (میڈیم سائز)۔ جلد کو نرم اور ملائم بناتا ہے۔' },
+            { id: 'soap-md-neem', name: 'Neem Soap (Medium)', price: 400, sizeType: 'small', sizeLabel: 'Medium', visible: true, status: 'in-stock', badge: 'CLEAR SKIN • SAVE', image: 'https://lh3.googleusercontent.com/d/1yKUoByzcB_LxUDIA6bBBmeCvIPM5009A', videoEmbed: '', desc: 'Anti-bacterial organic neem soap (Medium size). Highly effective against acne, pimples, and skin itchiness.', desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (میڈیم سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔' },
+            { id: 'soap-lg-whitening', name: 'Whitening Soap (Large)', price: 500, sizeType: 'large', sizeLabel: 'Large', visible: true, status: 'in-stock', badge: 'FAMILY GLOW PACK', image: 'https://lh3.googleusercontent.com/d/1HWAXWYDdJKbH60324e--3lt-dWz8gM5o', videoEmbed: '', desc: 'Pure blend botanical whitening soap (Large size). Brightens skin tone, reduces dark spots, and imparts a natural healthy glow.', desc_ur: 'قدرتی نباتاتی عرق سے بھرپور وائٹننگ صابن (بڑا سائز)۔ رنگت کو نکھارتا ہے اور کالے دھبوں کو کم کرتا ہے۔' },
+            { id: 'soap-lg-honey', name: 'Honey Soap (Large)', price: 500, sizeType: 'large', sizeLabel: 'Large', visible: true, status: 'in-stock', badge: 'FAMILY SOFT PACK', image: 'https://lh3.googleusercontent.com/d/1TH2Ds-BWRBQauOYMykuhaRnoJzx44YE5', videoEmbed: '', desc: 'Natural moisturizing honey soap (Large size). Deeply hydrates and softens skin naturally.', desc_ur: 'قدرتی شہد سے تیار کردہ ہنی صابن (بڑا سائز)۔ جلد کو نرم اور ملائم بناتا ہے۔' },
+            { id: 'soap-lg-neem', name: 'Neem Soap (Large)', price: 500, sizeType: 'large', sizeLabel: 'Large', visible: true, status: 'in-stock', badge: 'FAMILY PURE PACK', image: 'https://lh3.googleusercontent.com/d/1S1bKLJDPcsnmzO0MrKTyiTGHmBpBegcT', videoEmbed: '', desc: 'Anti-bacterial organic neem soap (Large size). Highly effective against acne, pimples, and skin itchiness.', desc_ur: 'اینٹی بیکٹیریل نامیاتی نیم صابن (بڑا سائز)۔ دانے، مہاسے اور جلد کے مسائل کے لیے مفید ہے۔' },
+            { id: 'soap-loofah-whitening', name: 'Natural Loofah Soap (Whitening)', price: 550, sizeType: 'large', sizeLabel: 'Loofah', visible: true, status: 'in-stock', badge: 'GLOW SCRUB • DEAD SKIN', image: 'https://lh3.googleusercontent.com/d/187vxrQrzycfDqqNewKyx40Q4soE-vv6-', videoEmbed: '', desc: 'Exfoliating square soap embedded with natural loofah fiber (Whitening variant). Gently removes dead skin cells.', desc_ur: 'قدرتی لوفہ فائبر پر مشتمل چکور صابن (وائٹننگ)۔ مردہ جلد کے خلیوں کو آہستہ سے صاف کرتا ہے۔' },
+            { id: 'soap-loofah-honey', name: 'Natural Loofah Soap (Honey)', price: 550, sizeType: 'large', sizeLabel: 'Loofah', visible: true, status: 'in-stock', badge: 'SOFT SCRUB • HYDRATE', image: 'https://lh3.googleusercontent.com/d/18br8cytPDpfqm0QXg90lCQjrUukZ8Y3v', videoEmbed: '', desc: 'Exfoliating square soap embedded with natural loofah fiber (Honey variant). Gently removes dead skin cells and moisturizes.', desc_ur: 'قدرتی لوفہ فائبر پر مشتمل چکور صابن (ہنی)۔ جلد کو نرم اور تروتازہ رکھتا ہے۔' },
+            { id: 'soap-loofah-neem', name: 'Natural Loofah Soap (Neem)', price: 550, sizeType: 'large', sizeLabel: 'Loofah', visible: true, status: 'in-stock', badge: 'DETOX SCRUB • ACNE', image: 'https://lh3.googleusercontent.com/d/1-Pl6Hs4ZNxS0IC6BYiQ2Uh6oAHEIVgit', videoEmbed: '', desc: 'Exfoliating square soap embedded with natural loofah fiber (Neem variant). Gently cleanses and purifies skin.', desc_ur: 'قدرتی لوفہ فائبر پر مشتمل چکور صابن (نیم)۔ جلد کی گہرائی سے صفائی کرتا ہے۔' }
         ];
 
         const PRODUCT_VISIBILITY_CONFIG = {
@@ -664,15 +667,10 @@
             'ubtan-powder': 'FRESH BATCH 3–4D', 'hair-mask': 'FRESH BATCH 3–4D', 'winter-moisturizer': 'NEW • FRESH BATCH 3–4D'
         };
 
-        const SOAP_INFO_CONFIG = {};
         SOAPS_MASTER_CONFIG.forEach(s => {
             PRODUCT_VISIBILITY_CONFIG[s.id] = s.visible !== false;
             PRODUCT_STATUS_CONFIG[s.id] = s.status || 'in-stock';
             PRODUCT_BADGE_CONFIG[s.id] = s.badge || '';
-            SOAP_INFO_CONFIG[s.id] = {
-                sizeLabel: s.sizeLabel || s.name,
-                sizeType: s.sizeType === 'large' ? 'large' : 'small'
-            };
         });
 
         function isSectionVisible(sectionKey) { return SECTION_VISIBILITY_CONFIG[sectionKey] !== false; }
@@ -686,16 +684,8 @@
 
         const BUNDLE_DISCOUNT_PERCENT = 5;
 
-        function getMinOrderQty() { return 1; }
-
         function getMadeToOrderNote(product) {
             if (!product) return '';
-            if (product.category === 'soaps') {
-                if (!isTabEnabled('soaps')) return '';
-                const cfg = SOAP_INFO_CONFIG[product.id];
-                const label = cfg ? cfg.sizeLabel : 'Fresh Herbal Soap';
-                return `Made to Order (${label}): No min qty • Fresh Batch 3–4d (+3–7d out-city).`;
-            }
             if (product.category === 'essentials') return 'Made to Order: Freshly crafted upon order (No min qty) • Prep 2–4d (+3–7d out-city delivery).';
             return '';
         }
@@ -706,16 +696,18 @@
             deliverySubNote: 'Standard rate up to 1 kg parcel weight (3–4d prep + 3–7d for out-of-city delivery)',
             courierServiceCharge: 75,
             courierLabel: 'Courier & Dispatch Charges',
-            courierSubNote: 'COD courier handling charges (waived on advance Bank/Wallet payment)',
+            courierSubNote: 'COD courier handling charges (waived on advance Bank/Raast payment)',
             freeDeliveryThreshold: 5000,
             cartNoticeMessage: 'Important Notice: Fresh batch prep takes 3–4 days (+3–7 days for out-of-city/long-distance delivery). For COD, advance delivery charges (PKR 260 up to 1 kg) apply; Bank Transfer waives PKR 75 courier charges.',
             codOptionTitle: 'COD (Cash on Delivery)',
-            codOptionMessage: 'Advance delivery charges must be paid first via JazzCash, EasyPaisa, or Bank Transfer. Remaining amount is paid on delivery. Fresh prep: 3–4 days (+3–7 days for out-of-city delivery).',
-            bankOptionTitle: 'Bank / JazzCash / EasyPaisa Transfer',
-            bankOptionMessage: 'Pay via Bank or Mobile Wallet in advance — PKR 75 courier charges are waived automatically. Fresh prep: 3–4 days (+3–7 days for out-of-city delivery).',
-            accountBankName: 'JazzCash / EasyPaisa',
+            codOptionMessage: 'Advance delivery charges must be paid first via Raast or UBL Bank Transfer. Remaining amount is paid on delivery. Fresh prep: 3–4 days (+3–7 days for out-of-city delivery).',
+            bankOptionTitle: 'Bank / Raast Transfer',
+            bankOptionMessage: 'Pay via UBL Bank or Raast in advance — PKR 75 courier charges are waived automatically. Fresh prep: 3–4 days (+3–7 days for out-of-city delivery).',
+            accountRaastLabel: 'Raast',
+            accountBankName: 'UBL',
             accountTitle: 'Ghulam Ghouse',
-            accountNumber: '03000634445'
+            accountNumber: '03000634445',
+            accountIban: 'PK23UNIL0109000204326122'
         };
 
         const BADGE_PRESETS = {
@@ -741,9 +733,25 @@
             if (!cleanKey) return '';
             const lowerKey = cleanKey.toLowerCase();
             let label = cleanKey, icon = 'fas fa-sparkles', classes = 'bg-brand-dark text-brand-accent border-brand-accent';
-            if (BADGE_PRESETS[lowerKey]) { label = BADGE_PRESETS[lowerKey].label; icon = BADGE_PRESETS[lowerKey].icon; classes = BADGE_PRESETS[lowerKey].classes; }
-            else if (/made to order|fresh batch/i.test(cleanKey)) { icon = 'fas fa-clock'; classes = 'bg-amber-500 text-gray-950 border-amber-600'; }
-            return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider border shadow-md ${classes} ${shouldBlink ? 'corner-badge-blink' : ''}"><i class="${icon} text-[9px]"></i><span>${label}</span></span>`;
+
+            if (BADGE_PRESETS[lowerKey]) {
+                label = BADGE_PRESETS[lowerKey].label;
+                icon = BADGE_PRESETS[lowerKey].icon;
+                classes = BADGE_PRESETS[lowerKey].classes;
+            } else if (/whitening/i.test(id)) {
+                icon = 'fas fa-wand-magic-sparkles';
+                classes = 'bg-gradient-to-r from-rose-600 to-pink-500 text-white border-rose-700';
+            } else if (/honey/i.test(id)) {
+                icon = 'fas fa-droplet';
+                classes = 'bg-gradient-to-r from-amber-500 to-yellow-500 text-gray-950 border-amber-600';
+            } else if (/neem/i.test(id)) {
+                icon = 'fas fa-shield-halved';
+                classes = 'bg-gradient-to-r from-emerald-700 to-teal-600 text-white border-emerald-800';
+            } else if (/made to order|fresh batch/i.test(cleanKey)) {
+                icon = 'fas fa-clock';
+                classes = 'bg-amber-500 text-gray-950 border-amber-600';
+            }
+            return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[9.5px] font-extrabold uppercase tracking-wider border shadow-md ${classes} ${shouldBlink ? 'corner-badge-blink' : ''}"><i class="${icon} text-[9px]"></i><span>${label}</span></span>`;
         }
 
         const STATUS_BUTTON_STYLES = {
@@ -985,14 +993,10 @@
                         showShareToast('Shared with status card & link!');
                         return;
                     }
-                } catch (_) {
-                    // Fallback to link-only share if CORS or browser blocks file share
-                }
+                } catch (_) {}
 
                 try {
-                    await navigator.share({
-                        url: shareUrl
-                    });
+                    await navigator.share({ url: shareUrl });
                     showShareToast('Product link shared!');
                     return;
                 } catch (err) {
@@ -1034,9 +1038,12 @@
             document.getElementById('bank-radio-title').innerText = cfg.bankOptionTitle;
             document.getElementById('bank-radio-desc').innerText = cfg.bankOptionMessage;
             document.getElementById('bank-waiver-badge').innerText = `Save PKR ${cfg.courierServiceCharge}`;
+            document.getElementById('acc-raast-name').innerText = cfg.accountRaastLabel;
             document.getElementById('acc-bank-name').innerText = cfg.accountBankName;
             document.getElementById('acc-title-name').innerText = cfg.accountTitle;
+            document.getElementById('acc-bank-title').innerText = cfg.accountTitle;
             document.getElementById('acc-number-val').innerText = cfg.accountNumber;
+            document.getElementById('acc-iban-val').innerText = cfg.accountIban;
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -1085,15 +1092,13 @@
             const titles = {
                 oils: { title: 'Pure Organic Hair Oils', desc: 'Cold-pressed botanical oils for thick and strong hair growth.' },
                 shampoos: { title: '100% Organic Shampoos', desc: 'Sulfate and paraben-free natural shampoos.' },
-                soaps: { title: 'Pure Organic Herbal Soaps (Made to Order)', desc: 'Pure handmade botanical soaps crafted fresh in multiple sizes — no minimum quantity!' },
+                soaps: { title: 'Pure Organic Herbal Soaps', desc: 'Handmade botanical soaps for glowing, soft, and healthy skin.' },
                 essentials: { title: 'Individual Care Essentials (Made to Order)', desc: 'Freshly crafted Ubtan Powder, Hair Mask & Winter Moisturizer upon order — no minimum quantity!' },
                 bundles: { title: 'Special Offers & Custom Bundle Builder', desc: 'Combine Hair Oil + Shampoo + Organic Soap to build your own bundle and get 5% OFF automatically!' }
             };
             document.getElementById('current-category-title').innerText = titles[tabKey].title;
             document.getElementById('current-category-desc').innerText = titles[tabKey].desc;
-            const showSoapsBanner = tabKey === 'soaps' && isTabEnabled('soaps') && isSectionVisible('soapsBanner');
             const showEssentialsBanner = tabKey === 'essentials' && isTabEnabled('essentials') && isSectionVisible('essentialsBanner');
-            document.getElementById('soaps-moq-banner').classList.toggle('hidden', !showSoapsBanner);
             document.getElementById('essentials-mto-banner').classList.toggle('hidden', !showEssentialsBanner);
             const customBundleSec = document.getElementById('custom-bundle-section');
             const productsGrid = document.getElementById('products-grid');
@@ -1231,7 +1236,7 @@
                     cartActionHtml = `<div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl p-1"><button onclick="updateCartQty('${p.id}', ${nextMinus})" title="${nextMinus === 0 ? 'Remove' : 'Decrease quantity'}" class="w-8 h-8 rounded-lg bg-white text-brand-dark font-bold hover:bg-gray-100 flex items-center justify-center shadow-sm">-</button><span class="font-bold text-brand-dark text-sm">${qty}</span><button onclick="updateCartQty('${p.id}', ${qty + 1})" class="w-8 h-8 rounded-lg bg-white text-brand-dark font-bold hover:bg-gray-100 flex items-center justify-center shadow-sm">+</button></div>`;
                 }
 
-                const noteStyle = p.category === 'essentials' ? 'text-emerald-900 bg-emerald-50 border-emerald-200/90' : 'text-amber-800 bg-amber-50 border-amber-200/80';
+                const noteStyle = 'text-emerald-900 bg-emerald-50 border-emerald-200/90';
 
                 return `
                     <div id="product-card-${p.id}" class="product-card bg-white rounded-2xl p-4 shadow-sm hover:shadow-xl border border-gray-100 flex flex-col justify-between relative">
@@ -1265,7 +1270,7 @@
             document.getElementById('modal-img').src = p.image;
             document.getElementById('modal-desc').innerText = p.desc;
             const moqBox = document.getElementById('modal-moq-note'), mtoText = getMadeToOrderNote(p);
-            if (mtoText) { moqBox.innerText = mtoText; moqBox.className = p.category === 'essentials' ? 'bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold px-3 py-2 rounded-xl' : 'bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold px-3 py-2 rounded-xl'; moqBox.classList.remove('hidden'); }
+            if (mtoText) { moqBox.innerText = mtoText; moqBox.className = 'bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold px-3 py-2 rounded-xl'; moqBox.classList.remove('hidden'); }
             else moqBox.classList.add('hidden');
             const urBox = document.getElementById('modal-desc-ur');
             if (p.desc_ur) { urBox.innerText = p.desc_ur; urBox.classList.remove('hidden'); } else urBox.classList.add('hidden');
@@ -1337,7 +1342,7 @@
                 emptyMsg.classList.add('hidden'); footerSummary.classList.remove('hidden');
                 container.innerHTML = keys.map(id => {
                     const item = cart[id], isCustomBundle = item.id.startsWith('custom-bundle-'), nextMinus = Math.max(0, item.qty - 1);
-                    return `<div class="bg-gray-50 p-3 rounded-xl border border-gray-200 flex flex-col gap-2"><div class="flex items-center justify-between gap-2"><div class="flex items-center space-x-3 flex-1 min-w-0"><div class="w-12 h-12 rounded-lg bg-white border border-gray-200 flex items-center justify-center p-1 flex-shrink-0"><img src="${item.image}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain"></div><div class="min-w-0 flex-1"><h4 class="font-bold text-gray-800 text-xs sm:text-sm ${isCustomBundle ? 'leading-snug' : 'truncate'}">${item.name}</h4><div class="text-xs text-brand-primary font-semibold">PKR ${item.price.toLocaleString()} each</div>${item.category === 'soaps' ? `<div class="text-[10px] text-emerald-700 font-semibold">Made to Order • Fresh Batch (3–4d + 3–7d out-city)</div>` : ''}${item.category === 'essentials' ? `<div class="text-[10px] text-emerald-700 font-semibold">Made to Order • Freshly Prepared (3–4d + 3–7d out-city)</div>` : ''}</div></div><button type="button" onclick="removeFromCart('${item.id}')" class="text-red-600 hover:text-white bg-red-50 hover:bg-red-600 px-2.5 py-1.5 rounded-lg transition text-xs font-bold flex items-center gap-1 flex-shrink-0" title="Remove Item"><i class="fas fa-trash-alt"></i> Delete</button></div><div class="flex items-center justify-between pt-2 border-t border-gray-200/70"><span class="text-xs text-gray-600">Item Total: <strong class="text-brand-dark">PKR ${(item.price * item.qty).toLocaleString()}</strong></span><div class="flex items-center border border-gray-300 rounded-lg bg-white overflow-hidden"><button type="button" onclick="updateCartQty('${item.id}', ${nextMinus})" class="px-2.5 py-1 text-xs font-bold hover:bg-gray-100">-</button><span class="px-3 text-xs font-bold text-brand-dark">${item.qty}</span><button type="button" onclick="updateCartQty('${item.id}', ${item.qty + 1})" class="px-2.5 py-1 text-xs font-bold hover:bg-gray-100">+</button></div></div></div>`;
+                    return `<div class="bg-gray-50 p-3 rounded-xl border border-gray-200 flex flex-col gap-2"><div class="flex items-center justify-between gap-2"><div class="flex items-center space-x-3 flex-1 min-w-0"><div class="w-12 h-12 rounded-lg bg-white border border-gray-200 flex items-center justify-center p-1 flex-shrink-0"><img src="${item.image}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain"></div><div class="min-w-0 flex-1"><h4 class="font-bold text-gray-800 text-xs sm:text-sm ${isCustomBundle ? 'leading-snug' : 'truncate'}">${item.name}</h4><div class="text-xs text-brand-primary font-semibold">PKR ${item.price.toLocaleString()} each</div>${item.category === 'essentials' ? `<div class="text-[10px] text-emerald-700 font-semibold">Made to Order • Freshly Prepared (3–4d + 3–7d out-city)</div>` : ''}</div></div><button type="button" onclick="removeFromCart('${item.id}')" class="text-red-600 hover:text-white bg-red-50 hover:bg-red-600 px-2.5 py-1.5 rounded-lg transition text-xs font-bold flex items-center gap-1 flex-shrink-0" title="Remove Item"><i class="fas fa-trash-alt"></i> Delete</button></div><div class="flex items-center justify-between pt-2 border-t border-gray-200/70"><span class="text-xs text-gray-600">Item Total: <strong class="text-brand-dark">PKR ${(item.price * item.qty).toLocaleString()}</strong></span><div class="flex items-center border border-gray-300 rounded-lg bg-white overflow-hidden"><button type="button" onclick="updateCartQty('${item.id}', ${nextMinus})" class="px-2.5 py-1 text-xs font-bold hover:bg-gray-100">-</button><span class="px-3 text-xs font-bold text-brand-dark">${item.qty}</span><button type="button" onclick="updateCartQty('${item.id}', ${item.qty + 1})" class="px-2.5 py-1 text-xs font-bold hover:bg-gray-100">+</button></div></div></div>`;
                 }).join('');
             }
             const cfg = DELIVERY_AND_PAYMENT_CONFIG, { subtotal, isFreeDelivery, deliveryCharges, courierCharges, grandTotal } = calculateTotals('cod');
@@ -1394,14 +1399,14 @@
             const btn = document.getElementById('place-order-btn'), btnText = document.getElementById('order-btn-text');
             btn.disabled = true; btnText.innerText = 'Saving Order...';
             const cfg = DELIVERY_AND_PAYMENT_CONFIG, totals = calculateTotals(selectedPaymentMethod), itemsText = items.map(i => `${i.name} (x${i.qty})`).join(', '), smartProductType = getSmartProductType();
-            const payload = { orderId: currentOrderId, productType: smartProductType, customerName: name, phone, city, address, orderItems: itemsText, subtotal: totals.subtotal, deliveryCharges: totals.deliveryCharges, courierCharges: totals.courierCharges, paymentMethod: selectedPaymentMethod === 'bank' ? 'Bank Transfer (Advance)' : 'COD (Advance Delivery)', totalPayable: totals.grandTotal, discount: selectedPaymentMethod === 'bank' ? cfg.courierServiceCharge : 0 };
+            const payload = { orderId: currentOrderId, productType: smartProductType, customerName: name, phone, city, address, orderItems: itemsText, subtotal: totals.subtotal, deliveryCharges: totals.deliveryCharges, courierCharges: totals.courierCharges, paymentMethod: selectedPaymentMethod === 'bank' ? 'Bank / Raast Transfer (Advance)' : 'COD (Advance Delivery)', totalPayable: totals.grandTotal, discount: selectedPaymentMethod === 'bank' ? cfg.courierServiceCharge : 0 };
             try { await fetch(GOOGLE_SHEET_API_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); } catch (err) { console.error("Google Sheet Sync Error:", err); }
             let msg = `*NEW ORDER - FANGAM ORGANIC (${currentOrderId})*\n---------------------------------\n*Category:* ${smartProductType}\n*Customer:* ${name}\n*Phone:* ${phone}\n*City:* ${city}\n*Address:* ${address}\n---------------------------------\n*ORDER ITEMS:*\n`;
             items.forEach((i, idx) => { msg += `${idx + 1}. ${i.name} x ${i.qty} = PKR ${(i.price * i.qty).toLocaleString()}\n`; });
             msg += `---------------------------------\n*Items Subtotal:* PKR ${totals.subtotal.toLocaleString()}\n*Delivery Charges (Up to 1 kg):* ${totals.isFreeDelivery ? 'FREE (PKR 0)' : 'PKR ' + totals.deliveryCharges.toLocaleString()}\n`;
-            msg += selectedPaymentMethod === 'bank' ? `*Courier Charges:* PKR 0 (PKR ${cfg.courierServiceCharge} Waived on Bank Transfer)\n` : `*Courier & Dispatch Charges:* PKR ${totals.courierCharges.toLocaleString()}\n`;
+            msg += selectedPaymentMethod === 'bank' ? `*Courier Charges:* PKR 0 (PKR ${cfg.courierServiceCharge} Waived on Bank/Raast Transfer)\n` : `*Courier & Dispatch Charges:* PKR ${totals.courierCharges.toLocaleString()}\n`;
             msg += `*Grand Total:* PKR ${totals.grandTotal.toLocaleString()}\n---------------------------------\n`;
-            msg += selectedPaymentMethod === 'bank' ? `*Payment Method:* Bank / JazzCash / EasyPaisa Transfer\n*Advance Payable Now:* PKR ${totals.advancePayableNow.toLocaleString()}\n*COD on Delivery:* PKR 0 (Paid in Advance)\n` : `*Payment Method:* COD (Advance Delivery Charges)\n*Advance Delivery Payable Now:* PKR ${totals.advancePayableNow.toLocaleString()}\n*Balance Payable on Delivery (COD):* PKR ${totals.codBalanceOnDelivery.toLocaleString()}\n`;
+            msg += selectedPaymentMethod === 'bank' ? `*Payment Method:* Bank / Raast Transfer\n*Advance Payable Now:* PKR ${totals.advancePayableNow.toLocaleString()}\n*COD on Delivery:* PKR 0 (Paid in Advance)\n` : `*Payment Method:* COD (Advance Delivery Charges)\n*Advance Delivery Payable Now:* PKR ${totals.advancePayableNow.toLocaleString()}\n*Balance Payable on Delivery (COD):* PKR ${totals.codBalanceOnDelivery.toLocaleString()}\n`;
             msg += `---------------------------------\n*Dispatch & Delivery Note:* Fresh batch preparation takes 3–4 days. For out-of-city / long-distance delivery, please allow an additional 3–7 days in transit.\nThank you for shopping with Fangam Organic!`;
             cart = {}; saveCartToStorage(); updateCartUI();
             if (currentTab !== 'bundles') renderProducts();
