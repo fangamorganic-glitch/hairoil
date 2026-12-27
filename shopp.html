@@ -400,8 +400,8 @@
     </div>
 
     <!-- Step 2: Checkout, Order Summary & Payment Selection Modal -->
-    <div id="checkout-modal" class="fixed inset-0 bg-black/70 z-50 hidden backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-gray-100 flex flex-col max-h-[92vh]">
+    <div id="checkout-modal" class="fixed inset-0 bg-black/70 z-50 hidden backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-gray-100 flex flex-col max-h-[92vh]">
             <div class="bg-brand-dark text-white p-4 flex items-center justify-between flex-shrink-0">
                 <div class="flex items-center gap-2">
                     <i class="fas fa-shield-alt text-brand-accent"></i>
@@ -546,57 +546,59 @@
                         </div>
                     </label>
 
-                    <!-- Advance Payment Account Info Card (Tap-to-Copy Raast + UBL Bank) -->
-                    <div id="advance-account-card" class="bg-white border border-emerald-200 rounded-2xl p-3.5 text-xs space-y-3 shadow-sm">
+                    <!-- Advance Payment Account Info Card (Full Digits + Friendly Copy Buttons) -->
+                    <div id="advance-account-card" class="bg-white border border-emerald-200 rounded-2xl p-3.5 sm:p-4 text-xs space-y-3 shadow-sm">
                         <div class="flex items-center justify-between border-b border-gray-100 pb-2 flex-wrap gap-1.5">
-                            <span class="font-bold text-brand-dark flex items-center gap-1.5">
+                            <span class="font-bold text-brand-dark text-sm flex items-center gap-1.5">
                                 <i class="fas fa-university text-brand-primary"></i> Advance Payment Account
                             </span>
-                            <span class="text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold px-2.5 py-0.5 rounded-full">
-                                <i class="fas fa-hand-pointer mr-1"></i>Tap number to copy
+                            <span class="text-[10.5px] bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold px-2.5 py-1 rounded-full">
+                                <i class="fas fa-hand-pointer mr-1"></i>Tap Copy button to copy full number
                             </span>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                             <!-- Raast / Wallet Section -->
-                            <div class="bg-gradient-to-br from-emerald-50 to-white border border-emerald-200 rounded-xl p-3 space-y-2 shadow-xs">
-                                <div class="flex items-center justify-between border-b border-emerald-200/80 pb-1.5 gap-1">
-                                    <span class="text-[11px] font-semibold text-gray-600">Wallet / Raast:</span>
-                                    <span class="text-[11px] font-extrabold text-brand-dark bg-emerald-100/80 px-2 py-0.5 rounded-md">EasyPaisa, JazzCash</span>
-                                </div>
-                                <div class="flex justify-between items-center gap-2">
-                                    <span class="text-[11px] text-gray-500">Account Title:</span>
-                                    <span class="font-bold text-gray-800 text-right">Ghulam Ghouse</span>
-                                </div>
-                                <button type="button" onclick="copyAccountNumber('03000634445', 'Raast / Wallet number')" class="w-full bg-white hover:bg-emerald-50 active:scale-[0.99] border border-emerald-300 rounded-lg px-2.5 py-2 flex items-center justify-between gap-2 transition cursor-pointer group">
-                                    <div class="text-left min-w-0">
-                                        <div class="text-[9.5px] uppercase tracking-wider text-gray-400 font-semibold">Account Number</div>
-                                        <div id="acc-number-val" class="font-extrabold text-brand-primary text-xs sm:text-[13px] tracking-wide truncate">03000634445</div>
+                            <div class="bg-gradient-to-br from-emerald-50/90 to-white border border-emerald-200 rounded-xl p-3.5 flex flex-col justify-between gap-3">
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between border-b border-emerald-200/80 pb-1.5 gap-2">
+                                        <span class="text-[11px] font-semibold text-gray-600">Wallet / Raast:</span>
+                                        <span class="text-[11.5px] font-extrabold text-brand-dark bg-emerald-100 px-2.5 py-0.5 rounded-md">EasyPaisa, JazzCash</span>
                                     </div>
-                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold bg-brand-dark text-brand-accent px-2 py-1 rounded-md flex-shrink-0 group-hover:bg-brand-primary group-hover:text-white transition">
-                                        <i class="far fa-copy"></i> Copy
-                                    </span>
+                                    <div class="flex justify-between items-center gap-2">
+                                        <span class="text-[11px] text-gray-500">Account Title:</span>
+                                        <span class="font-bold text-gray-800 text-right">Ghulam Ghouse</span>
+                                    </div>
+                                    <div class="bg-white border border-emerald-200/90 rounded-lg px-3 py-2">
+                                        <div class="text-[9.5px] uppercase tracking-wider text-gray-400 font-semibold">Account Number</div>
+                                        <div id="acc-number-val" class="font-extrabold text-brand-primary text-sm sm:text-base tracking-wider whitespace-nowrap select-all mt-0.5">03000634445</div>
+                                    </div>
+                                </div>
+                                <button type="button" id="copy-btn-wallet" onclick="copyAccountNumber('03000634445', 'Raast / Wallet number', 'copy-btn-wallet')" class="w-full bg-brand-dark hover:bg-brand-primary active:scale-[0.99] text-brand-accent hover:text-white py-2.5 px-3 rounded-xl font-bold text-xs transition flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+                                    <i class="far fa-copy"></i>
+                                    <span>Copy Wallet / Raast Number</span>
                                 </button>
                             </div>
 
                             <!-- UBL Bank Section -->
-                            <div class="bg-gradient-to-br from-amber-50/90 to-white border border-amber-200 rounded-xl p-3 space-y-2 shadow-xs">
-                                <div class="flex items-center justify-between border-b border-amber-200/80 pb-1.5 gap-1">
-                                    <span class="text-[11px] font-semibold text-gray-600">Bank:</span>
-                                    <span class="text-[11px] font-extrabold text-brand-dark bg-amber-100/90 px-2 py-0.5 rounded-md">UBL</span>
-                                </div>
-                                <div class="flex justify-between items-center gap-2">
-                                    <span class="text-[11px] text-gray-500">Account Title:</span>
-                                    <span class="font-bold text-gray-800 text-right">Ghulam Ghouse</span>
-                                </div>
-                                <button type="button" onclick="copyAccountNumber('PK23UNIL0109000204326122', 'UBL IBAN')" class="w-full bg-white hover:bg-amber-50 active:scale-[0.99] border border-amber-300 rounded-lg px-2.5 py-2 flex items-center justify-between gap-2 transition cursor-pointer group">
-                                    <div class="text-left min-w-0">
-                                        <div class="text-[9.5px] uppercase tracking-wider text-gray-400 font-semibold">Account Number (IBAN)</div>
-                                        <div id="acc-iban-val" class="font-extrabold text-brand-primary text-[11px] tracking-tight break-all leading-tight">PK23UNIL0109000204326122</div>
+                            <div class="bg-gradient-to-br from-amber-50/90 to-white border border-amber-200 rounded-xl p-3.5 flex flex-col justify-between gap-3">
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between border-b border-amber-200/80 pb-1.5 gap-2">
+                                        <span class="text-[11px] font-semibold text-gray-600">Bank:</span>
+                                        <span class="text-[11.5px] font-extrabold text-brand-dark bg-amber-100 px-2.5 py-0.5 rounded-md">UBL</span>
                                     </div>
-                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold bg-brand-dark text-brand-accent px-2 py-1 rounded-md flex-shrink-0 group-hover:bg-brand-primary group-hover:text-white transition">
-                                        <i class="far fa-copy"></i> Copy
-                                    </span>
+                                    <div class="flex justify-between items-center gap-2">
+                                        <span class="text-[11px] text-gray-500">Account Title:</span>
+                                        <span class="font-bold text-gray-800 text-right">Ghulam Ghouse</span>
+                                    </div>
+                                    <div class="bg-white border border-amber-200/90 rounded-lg px-3 py-2">
+                                        <div class="text-[9.5px] uppercase tracking-wider text-gray-400 font-semibold">Account Number (IBAN)</div>
+                                        <div id="acc-iban-val" class="font-extrabold text-brand-primary text-[11.5px] sm:text-xs tracking-tight break-all select-all mt-0.5 leading-snug">PK23UNIL0109000204326122</div>
+                                    </div>
+                                </div>
+                                <button type="button" id="copy-btn-iban" onclick="copyAccountNumber('PK23UNIL0109000204326122', 'UBL IBAN', 'copy-btn-iban')" class="w-full bg-brand-dark hover:bg-brand-primary active:scale-[0.99] text-brand-accent hover:text-white py-2.5 px-3 rounded-xl font-bold text-xs transition flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+                                    <i class="far fa-copy"></i>
+                                    <span>Copy UBL IBAN</span>
                                 </button>
                             </div>
                         </div>
@@ -851,9 +853,21 @@
             return ok;
         }
 
-        async function copyAccountNumber(value, label) {
+        async function copyAccountNumber(value, label, btnId) {
             const copied = await copyTextToClipboard(value);
             showShareToast(copied ? `${label} copied: ${value}` : `Tap & hold to copy: ${value}`);
+            const btn = btnId ? document.getElementById(btnId) : null;
+            if (btn) {
+                const origHtml = btn.innerHTML;
+                btn.innerHTML = `<i class="fas fa-check"></i><span>Copied!</span>`;
+                btn.classList.remove('bg-brand-dark', 'text-brand-accent');
+                btn.classList.add('bg-emerald-600', 'text-white');
+                setTimeout(() => {
+                    btn.innerHTML = origHtml;
+                    btn.classList.remove('bg-emerald-600', 'text-white');
+                    btn.classList.add('bg-brand-dark', 'text-brand-accent');
+                }, 1800);
+            }
         }
 
         function drawRoundedRect(ctx, x, y, w, h, r) {
@@ -1348,7 +1362,7 @@
                 emptyMsg.classList.add('hidden'); footerSummary.classList.remove('hidden');
                 container.innerHTML = keys.map(id => {
                     const item = cart[id], isCustomBundle = item.id.startsWith('custom-bundle-'), nextMinus = Math.max(0, item.qty - 1);
-                    return `<div class="bg-gray-50 p-3 rounded-xl border border-gray-200 flex flex-col gap-2"><div class="flex items-center justify-between gap-2"><div class="flex items-center space-x-3 flex-1 min-w-0"><div class="w-12 h-12 rounded-lg bg-white border border-gray-200 flex items-center justify-center p-1 flex-shrink-0"><img src="${item.image}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain"></div><div class="min-w-0 flex-1"><h4 class="font-bold text-gray-800 text-xs sm:text-sm ${isCustomBundle ? 'leading-snug' : 'truncate'}">${item.name}</h4><div class="text-xs text-brand-primary font-semibold">PKR ${item.price.toLocaleString()} each</div>${item.category === 'essentials' ? `<div class="text-[10px] text-emerald-700 font-semibold">Made to Order • No Minimum Quantity</div>` : ''}</div></div><button type="button" onclick="removeFromCart('${item.id}')" class="text-red-600 hover:text-white bg-red-50 hover:bg-red-600 px-2.5 py-1.5 rounded-lg transition text-xs font-bold flex items-center gap-1 flex-shrink-0" title="Remove Item"><i class="fas fa-trash-alt"></i> Delete</button></div><div class="flex items-center justify-between pt-2 border-t border-gray-200/70"><span class="text-xs text-gray-600">Item Total: <strong class="text-brand-dark">PKR ${(item.price * item.qty).toLocaleString()}</strong></span><div class="flex items-center border border-gray-300 rounded-lg bg-white overflow-hidden"><button type="button" onclick="updateCartQty('${item.id}', ${nextMinus})" class="px-2.5 py-1 text-xs font-bold hover:bg-gray-100">-</button><span class="px-3 text-xs font-bold text-brand-dark">${item.qty}</span><button type="button" onclick="updateCartQty('${item.id}', ${item.qty + 1})" class="px-2.5 py-1 text-xs font-bold hover:bg-gray-100">+</button></div></div></div>`;
+                    return `<div class="bg-gray-50 p-3 rounded-xl border border-gray-200 flex flex-col gap-2"><div class="flex items-center justify-between gap-2"><div class="flex items-center space-x-3 flex-1 min-w-0"><div class="w-12 h-12 rounded-lg bg-white border border-gray-200 flex items-center justify-center p-1 flex-shrink-0"><img src="${item.image}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain"></div><div class="min-w-0 flex-1"><h4 class="font-bold text-gray-800 text-xs sm:text-sm ${isCustomBundle ? 'leading-snug' : 'truncate'}">${item.name}</h4><div class="text-xs text-brand-primary font-semibold">PKR ${item.price.toLocaleString()} each</div>${item.category === 'essentials' ? `<div class="text-[10px] text-emerald-700 font-semibold">Made to Order • No Minimum Quantity</div>` : ''}</div></div><button type="button" onclick="removeFromCart('${item.id}')" class="text-red-600 hover:text-white bg-red-50 hover:bg-red-600 px-2.5 py-1.5 rounded-lg transition text-xs font-bold flex items-center gap-1 flex-shrink-0" title="Remove Item"><i class="fas fa-trash-alt"></i> Delete</button></div><div class="flex items-center justify-between pt-2 border-t border-gray-200/70"><span class="text-xs text-gray-600">Item Total: <strong class="text-brand-dark">PKR ${(item.price * item.qty).toLocaleString()}</strong></span><div class="flex items-center border border-gray-300 rounded-lg bg-white overflow-hidden"><button type="button" onclick="updateCartQty('${item.id}', ${nextMinus})" class="px-2.5 py-1 text-xs font-bold hover:bg-gray-100">-</button><span class="px-3 text-xs font-bold text-brand-dark">${item.qty}</span><button type="button" onclick="updateCartQty('${item.id}', ${qty + 1})" class="px-2.5 py-1 text-xs font-bold hover:bg-gray-100">+</button></div></div></div>`;
                 }).join('');
             }
             const cfg = DELIVERY_AND_PAYMENT_CONFIG, { subtotal, isFreeDelivery, deliveryCharges, courierCharges, grandTotal } = calculateTotals('cod');
