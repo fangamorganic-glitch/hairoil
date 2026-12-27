@@ -65,7 +65,7 @@
 </head>
 <body class="text-gray-800 antialiased pb-24">
 
-    <!-- Share Toast Notification -->
+    <!-- Share / Copy Toast Notification -->
     <div id="share-toast" class="fixed top-20 right-4 z-[60] hidden bg-brand-dark text-brand-accent border border-brand-accent/50 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2">
         <i class="fas fa-check-circle"></i>
         <span id="share-toast-text">Product link copied!</span>
@@ -384,7 +384,7 @@
                     </div>
                     <div class="text-[11px] text-emerald-700 font-medium flex items-center gap-1 pt-0.5">
                         <i class="fas fa-tag text-emerald-600"></i>
-                        <span id="cart-bank-save-hint">Select Bank Transfer on next step to waive PKR 75 courier charges!</span>
+                        <span id="cart-bank-save-hint">Select Bank / Raast Transfer on next step to waive PKR 75 courier charges!</span>
                     </div>
                     <div id="free-delivery-row" class="text-emerald-700 font-bold hidden pt-1">
                         🎉 Congratulations! You unlocked FREE Delivery all over Pakistan!
@@ -494,7 +494,7 @@
                             <input type="radio" name="payment_method" value="cod" checked onchange="handlePaymentMethodChange()" class="mt-1 accent-brand-primary w-4 h-4 cursor-pointer">
                             <div class="flex-1">
                                 <div class="flex items-center justify-between flex-wrap gap-1">
-                                    <span class="font-bold text-sm text-brand-dark" id="cod-radio-title">COD (Delivery Charges in Advance)</span>
+                                    <span class="font-bold text-sm text-brand-dark" id="cod-radio-title">COD (Cash on Delivery)</span>
                                     <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Advance Delivery Required</span>
                                 </div>
                                 <p id="cod-radio-desc" class="text-xs text-gray-600 mt-1 leading-relaxed"></p>
@@ -519,7 +519,7 @@
                         </div>
                     </label>
 
-                    <!-- Option B: Bank / Online Transfer -->
+                    <!-- Option B: Bank / Raast Transfer -->
                     <label id="label-pay-bank" class="block bg-white border border-gray-300 rounded-xl p-3.5 cursor-pointer transition">
                         <div class="flex items-start gap-2.5">
                             <input type="radio" name="payment_method" value="bank" onchange="handlePaymentMethodChange()" class="mt-1 accent-brand-primary w-4 h-4 cursor-pointer">
@@ -546,46 +546,58 @@
                         </div>
                     </label>
 
-                    <!-- Advance Payment Account Info Card (Raast + UBL Bank) -->
-                    <div id="advance-account-card" class="bg-white border border-emerald-200 rounded-xl p-3 text-xs space-y-2.5 shadow-sm">
-                        <div class="flex items-center justify-between border-b border-gray-100 pb-1.5 flex-wrap gap-1">
+                    <!-- Advance Payment Account Info Card (Tap-to-Copy Raast + UBL Bank) -->
+                    <div id="advance-account-card" class="bg-white border border-emerald-200 rounded-2xl p-3.5 text-xs space-y-3 shadow-sm">
+                        <div class="flex items-center justify-between border-b border-gray-100 pb-2 flex-wrap gap-1.5">
                             <span class="font-bold text-brand-dark flex items-center gap-1.5">
                                 <i class="fas fa-university text-brand-primary"></i> Advance Payment Account
                             </span>
-                            <span class="text-[10px] bg-brand-accent/20 text-brand-dark font-bold px-2 py-0.5 rounded">Send Screenshot on WhatsApp</span>
+                            <span class="text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold px-2.5 py-0.5 rounded-full">
+                                <i class="fas fa-hand-pointer mr-1"></i>Tap number to copy
+                            </span>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <!-- Raast Section -->
-                            <div class="bg-emerald-50/70 border border-emerald-200/90 rounded-lg p-2.5 space-y-1">
-                                <div class="flex justify-between items-center border-b border-emerald-200/70 pb-1">
-                                    <span class="text-gray-600 font-medium">Wallet / Raast:</span>
-                                    <span id="acc-raast-name" class="font-extrabold text-brand-dark">Easypaisa/Jazzcash</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Raast / Wallet Section -->
+                            <div class="bg-gradient-to-br from-emerald-50 to-white border border-emerald-200 rounded-xl p-3 space-y-2 shadow-xs">
+                                <div class="flex items-center justify-between border-b border-emerald-200/80 pb-1.5 gap-1">
+                                    <span class="text-[11px] font-semibold text-gray-600">Wallet / Raast:</span>
+                                    <span class="text-[11px] font-extrabold text-brand-dark bg-emerald-100/80 px-2 py-0.5 rounded-md">EasyPaisa, JazzCash</span>
                                 </div>
-                                <div class="flex justify-between gap-2">
-                                    <span class="text-gray-500">Account Title:</span>
-                                    <span id="acc-title-name" class="font-bold text-gray-800 text-right">Ghulam Ghouse</span>
+                                <div class="flex justify-between items-center gap-2">
+                                    <span class="text-[11px] text-gray-500">Account Title:</span>
+                                    <span class="font-bold text-gray-800 text-right">Ghulam Ghouse</span>
                                 </div>
-                                <div class="flex justify-between gap-2">
-                                    <span class="text-gray-500">Account Number:</span>
-                                    <span id="acc-number-val" class="font-extrabold text-brand-primary tracking-wide text-right">03000634445</span>
-                                </div>
+                                <button type="button" onclick="copyAccountNumber('03000634445', 'Raast / Wallet number')" class="w-full bg-white hover:bg-emerald-50 active:scale-[0.99] border border-emerald-300 rounded-lg px-2.5 py-2 flex items-center justify-between gap-2 transition cursor-pointer group">
+                                    <div class="text-left min-w-0">
+                                        <div class="text-[9.5px] uppercase tracking-wider text-gray-400 font-semibold">Account Number</div>
+                                        <div id="acc-number-val" class="font-extrabold text-brand-primary text-xs sm:text-[13px] tracking-wide truncate">03000634445</div>
+                                    </div>
+                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold bg-brand-dark text-brand-accent px-2 py-1 rounded-md flex-shrink-0 group-hover:bg-brand-primary group-hover:text-white transition">
+                                        <i class="far fa-copy"></i> Copy
+                                    </span>
+                                </button>
                             </div>
 
                             <!-- UBL Bank Section -->
-                            <div class="bg-amber-50/70 border border-amber-200/90 rounded-lg p-2.5 space-y-1">
-                                <div class="flex justify-between items-center border-b border-amber-200/70 pb-1">
-                                    <span class="text-gray-600 font-medium">Bank:</span>
-                                    <span id="acc-bank-name" class="font-extrabold text-brand-dark">UBL</span>
+                            <div class="bg-gradient-to-br from-amber-50/90 to-white border border-amber-200 rounded-xl p-3 space-y-2 shadow-xs">
+                                <div class="flex items-center justify-between border-b border-amber-200/80 pb-1.5 gap-1">
+                                    <span class="text-[11px] font-semibold text-gray-600">Bank:</span>
+                                    <span class="text-[11px] font-extrabold text-brand-dark bg-amber-100/90 px-2 py-0.5 rounded-md">UBL</span>
                                 </div>
-                                <div class="flex justify-between gap-2">
-                                    <span class="text-gray-500">Account Title:</span>
-                                    <span id="acc-bank-title" class="font-bold text-gray-800 text-right">Ghulam Ghouse</span>
+                                <div class="flex justify-between items-center gap-2">
+                                    <span class="text-[11px] text-gray-500">Account Title:</span>
+                                    <span class="font-bold text-gray-800 text-right">Ghulam Ghouse</span>
                                 </div>
-                                <div class="flex justify-between gap-2">
-                                    <span class="text-gray-500">Account Number:</span>
-                                    <span id="acc-iban-val" class="font-extrabold text-brand-primary tracking-tight text-right break-all">PK23UNIL0109000204326122</span>
-                                </div>
+                                <button type="button" onclick="copyAccountNumber('PK23UNIL0109000204326122', 'UBL IBAN')" class="w-full bg-white hover:bg-amber-50 active:scale-[0.99] border border-amber-300 rounded-lg px-2.5 py-2 flex items-center justify-between gap-2 transition cursor-pointer group">
+                                    <div class="text-left min-w-0">
+                                        <div class="text-[9.5px] uppercase tracking-wider text-gray-400 font-semibold">Account Number (IBAN)</div>
+                                        <div id="acc-iban-val" class="font-extrabold text-brand-primary text-[11px] tracking-tight break-all leading-tight">PK23UNIL0109000204326122</div>
+                                    </div>
+                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold bg-brand-dark text-brand-accent px-2 py-1 rounded-md flex-shrink-0 group-hover:bg-brand-primary group-hover:text-white transition">
+                                        <i class="far fa-copy"></i> Copy
+                                    </span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -693,17 +705,17 @@
         const DELIVERY_AND_PAYMENT_CONFIG = {
             deliveryChargeUpTo1Kg: 260,
             deliveryLabel: 'Delivery Charges (Up to 1 kg)',
-            deliverySubNote: 'Standard rate up to 1 kg parcel weight (3–4d prep + 3–7d for out-of-city delivery)',
+            deliverySubNote: 'Standard rate up to 1 kg parcel weight (+3–7 days for out-of-city delivery)',
             courierServiceCharge: 75,
             courierLabel: 'Courier & Dispatch Charges',
-            courierSubNote: 'COD courier handling charges (waived on advance Bank/Raast payment)',
+            courierSubNote: 'COD courier handling charges (waived on advance Bank / Raast payment)',
             freeDeliveryThreshold: 5000,
-            cartNoticeMessage: 'Important Notice: Fresh batch prep takes 3–4 days (+3–7 days for out-of-city/long-distance delivery). For COD, advance delivery charges (PKR 260 up to 1 kg) apply; Bank Transfer waives PKR 75 courier charges.',
+            cartNoticeMessage: 'Important Notice: For COD, advance delivery charges (PKR 260 up to 1 kg) apply; Bank / Raast Transfer waives PKR 75 courier charges.',
             codOptionTitle: 'COD (Cash on Delivery)',
-            codOptionMessage: 'Advance delivery charges must be paid first via Raast or UBL Bank Transfer. Remaining amount is paid on delivery. Fresh prep: 3–4 days (+3–7 days for out-of-city delivery).',
+            codOptionMessage: 'Advance delivery charges must be paid first via Raast (EasyPaisa, JazzCash) or UBL Bank Transfer. Remaining amount is paid on delivery.',
             bankOptionTitle: 'Bank / Raast Transfer',
-            bankOptionMessage: 'Pay via UBL Bank or Raast in advance — PKR 75 courier charges are waived automatically. Fresh prep: 3–4 days (+3–7 days for out-of-city delivery).',
-            accountRaastLabel: 'Raast',
+            bankOptionMessage: 'Pay via Raast (EasyPaisa, JazzCash) or UBL Bank Transfer in advance — PKR 75 courier charges are waived automatically.',
+            accountRaastLabel: 'EasyPaisa, JazzCash',
             accountBankName: 'UBL',
             accountTitle: 'Ghulam Ghouse',
             accountNumber: '03000634445',
@@ -837,6 +849,11 @@
             const ok = document.execCommand('copy');
             document.body.removeChild(ta);
             return ok;
+        }
+
+        async function copyAccountNumber(value, label) {
+            const copied = await copyTextToClipboard(value);
+            showShareToast(copied ? `${label} copied: ${value}` : `Tap & hold to copy: ${value}`);
         }
 
         function drawRoundedRect(ctx, x, y, w, h, r) {
@@ -986,10 +1003,7 @@
                 try {
                     const cardFile = await buildWhatsAppStatusCardFile(product);
                     if (navigator.canShare && navigator.canShare({ files: [cardFile] })) {
-                        await navigator.share({
-                            text: shareUrl,
-                            files: [cardFile]
-                        });
+                        await navigator.share({ text: shareUrl, files: [cardFile] });
                         showShareToast('Shared with status card & link!');
                         return;
                     }
@@ -1028,7 +1042,7 @@
             document.getElementById('cart-notice-text').innerText = cfg.cartNoticeMessage;
             document.getElementById('cart-delivery-label').innerText = `${cfg.deliveryLabel}:`;
             document.getElementById('cart-courier-label').innerText = `${cfg.courierLabel}:`;
-            document.getElementById('cart-bank-save-hint').innerText = `Select Bank Transfer on next step to deduct PKR ${cfg.courierServiceCharge} courier charges!`;
+            document.getElementById('cart-bank-save-hint').innerText = `Select Bank / Raast Transfer on next step to deduct PKR ${cfg.courierServiceCharge} courier charges!`;
             document.getElementById('summary-delivery-title').innerText = cfg.deliveryLabel;
             document.getElementById('summary-delivery-note').innerText = cfg.deliverySubNote;
             document.getElementById('summary-courier-title').innerText = cfg.courierLabel;
@@ -1038,10 +1052,6 @@
             document.getElementById('bank-radio-title').innerText = cfg.bankOptionTitle;
             document.getElementById('bank-radio-desc').innerText = cfg.bankOptionMessage;
             document.getElementById('bank-waiver-badge').innerText = `Save PKR ${cfg.courierServiceCharge}`;
-            document.getElementById('acc-raast-name').innerText = cfg.accountRaastLabel;
-            document.getElementById('acc-bank-name').innerText = cfg.accountBankName;
-            document.getElementById('acc-title-name').innerText = cfg.accountTitle;
-            document.getElementById('acc-bank-title').innerText = cfg.accountTitle;
             document.getElementById('acc-number-val').innerText = cfg.accountNumber;
             document.getElementById('acc-iban-val').innerText = cfg.accountIban;
         }
@@ -1065,9 +1075,7 @@
             if (!productId) return;
             const product = allProducts.find(p => p.id === productId && isItemVisible(p.id));
             if (!product) return;
-            if (isTabEnabled(product.category)) {
-                switchTab(product.category, false);
-            }
+            if (isTabEnabled(product.category)) switchTab(product.category, false);
             setTimeout(() => openProductModal(product.id), 120);
         }
 
@@ -1227,11 +1235,9 @@
                 const imgLoading = idx < 4 ? 'eager' : 'lazy';
 
                 let cartActionHtml = '';
-                if (!available) {
-                    cartActionHtml = renderStatusBadgeButton(p.id, 'py-2.5 text-sm');
-                } else if (qty === 0) {
-                    cartActionHtml = `<button onclick="updateCartQty('${p.id}', 1)" class="w-full bg-brand-primary hover:bg-brand-dark text-white text-sm font-semibold py-2.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2"><i class="fas fa-plus text-xs"></i> Add to Cart</button>`;
-                } else {
+                if (!available) cartActionHtml = renderStatusBadgeButton(p.id, 'py-2.5 text-sm');
+                else if (qty === 0) cartActionHtml = `<button onclick="updateCartQty('${p.id}', 1)" class="w-full bg-brand-primary hover:bg-brand-dark text-white text-sm font-semibold py-2.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2"><i class="fas fa-plus text-xs"></i> Add to Cart</button>`;
+                else {
                     const nextMinus = Math.max(0, qty - 1);
                     cartActionHtml = `<div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl p-1"><button onclick="updateCartQty('${p.id}', ${nextMinus})" title="${nextMinus === 0 ? 'Remove' : 'Decrease quantity'}" class="w-8 h-8 rounded-lg bg-white text-brand-dark font-bold hover:bg-gray-100 flex items-center justify-center shadow-sm">-</button><span class="font-bold text-brand-dark text-sm">${qty}</span><button onclick="updateCartQty('${p.id}', ${qty + 1})" class="w-8 h-8 rounded-lg bg-white text-brand-dark font-bold hover:bg-gray-100 flex items-center justify-center shadow-sm">+</button></div>`;
                 }
@@ -1342,7 +1348,7 @@
                 emptyMsg.classList.add('hidden'); footerSummary.classList.remove('hidden');
                 container.innerHTML = keys.map(id => {
                     const item = cart[id], isCustomBundle = item.id.startsWith('custom-bundle-'), nextMinus = Math.max(0, item.qty - 1);
-                    return `<div class="bg-gray-50 p-3 rounded-xl border border-gray-200 flex flex-col gap-2"><div class="flex items-center justify-between gap-2"><div class="flex items-center space-x-3 flex-1 min-w-0"><div class="w-12 h-12 rounded-lg bg-white border border-gray-200 flex items-center justify-center p-1 flex-shrink-0"><img src="${item.image}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain"></div><div class="min-w-0 flex-1"><h4 class="font-bold text-gray-800 text-xs sm:text-sm ${isCustomBundle ? 'leading-snug' : 'truncate'}">${item.name}</h4><div class="text-xs text-brand-primary font-semibold">PKR ${item.price.toLocaleString()} each</div>${item.category === 'essentials' ? `<div class="text-[10px] text-emerald-700 font-semibold">Made to Order • Freshly Prepared (3–4d + 3–7d out-city)</div>` : ''}</div></div><button type="button" onclick="removeFromCart('${item.id}')" class="text-red-600 hover:text-white bg-red-50 hover:bg-red-600 px-2.5 py-1.5 rounded-lg transition text-xs font-bold flex items-center gap-1 flex-shrink-0" title="Remove Item"><i class="fas fa-trash-alt"></i> Delete</button></div><div class="flex items-center justify-between pt-2 border-t border-gray-200/70"><span class="text-xs text-gray-600">Item Total: <strong class="text-brand-dark">PKR ${(item.price * item.qty).toLocaleString()}</strong></span><div class="flex items-center border border-gray-300 rounded-lg bg-white overflow-hidden"><button type="button" onclick="updateCartQty('${item.id}', ${nextMinus})" class="px-2.5 py-1 text-xs font-bold hover:bg-gray-100">-</button><span class="px-3 text-xs font-bold text-brand-dark">${item.qty}</span><button type="button" onclick="updateCartQty('${item.id}', ${item.qty + 1})" class="px-2.5 py-1 text-xs font-bold hover:bg-gray-100">+</button></div></div></div>`;
+                    return `<div class="bg-gray-50 p-3 rounded-xl border border-gray-200 flex flex-col gap-2"><div class="flex items-center justify-between gap-2"><div class="flex items-center space-x-3 flex-1 min-w-0"><div class="w-12 h-12 rounded-lg bg-white border border-gray-200 flex items-center justify-center p-1 flex-shrink-0"><img src="${item.image}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain"></div><div class="min-w-0 flex-1"><h4 class="font-bold text-gray-800 text-xs sm:text-sm ${isCustomBundle ? 'leading-snug' : 'truncate'}">${item.name}</h4><div class="text-xs text-brand-primary font-semibold">PKR ${item.price.toLocaleString()} each</div>${item.category === 'essentials' ? `<div class="text-[10px] text-emerald-700 font-semibold">Made to Order • No Minimum Quantity</div>` : ''}</div></div><button type="button" onclick="removeFromCart('${item.id}')" class="text-red-600 hover:text-white bg-red-50 hover:bg-red-600 px-2.5 py-1.5 rounded-lg transition text-xs font-bold flex items-center gap-1 flex-shrink-0" title="Remove Item"><i class="fas fa-trash-alt"></i> Delete</button></div><div class="flex items-center justify-between pt-2 border-t border-gray-200/70"><span class="text-xs text-gray-600">Item Total: <strong class="text-brand-dark">PKR ${(item.price * item.qty).toLocaleString()}</strong></span><div class="flex items-center border border-gray-300 rounded-lg bg-white overflow-hidden"><button type="button" onclick="updateCartQty('${item.id}', ${nextMinus})" class="px-2.5 py-1 text-xs font-bold hover:bg-gray-100">-</button><span class="px-3 text-xs font-bold text-brand-dark">${item.qty}</span><button type="button" onclick="updateCartQty('${item.id}', ${item.qty + 1})" class="px-2.5 py-1 text-xs font-bold hover:bg-gray-100">+</button></div></div></div>`;
                 }).join('');
             }
             const cfg = DELIVERY_AND_PAYMENT_CONFIG, { subtotal, isFreeDelivery, deliveryCharges, courierCharges, grandTotal } = calculateTotals('cod');
@@ -1406,8 +1412,8 @@
             msg += `---------------------------------\n*Items Subtotal:* PKR ${totals.subtotal.toLocaleString()}\n*Delivery Charges (Up to 1 kg):* ${totals.isFreeDelivery ? 'FREE (PKR 0)' : 'PKR ' + totals.deliveryCharges.toLocaleString()}\n`;
             msg += selectedPaymentMethod === 'bank' ? `*Courier Charges:* PKR 0 (PKR ${cfg.courierServiceCharge} Waived on Bank/Raast Transfer)\n` : `*Courier & Dispatch Charges:* PKR ${totals.courierCharges.toLocaleString()}\n`;
             msg += `*Grand Total:* PKR ${totals.grandTotal.toLocaleString()}\n---------------------------------\n`;
-            msg += selectedPaymentMethod === 'bank' ? `*Payment Method:* Bank / Raast Transfer\n*Advance Payable Now:* PKR ${totals.advancePayableNow.toLocaleString()}\n*COD on Delivery:* PKR 0 (Paid in Advance)\n` : `*Payment Method:* COD (Advance Delivery Charges)\n*Advance Delivery Payable Now:* PKR ${totals.advancePayableNow.toLocaleString()}\n*Balance Payable on Delivery (COD):* PKR ${totals.codBalanceOnDelivery.toLocaleString()}\n`;
-            msg += `---------------------------------\n*Dispatch & Delivery Note:* Fresh batch preparation takes 3–4 days. For out-of-city / long-distance delivery, please allow an additional 3–7 days in transit.\nThank you for shopping with Fangam Organic!`;
+            msg += selectedPaymentMethod === 'bank' ? `*Payment Method:* Bank / Raast (EasyPaisa, JazzCash) Transfer\n*Advance Payable Now:* PKR ${totals.advancePayableNow.toLocaleString()}\n*COD on Delivery:* PKR 0 (Paid in Advance)\n` : `*Payment Method:* COD (Advance Delivery Charges)\n*Advance Delivery Payable Now:* PKR ${totals.advancePayableNow.toLocaleString()}\n*Balance Payable on Delivery (COD):* PKR ${totals.codBalanceOnDelivery.toLocaleString()}\n`;
+            msg += `---------------------------------\nThank you for shopping with Fangam Organic!`;
             cart = {}; saveCartToStorage(); updateCartUI();
             if (currentTab !== 'bundles') renderProducts();
             currentOrderId = generateOrderId(); document.getElementById('active-order-id-label').innerText = currentOrderId;
