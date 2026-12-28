@@ -156,7 +156,7 @@
 
     #location-status {
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       color: var(--gold-light);
       margin-bottom: 22px;
       min-height: 22px;
@@ -639,9 +639,9 @@
       return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     }
 
-    function formatDistance(km) {
-      if (km < 1) return `${Math.round(km * 1000)} m away from you`;
-      return `${km.toFixed(1)} km away from you`;
+    function formatDistanceShort(km) {
+      if (km < 1) return `${Math.round(km * 1000)} m`;
+      return `${km.toFixed(1)} km`;
     }
 
     function getDirectionsUrl(store) {
@@ -684,7 +684,7 @@
 
             ${
               typeof store.distance === "number"
-                ? `<span class="distance-pill">📍 ${formatDistance(store.distance)}</span>`
+                ? `<span class="distance-pill">📍 ${formatDistanceShort(store.distance)}</span>`
                 : ""
             }
 
@@ -721,17 +721,16 @@
 
     function detectLocationAndSort() {
       if (!navigator.geolocation) {
-        statusEl.textContent = "Your browser does not support automatic location detection.";
+        statusEl.textContent = "Location detection is not supported on this device.";
         return;
       }
 
-      statusEl.textContent = "Detecting fresh GPS location to show the nearest store first...";
+      statusEl.textContent = "Finding nearest store...";
 
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const userLat = pos.coords.latitude;
           const userLng = pos.coords.longitude;
-          const accuracy = Math.round(pos.coords.accuracy || 0);
 
           userCoords = { lat: userLat, lng: userLng };
           hasUserLocation = true;
@@ -746,20 +745,12 @@
             })
             .sort((a, b) => a.distance - b.distance);
 
-          const accText = accuracy > 0 ? ` (±${accuracy}m)` : "";
-          statusEl.textContent =
-            `Your GPS: ${userLat.toFixed(5)}, ${userLng.toFixed(5)}${accText} — ` +
-            `Nearest: "${currentStores[0].name}" (${formatDistance(currentStores[0].distance)})`;
+          const nearest = currentStores[0];
+          statusEl.textContent = `${nearest.name} is nearest to you (${formatDistanceShort(nearest.distance)})`;
           filterAndRender();
         },
-        (err) => {
-          const reason =
-            err.code === 1
-              ? "Location permission denied."
-              : err.code === 3
-              ? "GPS timed out — try outdoors or tap Find Nearest Store again."
-              : "Could not read GPS location.";
-          statusEl.textContent = `${reason} You can still browse or search stores below.`;
+        () => {
+          statusEl.textContent = "Turn on location to see the nearest store first.";
         },
         { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
       );
