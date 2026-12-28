@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Our Stores | Fangam Organic</title>
-  <meta name="description" content="Find Fangam Organic offline stores and stockists near you in Sialkot, Gondal, Dallewali, Rum, and Kotli Loharan." />
+  <meta name="description" content="Find Fangam Organic offline stores and stockists near you in Sialkot, Gondal, Dallewali, Rum, Kotli Loharan, and Gujrat." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet" />
@@ -40,9 +40,9 @@
     /* Header */
     .brand-header {
       text-align: center;
-      padding: 28px 16px 18px;
+      padding: 24px 16px 16px;
       border-bottom: 1px solid var(--border-gold);
-      background: rgba(7, 25, 18, 0.85);
+      background: rgba(7, 25, 18, 0.9);
       backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
@@ -67,14 +67,14 @@
     /* Hero Section */
     .hero {
       text-align: center;
-      padding: 36px 10px 26px;
+      padding: 34px 10px 24px;
     }
 
     .hero h1 {
       font-family: 'Cinzel', serif;
       font-size: clamp(1.8rem, 4vw, 2.6rem);
       color: var(--gold-light);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero .urdu-sub {
@@ -82,7 +82,7 @@
       font-size: 1.05rem;
       color: var(--text-muted);
       line-height: 2;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       direction: rtl;
     }
 
@@ -93,7 +93,7 @@
       gap: 12px;
       justify-content: center;
       align-items: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .btn-locate {
@@ -115,6 +115,27 @@
     .btn-locate:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-apply {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .btn-apply:hover {
+      background: var(--gold);
+      color: #071912;
+      transform: translateY(-2px);
     }
 
     .search-input {
@@ -186,8 +207,30 @@
       letter-spacing: 0.8px;
       padding: 4px 10px;
       border-radius: 999px;
-      z-index: 2;
+      z-index: 3;
       text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    /* Optional Store Image */
+    .store-img-wrap {
+      width: 100%;
+      height: 165px;
+      overflow: hidden;
+      background: #05120d;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .store-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .store-card:hover .store-img-wrap img {
+      transform: scale(1.04);
     }
 
     .card-body {
@@ -292,6 +335,113 @@
       border: 1px solid var(--border-gold);
     }
 
+    /* Modal Popup (Apply for Store) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #0c261c;
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 480px;
+      padding: 24px 20px;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--gold-light);
+      font-size: 1.6rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-box h2 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-box .modal-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold) 0%, #b58d22 100%);
+      color: #071912;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.95;
+    }
+
     /* Footer */
     .footer-note {
       text-align: center;
@@ -326,6 +476,9 @@
         <button id="locate-btn" class="btn-locate" type="button">
           📍 Find Nearest Store
         </button>
+        <button id="open-apply-btn" class="btn-apply" type="button">
+          🏪 Apply for Store
+        </button>
         <input
           type="text"
           id="search-input"
@@ -341,17 +494,77 @@
 
     <footer class="footer-note">
       Want to become an authorized Fangam Organic stockist?<br />
-      Contact us on WhatsApp: <a href="https://wa.me/923000634445" target="_blank" rel="noopener">0300-0634445</a>
+      Contact us on WhatsApp: <a href="https://wa.me/923000634445" target="_blank" rel="noopener">0300-0634445</a> |
+      Email: <a href="mailto:fangamorganic@gmail.com">fangamorganic@gmail.com</a>
     </footer>
   </main>
 
+  <!-- Apply for Store Modal -->
+  <div id="apply-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box">
+      <button id="close-apply-btn" class="modal-close" type="button" aria-label="Close">&times;</button>
+      <h2>Apply for Store</h2>
+      <p class="modal-sub">
+        Become an authorized Fangam Organic stockist. Fill out the details below and submit via WhatsApp or Email.
+      </p>
+
+      <form id="apply-form">
+        <div class="form-group">
+          <label for="app-store-name">Store Name *</label>
+          <input type="text" id="app-store-name" required placeholder="e.g. Al-Noor Cosmetics" />
+        </div>
+
+        <div class="form-group">
+          <label for="app-owner-name">Your Name / Contact Person *</label>
+          <input type="text" id="app-owner-name" required placeholder="e.g. Muhammad Usman" />
+        </div>
+
+        <div class="form-group">
+          <label for="app-city">City / Village / Area *</label>
+          <input type="text" id="app-city" required placeholder="e.g. Sialkot / Gujrat" />
+        </div>
+
+        <div class="form-group">
+          <label for="app-address">Complete Address *</label>
+          <textarea id="app-address" rows="2" required placeholder="Shop #, Main Bazaar, Road..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="app-map-link">Google Maps Link (Optional)</label>
+          <input type="url" id="app-map-link" placeholder="https://maps.google.com/..." />
+        </div>
+
+        <div class="form-group">
+          <label for="app-phone">Mobile / WhatsApp Number</label>
+          <input type="tel" id="app-phone" placeholder="0300-XXXXXXX" />
+        </div>
+
+        <div class="form-group">
+          <label for="app-email">Email Address</label>
+          <input type="email" id="app-email" placeholder="name@example.com" />
+        </div>
+
+        <p class="form-hint">
+          * موبائل نمبر دینے پر درخواست WhatsApp (0300-0634445) پر جائے گی، اور صرف ای میل دینے پر Gmail (fangamorganic@gmail.com) پر کھلے گی۔
+        </p>
+
+        <button type="submit" class="btn-submit">Submit Store Application</button>
+      </form>
+    </div>
+  </div>
+
   <script>
     /**
-     * ===========================================================
-     * نیا اسٹور شامل کرنے کے لیے نیچے سے ایک { ... } بلاک کاپی کر کے
-     * آخر میں پیسٹ کریں اور نام، نمبر، اور lat/lng تبدیل کر دیں۔
-     * اگر contactPerson خالی چھوڑنا ہو تو "" رہنے دیں۔
-     * ===========================================================
+     * =====================================================================
+     * نیا اسٹور شامل کرنے کے لیے نیچے سے ایک { ... } بلاک کاپی کر کے آخر میں
+     * پیسٹ کریں۔
+     *
+     * imageUrl: یہاں گوگل ڈرائیو کا ڈائریکٹ لنک لگائیں جیسے:
+     *           "https://lh3.googleusercontent.com/d/FILE_ID"
+     *           اگر تصویر نہیں لگانی تو "" (خالی) چھوڑ دیں۔
+     *
+     * contactPerson: اگر نام نہیں دکھانا تو "" (خالی) چھوڑ دیں۔
+     * =====================================================================
      */
     const storesData = [
       {
@@ -360,6 +573,7 @@
         address: "Main Bazaar, Village & Post Office Gondal, Sialkot",
         contactPerson: "Shams Sahib",
         phone: "0300-1234567",
+        imageUrl: "", // یہاں شمس گارمنٹس کی تصویر کا Google Drive URL ڈالیں
         lat: 32.5175,
         lng: 74.4792,
         mapUrl: "https://www.google.com/maps/search/?api=1&query=32.5175,74.4792"
@@ -370,6 +584,7 @@
         address: "Main Road Dallewali, District Sialkot",
         contactPerson: "Mr. Ikram",
         phone: "0301-2345678",
+        imageUrl: "", // یہاں ڈلے والی اسٹور کی تصویر کا URL ڈالیں
         lat: 32.5418,
         lng: 74.4620,
         mapUrl: "https://www.google.com/maps/search/?api=1&query=32.5418,74.4620"
@@ -380,6 +595,7 @@
         address: "Main Adda, Village Rum, Sialkot",
         contactPerson: "Abdul Razzaq",
         phone: "0302-3456789",
+        imageUrl: "", // یہاں رم اسٹور کی تصویر کا URL ڈالیں
         lat: 32.5280,
         lng: 74.4430,
         mapUrl: "https://www.google.com/maps/search/?api=1&query=32.5280,74.4430"
@@ -390,9 +606,21 @@
         address: "Main Bazaar, Kotli Loharan, Sialkot",
         contactPerson: "Manager",
         phone: "0303-4567890",
+        imageUrl: "", // یہاں سروٹ فارمیسی کی تصویر کا URL ڈالیں
         lat: 32.5764,
         lng: 74.4961,
         mapUrl: "https://www.google.com/maps/search/?api=1&query=32.5764,74.4961"
+      },
+      {
+        name: "Bismillah Electric Store",
+        area: "Gujrat, Punjab",
+        address: "Main Bazaar, Gujrat, Punjab",
+        contactPerson: "", // اگر کانٹیکٹ پرسن کا نام شامل کرنا ہو تو یہاں لکھ دیں
+        phone: "0304-5678901",
+        imageUrl: "", // یہاں بسم اللہ الیکٹرک اسٹور کی تصویر کا URL ڈالیں
+        lat: 32.5731,
+        lng: 74.0750,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.5731,74.0750"
       }
     ];
 
@@ -429,12 +657,18 @@
         const isNearest = hasUserLocation && index === 0 && searchInput.value.trim() === "";
         const cleanPhone = store.phone.replace(/[^0-9+]/g, "");
         const embedUrl = `https://maps.google.com/maps?q=${store.lat},${store.lng}&z=14&output=embed`;
+        const hasImage = store.imageUrl && store.imageUrl.trim() !== "";
 
         const card = document.createElement("article");
         card.className = `store-card${isNearest ? " nearest" : ""}`;
 
         card.innerHTML = `
           ${isNearest ? `<span class="nearest-badge">★ Nearest</span>` : ""}
+          ${
+            hasImage
+              ? `<div class="store-img-wrap"><img src="${store.imageUrl}" alt="${store.name}" loading="lazy" /></div>`
+              : ""
+          }
           <div class="card-body">
             <span class="area-tag">${store.area}</span>
             <h2 class="store-title">${store.name}</h2>
@@ -524,6 +758,68 @@
 
     locateBtn.addEventListener("click", detectLocationAndSort);
     searchInput.addEventListener("input", filterAndRender);
+
+    // Apply for Store Modal Logic
+    const applyModal = document.getElementById("apply-modal");
+    const openApplyBtn = document.getElementById("open-apply-btn");
+    const closeApplyBtn = document.getElementById("close-apply-btn");
+    const applyForm = document.getElementById("apply-form");
+
+    openApplyBtn.addEventListener("click", () => {
+      applyModal.classList.add("open");
+      applyModal.setAttribute("aria-hidden", "false");
+    });
+
+    function closeModal() {
+      applyModal.classList.remove("open");
+      applyModal.setAttribute("aria-hidden", "true");
+    }
+
+    closeApplyBtn.addEventListener("click", closeModal);
+    applyModal.addEventListener("click", (e) => {
+      if (e.target === applyModal) closeModal();
+    });
+
+    applyForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const storeName = document.getElementById("app-store-name").value.trim();
+      const ownerName = document.getElementById("app-owner-name").value.trim();
+      const city = document.getElementById("app-city").value.trim();
+      const address = document.getElementById("app-address").value.trim();
+      const mapLink = document.getElementById("app-map-link").value.trim() || "Not provided";
+      const phone = document.getElementById("app-phone").value.trim();
+      const email = document.getElementById("app-email").value.trim();
+
+      if (!phone && !email) {
+        alert("Please provide at least a Mobile/WhatsApp number or an Email address.");
+        return;
+      }
+
+      const message =
+        `New Store Application - Fangam Organic\n` +
+        `Store Name: ${storeName}\n` +
+        `Contact Person: ${ownerName}\n` +
+        `City/Area: ${city}\n` +
+        `Address: ${address}\n` +
+        `Map Link: ${mapLink}\n` +
+        `Phone: ${phone || "Not provided"}\n` +
+        `Email: ${email || "Not provided"}`;
+
+      if (phone) {
+        // اگر موبائل نمبر دیا گیا ہے تو واٹس ایپ پر بھیجیں
+        const waUrl = `https://wa.me/923000634445?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, "_blank", "noopener");
+      } else {
+        // اگر صرف ای میل دی گئی ہے تو جی میل/ای میل ایپ کھولیں
+        const subject = `Store Application: ${storeName} (${city})`;
+        const mailUrl = `mailto:fangamorganic@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+        window.location.href = mailUrl;
+      }
+
+      applyForm.reset();
+      closeModal();
+    });
 
     renderStores(currentStores);
     detectLocationAndSort();
