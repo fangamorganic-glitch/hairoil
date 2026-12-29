@@ -68,8 +68,8 @@
             "position": 1,
             "item": {
               "@type": "Store",
-              "name": "Shams Garments",
-              "image": "https://lh3.googleusercontent.com/d/1lcEjNEI2NNSkmmTg7PlYCMWau3QMfv45",
+              "name": "Shamas Cosmetics",
+              "image": "https://lh3.googleusercontent.com/d/1OROn4PahI4KuimuDGWTphfIszMT_CDVW",
               "telephone": "+92-343-1171352",
               "address": {
                 "@type": "PostalAddress",
@@ -93,19 +93,19 @@
             "position": 2,
             "item": {
               "@type": "Store",
-              "name": "Dallewali Organic Point",
-              "telephone": "+92-301-2345678",
+              "name": "Abubakar Super Store",
+              "telephone": "+92-347-6120596",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "Main Road Dallewali",
+                "streetAddress": "Main Bazar Dhallewali",
                 "addressLocality": "Sialkot",
                 "addressRegion": "Punjab",
                 "addressCountry": "PK"
               },
               "geo": {
                 "@type": "GeoCoordinates",
-                "latitude": 32.5418,
-                "longitude": 74.462
+                "latitude": 32.6543682,
+                "longitude": 74.4874592
               },
               "parentOrganization": {
                 "@id": "https://www.fangamorganic.com/#organization"
@@ -117,68 +117,20 @@
             "position": 3,
             "item": {
               "@type": "Store",
-              "name": "Rum Cosmetics & Store",
-              "telephone": "+92-302-3456789",
+              "name": "Atique General Store",
+              "image": "https://lh3.googleusercontent.com/d/14At5CBr5D7xV8whv3hdk76PDg8elWk_t",
+              "telephone": "+92-334-8073694",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "Main Adda, Village Rum",
+                "streetAddress": "Main Adda, Rum Shareef",
                 "addressLocality": "Sialkot",
                 "addressRegion": "Punjab",
                 "addressCountry": "PK"
               },
               "geo": {
                 "@type": "GeoCoordinates",
-                "latitude": 32.528,
-                "longitude": 74.443
-              },
-              "parentOrganization": {
-                "@id": "https://www.fangamorganic.com/#organization"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "item": {
-              "@type": "Store",
-              "name": "Sarwat Pharmacy",
-              "telephone": "+92-303-4567890",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Main Bazaar, Kotli Loharan",
-                "addressLocality": "Sialkot",
-                "addressRegion": "Punjab",
-                "addressCountry": "PK"
-              },
-              "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": 32.5764,
-                "longitude": 74.4961
-              },
-              "parentOrganization": {
-                "@id": "https://www.fangamorganic.com/#organization"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "item": {
-              "@type": "Store",
-              "name": "Malik Electric Store",
-              "image": "https://lh3.googleusercontent.com/d/1_Gl0mrJS_DJdV0hZ7cX7X5UpYdqXBUur",
-              "telephone": "+92-304-5678901",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Main Bazaar",
-                "addressLocality": "Gujrat",
-                "addressRegion": "Punjab",
-                "addressCountry": "PK"
-              },
-              "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": 32.5731,
-                "longitude": 74.075
+                "latitude": 32.6404141,
+                "longitude": 74.5809892
               },
               "parentOrganization": {
                 "@id": "https://www.fangamorganic.com/#organization"
@@ -225,22 +177,39 @@
 
     .brand-header {
       text-align: center;
-      padding: 24px 16px 16px;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--border-gold);
-      background: rgba(7, 25, 18, 0.9);
+      background: rgba(7, 25, 18, 0.92);
       backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
       z-index: 100;
     }
 
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      background: #0c261c;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.25);
+    }
+
     .brand-name {
       font-family: 'Cinzel', serif;
-      font-size: 1.5rem;
+      font-size: clamp(1.2rem, 3.5vw, 1.55rem);
       letter-spacing: 2px;
       color: var(--gold);
-      text-decoration: none;
-      display: inline-block;
+      font-weight: 700;
     }
 
     .container {
@@ -392,7 +361,6 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.4);
     }
 
-    /* Added: Portrait frame without cropping top/bottom */
     .store-img-wrap {
       width: 100%;
       aspect-ratio: 3 / 4;
@@ -638,7 +606,6 @@
       opacity: 0.95;
     }
 
-    /* Added: Touch / Click-to-Zoom Lightbox */
     .lightbox-overlay {
       position: fixed;
       inset: 0;
@@ -718,7 +685,10 @@
 <body>
 
   <header class="brand-header">
-    <a href="https://www.fangamorganic.com" class="brand-name">FANGAM ORGANIC</a>
+    <a href="https://www.fangamorganic.com" class="brand-link">
+      <img src="https://lh3.googleusercontent.com/d/1NJYUBfxZMMcO2Wqh_wzsuyUjeC-mi97V" alt="Fangam Organic Logo" class="brand-logo" />
+      <span class="brand-name">FANGAM ORGANIC</span>
+    </a>
   </header>
 
   <main class="container">
@@ -808,7 +778,6 @@
     </div>
   </div>
 
-  <!-- Added: Lightbox Modal for Zooming Store Photos -->
   <div id="image-lightbox" class="lightbox-overlay" aria-hidden="true">
     <button id="close-lightbox-btn" class="lightbox-close" type="button" aria-label="Close zoomed image">&times;</button>
     <div class="lightbox-content">
@@ -818,8 +787,15 @@
   </div>
 
   <script>
+    // ==========================================
+    // STORE LIST (Total 25 Cards: 3 Active, 22 Hidden)
+    // Kisi bhi store ko show karne ke liye active: true karein
+    // Aur chhupane ke liye active: false karein
+    // ==========================================
     const storesData = [
+      // 1. ACTIVE - Shamas Cosmetics (Gondal)
       {
+        active: true,
         name: "Shamas Cosmetics",
         area: "Gondal, Sialkot",
         address: "Near Garhi Gondal Rd, Village & Post Office Gondal, Sialkot",
@@ -830,18 +806,22 @@
         lng: 74.540302,
         mapUrl: "https://www.google.com/maps/search/?api=1&query=32.657981,74.540302"
       },
+      // 2. ACTIVE - Abubakar Super Store (Dhallewali)
       {
-        name: "Dhallewali Organic Point",
+        active: true,
+        name: "Abubakar Super Store",
         area: "Dhallewali, Sialkot",
         address: "Main Bazar Dhallewali, District Sialkot",
-        contactPerson: "Mr. Abbas",
-        phone: "0343-4978227",
+        contactPerson: "Muhammad Ali",
+        phone: "0347-6120596",
         imageUrl: "",
         lat: 32.6543682,
         lng: 74.4874592,
         mapUrl: "https://www.google.com/maps/search/?api=1&query=32.6543682,74.4874592"
       },
+      // 3. ACTIVE - Atique General Store (Rum Shareef)
       {
+        active: true,
         name: "Atique General Store",
         area: "Rum Shareef, Sialkot",
         address: "Main Adda, Rum Shareef, Sialkot",
@@ -852,7 +832,9 @@
         lng: 74.5809892,
         mapUrl: "https://www.google.com/maps/search/?api=1&query=32.6404141,74.5809892"
       },
+      // 4. INACTIVE
       {
+        active: false,
         name: "Servaid Pharmacy",
         area: "Kotli Loharan, Sialkot",
         address: "Main Bazaar, Kotli Loharan, Sialkot",
@@ -863,7 +845,9 @@
         lng: 74.5003630,
         mapUrl: "https://www.google.com/maps/search/?api=1&query=32.5894032,74.5003630"
       },
+      // 5. INACTIVE
       {
+        active: false,
         name: "Malik Electric Store",
         area: "Gujrat, Punjab",
         address: "Main Bazaar, Gujrat, Punjab",
@@ -873,6 +857,266 @@
         lat: 32.5731,
         lng: 74.0750,
         mapUrl: "https://www.google.com/maps/search/?api=1&query=32.5731,74.0750"
+      },
+      // 6. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #6",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 7. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #7",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 8. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #8",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 9. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #9",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 10. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #10",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 11. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #11",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 12. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #12",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 13. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #13",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 14. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #14",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 15. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #15",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 16. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #16",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 17. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #17",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 18. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #18",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 19. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #19",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 20. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #20",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 21. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #21",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 22. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #22",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 23. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #23",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 24. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #24",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
+      },
+      // 25. PLACEHOLDER (OFF)
+      {
+        active: false,
+        name: "Upcoming Store #25",
+        area: "City / Village, Sialkot",
+        address: "Complete Address Here",
+        contactPerson: "Contact Person",
+        phone: "0300-0000000",
+        imageUrl: "",
+        lat: 32.4945,
+        lng: 74.5229,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=32.4945,74.5229"
       }
     ];
 
@@ -886,7 +1130,12 @@
     const lightboxCaption = document.getElementById("lightbox-caption");
     const closeLightboxBtn = document.getElementById("close-lightbox-btn");
 
-    let currentStores = [...storesData];
+    // Sirf wahi stores filter honge jinka active: true hai
+    function getActiveStores() {
+      return storesData.filter((store) => store.active === true);
+    }
+
+    let currentStores = getActiveStores();
     let hasUserLocation = false;
     let userCoords = null;
 
@@ -1048,7 +1297,7 @@
           userCoords = { lat: userLat, lng: userLng };
           hasUserLocation = true;
 
-          currentStores = storesData
+          currentStores = getActiveStores()
             .map((store) => {
               const coords = getEffectiveCoords(store);
               return {
@@ -1058,8 +1307,10 @@
             })
             .sort((a, b) => a.distance - b.distance);
 
-          const nearest = currentStores[0];
-          statusEl.textContent = `${nearest.name} is nearest to you (${formatDistanceShort(nearest.distance)})`;
+          if (currentStores.length > 0) {
+            const nearest = currentStores[0];
+            statusEl.textContent = `${nearest.name} is nearest to you (${formatDistanceShort(nearest.distance)})`;
+          }
           filterAndRender();
         },
         () => {
