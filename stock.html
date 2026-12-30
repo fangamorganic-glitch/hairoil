@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fangam Organic — Inventory Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark: #1B4332;
+      --green-med: #2D6A4F;
+      --green-light: #D8F3DC;
+      --cream: #F8F9F5;
+      --gold: #B08D57;
+      --white: #FFFFFF;
+      --text: #1F2933;
+      --muted: #5C6B73;
+      --border: #DCE3DC;
+      --red-bg: #FDE8E8;
+      --red-text: #9B1C1C;
+      --amber-bg: #FEF3C7;
+      --amber-text: #92400E;
+      --ok-bg: #DEF7EC;
+      --ok-text: #03543F;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(27, 67, 50, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    header {
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 18px 20px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.6px;
+      color: var(--white);
+    }
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--green-light);
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-gold { background: var(--gold); color: var(--white); }
+    .btn-green { background: var(--green-med); color: var(--white); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.45);
+    }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 6px; }
+    .btn-danger-soft { background: var(--red-bg); color: var(--red-text); }
+    .btn-ok-soft { background: var(--ok-bg); color: var(--ok-text); }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--green-med);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-card.alert { border-top-color: #C81E1E; }
+    .kpi-card.gold { border-top-color: var(--gold); }
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-top: 4px;
+    }
+    .kpi-card.alert .kpi-value { color: #9B1C1C; }
+
+    /* Tabs & Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      background: var(--white);
+      color: var(--green-dark);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--green-med);
+      color: var(--white);
+      border-color: var(--green-med);
+    }
+    .search-box {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.86rem;
+      width: 240px;
+      max-width: 100%;
+      background: var(--white);
+    }
+
+    /* Table Card */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+    thead th {
+      background: var(--green-dark);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      padding: 11px 12px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    tbody tr:nth-child(even) { background: #FAFBF9; }
+    tbody tr:hover { background: #F1F6F1; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .center { text-align: center; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-low { background: var(--red-bg); color: var(--red-text); }
+    .badge-warn { background: var(--amber-bg); color: var(--amber-text); }
+
+    /* Status Bar / Loader */
+    .status-bar {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 1000;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+    #toast.error { background: #9B1C1C; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 900;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--white);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+    .modal h2 {
+      font-size: 1.08rem;
+      color: var(--green-dark);
+      margin-bottom: 14px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.9rem;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .hidden { display: none !important; }
+    .empty-msg {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Fangam Organic</h1>
+      <p>Live Inventory &amp; Store Ledger Manager &bull; Gondal, Sialkot</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline" id="btnRefresh" onclick="loadAllData()">Refresh Data</button>
+      <button class="btn btn-gold" onclick="openQuickAction('deduct_stock')">+ Record Sale</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="status-bar">
+    <span id="syncStatus">Connecting to Google Sheet...</span>
+    <span>API Status: <strong id="apiDot" style="color: var(--green-med);">Live</strong></span>
+  </div>
+
+  <!-- KPI Cards -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Remaining Finished Units</div>
+      <div class="kpi-value" id="kpiUnits">—</div>
+    </div>
+    <div class="kpi-card alert">
+      <div class="kpi-label">Low Stock Alerts</div>
+      <div class="kpi-value" id="kpiLowStock">—</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Inventory Value (PKR)</div>
+      <div class="kpi-value" id="kpiValue">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Store Balance Due (PKR)</div>
+      <div class="kpi-value" id="kpiStoreDue">—</div>
+    </div>
+  </section>
+
+  <!-- Tabs & Search -->
+  <div class="toolbar">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="fg" onclick="switchTab('fg')">Finished Goods</button>
+      <button class="tab-btn" data-tab="rm" onclick="switchTab('rm')">Raw Materials &amp; Packaging</button>
+      <button class="tab-btn" data-tab="st" onclick="switchTab('st')">Store Ledger</button>
+    </div>
+    <input type="text" id="searchInput" class="search-box" placeholder="Search SKU, product, or store..." oninput="renderCurrentTab()" />
+  </div>
+
+  <!-- Data Table -->
+  <div class="card">
+    <div class="table-wrap" id="tableContainer">
+      <div class="empty-msg">Loading inventory from Google Sheets...</div>
+    </div>
+  </div>
+</main>
+
+<!-- Action Modal -->
+<div class="modal-backdrop" id="actionModal">
+  <div class="modal">
+    <h2 id="modalTitle">Update Stock</h2>
+    <form id="actionForm" onsubmit="submitAction(event)">
+      <input type="hidden" id="actionType" />
+
+      <div class="field" id="skuField">
+        <label for="inputSku">Select Product (SKU)</label>
+        <select id="inputSku"></select>
+      </div>
+
+      <div class="field hidden" id="storeField">
+        <label for="inputStore">Select Store</label>
+        <select id="inputStore"></select>
+      </div>
+
+      <div class="field" id="qtyField">
+        <label for="inputQty" id="qtyLabel">Quantity</label>
+        <input type="number" id="inputQty" min="1" step="1" required />
+      </div>
+
+      <div class="field hidden" id="batchField">
+        <label for="inputBatch">New Batch No. (Optional)</label>
+        <input type="text" id="inputBatch" placeholder="e.g. B-2026-03" />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm" style="background:#E5E7EB;" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-green btn-sm" id="btnSubmit">Save Update</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbxx4hO3-J1v_BY_Z3GUz2BpqfkGnk-RF2fVGD_AkYGGRPbY9BcSWgGsPh38dL42h1dU/exec";
+
+  let state = {
+    finishedGoods: [],
+    rawMaterials: [],
+    stores: [],
+    activeTab: "fg"
+  };
+
+  function showToast(msg, isError = false) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.className = "show" + (isError ? " error" : "");
+    setTimeout(() => { t.className = ""; }, 3200);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function formatNum(n) {
+    const val = Number(n) || 0;
+    return val.toLocaleString("en-PK");
+  }
+
+  async function loadAllData() {
+    const btn = document.getElementById("btnRefresh");
+    const status = document.getElementById("syncStatus");
+    btn.disabled = true;
+    status.textContent = "Syncing with Google Sheet...";
+
+    try {
+      const res = await fetch(`${API_URL}?type=all`, { method: "GET" });
+      const json = await res.json();
+      if (json.status !== "ok") throw new Error(json.message || "Failed to load data");
+
+      state.finishedGoods = Array.isArray(json.finishedGoods) ? json.finishedGoods : [];
+      state.rawMaterials = Array.isArray(json.rawMaterials) ? json.rawMaterials : [];
+      state.stores = Array.isArray(json.stores) ? json.stores : [];
+
+      updateKPIs();
+      renderCurrentTab();
+
+      const now = new Date().toLocaleTimeString("en-PK", { hour: "2-digit", minute: "2-digit" });
+      status.textContent = `Last synced at ${now}`;
+      document.getElementById("apiDot").textContent = "Live";
+      document.getElementById("apiDot").style.color = "var(--green-med)";
+    } catch (err) {
+      status.textContent = "Sync error: " + err.message;
+      document.getElementById("apiDot").textContent = "Error";
+      document.getElementById("apiDot").style.color = "#9B1C1C";
+      showToast("Data load nahi hua: " + err.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function updateKPIs() {
+    let totalUnits = 0;
+    let lowAlerts = 0;
+    let totalValue = 0;
+
+    state.finishedGoods.forEach(item => {
+      totalUnits += Number(item["Remaining Stock"]) || 0;
+      totalValue += Number(item["Stock Value (PKR)"]) || 0;
+      if (String(item["Status"] || "").toUpperCase() === "LOW STOCK") lowAlerts++;
+    });
+
+    let totalDue = 0;
+    state.stores.forEach(st => {
+      totalDue += Number(st["Balance Due (PKR)"]) || 0;
+    });
+
+    document.getElementById("kpiUnits").textContent = formatNum(totalUnits);
+    document.getElementById("kpiLowStock").textContent = formatNum(lowAlerts);
+    document.getElementById("kpiValue").textContent = "Rs. " + formatNum(totalValue);
+    document.getElementById("kpiStoreDue").textContent = "Rs. " + formatNum(totalDue);
+  }
+
+  function switchTab(tab) {
+    state.activeTab = tab;
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tab === tab);
+    });
+    renderCurrentTab();
+  }
+
+  function renderCurrentTab() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const wrap = document.getElementById("tableContainer");
+
+    if (state.activeTab === "fg") {
+      const rows = state.finishedGoods.filter(r =>
+        `${r["SKU"]} ${r["Category"]} ${r["Product Name"]} ${r["Size / Variant"]} ${r["Batch No."]}`.toLowerCase().includes(q)
+      );
+      if (!rows.length) { wrap.innerHTML = `<div class="empty-msg">No finished goods found.</div>`; return; }
+
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Product</th>
+              <th>Batch</th>
+              <th class="num">Produced</th>
+              <th class="num">Sold</th>
+              <th class="num">Remaining</th>
+              <th class="num">Price</th>
+              <th class="center">Status</th>
+              <th class="center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => {
+              const sku = escapeHtml(r["SKU"]);
+              const isLow = String(r["Status"] || "").toUpperCase() === "LOW STOCK";
+              return `
+                <tr>
+                  <td><strong>${sku}</strong></td>
+                  <td>${escapeHtml(r["Product Name"])}<br><small style="color:var(--muted)">${escapeHtml(r["Category"])} &bull; ${escapeHtml(r["Size / Variant"])}</small></td>
+                  <td>${escapeHtml(r["Batch No."])}</td>
+                  <td class="num">${formatNum(r["Produced Qty"])}</td>
+                  <td class="num">${formatNum(r["Sold / Issued"])}</td>
+                  <td class="num"><strong>${formatNum(r["Remaining Stock"])}</strong></td>
+                  <td class="num">Rs. ${formatNum(r["Unit Price (PKR)"])}</td>
+                  <td class="center"><span class="badge ${isLow ? 'badge-low' : 'badge-ok'}">${escapeHtml(r["Status"])}</span></td>
+                  <td class="center" style="white-space:nowrap;">
+                    <button class="btn btn-sm btn-danger-soft" onclick="openQuickAction('deduct_stock', '${sku}')">- Sale</button>
+                    <button class="btn btn-sm btn-ok-soft" onclick="openQuickAction('add_stock', '${sku}')">+ Batch</button>
+                  </td>
+                </tr>`;
+            }).join("")}
+          </tbody>
+        </table>`;
+      return;
+    }
+
+    if (state.activeTab === "rm") {
+      const rows = state.rawMaterials.filter(r =>
+        `${r["Item Code"]} ${r["Type"]} ${r["Item Name"]}`.toLowerCase().includes(q)
+      );
+      if (!rows.length) { wrap.innerHTML = `<div class="empty-msg">No raw materials found.</div>`; return; }
+
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Type</th>
+              <th>Item Name</th>
+              <th class="num">Current Stock</th>
+              <th class="num">Reorder Level</th>
+              <th class="num">Unit Cost</th>
+              <th class="center">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => {
+              const isReorder = String(r["Status"] || "").toUpperCase() === "REORDER";
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(r["Item Code"])}</strong></td>
+                  <td>${escapeHtml(r["Type"])}</td>
+                  <td>${escapeHtml(r["Item Name"])}</td>
+                  <td class="num"><strong>${formatNum(r["Current Stock"])}</strong> ${escapeHtml(r["Unit"])}</td>
+                  <td class="num">${formatNum(r["Reorder Level"])} ${escapeHtml(r["Unit"])}</td>
+                  <td class="num">Rs. ${formatNum(r["Unit Cost (PKR)"])}</td>
+                  <td class="center"><span class="badge ${isReorder ? 'badge-warn' : 'badge-ok'}">${escapeHtml(r["Status"])}</span></td>
+                </tr>`;
+            }).join("")}
+          </tbody>
+        </table>`;
+      return;
+    }
+
+    if (state.activeTab === "st") {
+      const rows = state.stores.filter(r =>
+        `${r["Store Name"]} ${r["Product"]}`.toLowerCase().includes(q)
+      );
+      if (!rows.length) { wrap.innerHTML = `<div class="empty-msg">No store records found.</div>`; return; }
+
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Store Name</th>
+              <th>Product</th>
+              <th class="num">Given</th>
+              <th class="num">Sold</th>
+              <th class="num">Total Bill</th>
+              <th class="num">Received</th>
+              <th class="num">Balance Due</th>
+              <th class="center">Status</th>
+              <th class="center">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => {
+              const stName = escapeHtml(r["Store Name"]);
+              const status = String(r["Status"] || "").toUpperCase();
+              const badgeCls = status === "PAID" ? "badge-ok" : (status === "PARTIAL" ? "badge-warn" : "badge-low");
+              return `
+                <tr>
+                  <td><strong>${stName}</strong></td>
+                  <td>${escapeHtml(r["Product"])}</td>
+                  <td class="num">${formatNum(r["Units Given"])}</td>
+                  <td class="num">${formatNum(r["Units Sold"])}</td>
+                  <td class="num">Rs. ${formatNum(r["Total Bill (PKR)"])}</td>
+                  <td class="num">Rs. ${formatNum(r["Received (PKR)"])}</td>
+                  <td class="num"><strong>Rs. ${formatNum(r["Balance Due (PKR)"])}</strong></td>
+                  <td class="center"><span class="badge ${badgeCls}">${escapeHtml(r["Status"])}</span></td>
+                  <td class="center">
+                    <button class="btn btn-sm btn-green" onclick="openQuickAction('store_payment', '${stName}')">+ Payment</button>
+                  </td>
+                </tr>`;
+            }).join("")}
+          </tbody>
+        </table>`;
+    }
+  }
+
+  function openQuickAction(type, preselect = "") {
+    document.getElementById("actionType").value = type;
+    document.getElementById("inputQty").value = "";
+    document.getElementById("inputBatch").value = "";
+
+    const skuField = document.getElementById("skuField");
+    const storeField = document.getElementById("storeField");
+    const batchField = document.getElementById("batchField");
+    const title = document.getElementById("modalTitle");
+    const qtyLabel = document.getElementById("qtyLabel");
+
+    // Populate selects
+    const skuSel = document.getElementById("inputSku");
+    skuSel.innerHTML = state.finishedGoods.map(r =>
+      `<option value="${escapeHtml(r["SKU"])}">${escapeHtml(r["SKU"])} — ${escapeHtml(r["Product Name"])} (${escapeHtml(r["Size / Variant"])})</option>`
+    ).join("");
+
+    const storeSel = document.getElementById("inputStore");
+    storeSel.innerHTML = state.stores.map(r =>
+      `<option value="${escapeHtml(r["Store Name"])}">${escapeHtml(r["Store Name"])}</option>`
+    ).join("");
+
+    if (type === "deduct_stock") {
+      title.textContent = "Record Sale / Deduct Stock";
+      qtyLabel.textContent = "Quantity Sold / Issued";
+      skuField.classList.remove("hidden");
+      storeField.classList.add("hidden");
+      batchField.classList.add("hidden");
+      if (preselect) skuSel.value = preselect;
+    } else if (type === "add_stock") {
+      title.textContent = "Add Production / Restock Batch";
+      qtyLabel.textContent = "Quantity Produced to Add";
+      skuField.classList.remove("hidden");
+      storeField.classList.add("hidden");
+      batchField.classList.remove("hidden");
+      if (preselect) skuSel.value = preselect;
+    } else if (type === "store_payment") {
+      title.textContent = "Record Store Payment";
+      qtyLabel.textContent = "Amount Received (PKR)";
+      skuField.classList.add("hidden");
+      storeField.classList.remove("hidden");
+      batchField.classList.add("hidden");
+      if (preselect) storeSel.value = preselect;
+    }
+
+    document.getElementById("actionModal").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("actionModal").classList.remove("open");
+  }
+
+  async function submitAction(e) {
+    e.preventDefault();
+    const type = document.getElementById("actionType").value;
+    const qty = Number(document.getElementById("inputQty").value);
+    const btn = document.getElementById("btnSubmit");
+    if (!qty || qty <= 0) return;
+
+    let payload = {};
+    if (type === "deduct_stock") {
+      payload = {
+        action: "deduct_stock",
+        items: [{ sku: document.getElementById("inputSku").value, qty }]
+      };
+    } else if (type === "add_stock") {
+      payload = {
+        action: "add_stock",
+        sku: document.getElementById("inputSku").value,
+        qty,
+        batchNo: document.getElementById("inputBatch").value.trim()
+      };
+    } else if (type === "store_payment") {
+      payload = {
+        action: "store_payment",
+        storeName: document.getElementById("inputStore").value,
+        amount: qty
+      };
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Saving...";
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (json.status !== "ok") throw new Error(json.message || "Update failed");
+
+      closeModal();
+      showToast("Inventory successfully updated!");
+      await loadAllData();
+    } catch (err) {
+      showToast("Error: " + err.message, true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Save Update";
+    }
+  }
+
+  // Close modal on backdrop click
+  document.getElementById("actionModal").addEventListener("click", (e) => {
+    if (e.target.id === "actionModal") closeModal();
+  });
+
+  // Initial load
+  loadAllData();
+</script>
+</body>
+</html>
